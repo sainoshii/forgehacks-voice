@@ -155,3 +155,19 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Модели и аудио для проверки распознавания: скачиваются скриптом
+.cache/
+
+# Отчёты Codex
+.codex-runs/
+
+# Записи голоса и веса моделей не должны случайно попасть в git
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.onnx
+*.onnx_data
+*.safetensors
