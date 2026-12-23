@@ -16,6 +16,8 @@ export const SCAM_TYPES = [
   "investment", // гарантированный доход, крипта, «брокер»
   "prize_or_delivery", // выигрыш, посылка, «компенсация» за комиссию
   "marketplace", // «покупатель» с поддельной оплатой / ссылкой на доставку
+  "tech_support", // «вирус на компьютере», удалённый доступ
+  "utility", // «отключим свет за неуплату»
 ] as const;
 export type ScamType = (typeof SCAM_TYPES)[number];
 
@@ -29,6 +31,8 @@ export const SCAM_TYPE_LABELS: Record<ScamType, string> = {
   investment: "Инвестиционное мошенничество",
   prize_or_delivery: "Выигрыш / доставка",
   marketplace: "Мошенничество на маркетплейсе",
+  tech_support: "Ложная техподдержка",
+  utility: "Ложная коммунальная служба",
 };
 
 /** Порог высокого риска: с него разговор считается мошенническим. */

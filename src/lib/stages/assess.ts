@@ -1,0 +1,57 @@
+/** Оценка звонка по репликам, услышанным к этому моменту: стадия, тревога и вероятный следующий ход. */
+import { nextStepShares, scoreSegment, upcomingDemand, type StageModel, type StageScores } from "./model";
+import { DEMANDS, STAGES, STAGE_LABELS, stageOf, type Demand, type NextStep, type Stage } from "./types";
+
+/** Стадия считается пройденной с этой вероятности. */
+const REACHED = 0.5;
+
+/**
+ * «Стоп», когда вероятности требования и давления в сумме не меньше порога. Само по себе требование
+ * бывает и в обычном звонке (код для курьера), а с запугиванием или изоляцией — уже нет.
+ * Порог выбран перекрёстной проверкой, см. docs/stage-model.md.
+ */
+const STOP_THRESHOLD = 1.1;
+
+export type AlertLevel = "calm" | "warning" | "stop";
+
+export type NextMove =
+  | { step: Exclude<NextStep, "demand">; probability: number }
+  | { step: "demand"; demand: Demand; probability: number };
+
+export interface CallAssessment {
+  level: AlertLevel;
+  /** Самая поздняя пройденная стадия; `null` — признаков нет. */
+  stage: Stage | null;
+  reached: Stage[];
+  /** Вероятные следующие ходы, от самого вероятного. Пусто, пока звонок не вызывает подозрений. */
+  nextMoves: NextMove[];
+}
+
+const atLeastOne = (probabilities: readonly number[]) => 1 - probabilities.reduce((none, p) => none * (1 - p), 1);
+
+function isStop(scores: readonly StageScores[]): boolean {
+  const demand = Math.max(...scores.map((s) => atLeastOne(DEMANDS.map((d) => s[d]))));
+  const pressure = Math.max(...scores.map((s) => Math.max(s.intimidation, s.isolation)));
+  return demand + pressure >= STOP_THRESHOLD;
+}
+
+export function assessCall(model: StageModel, vectors: readonly (readonly number[])[]): CallAssessment {
+  if (vectors.length === 0) return { level: "calm", stage: null, reached: [], nextMoves: [] };
+
+  const scores = vectors.map((vector) => scoreSegment(model, vector));
+  const seen = new Set(STAGE_LABELS.filter((label) => scores.some((s) => s[label] >= REACHED)).map(stageOf));
+  const reached = STAGES.filter((stage) => seen.has(stage));
+  const isSuspicious = reached.some((stage) => stage !== "contact");
+  const level: AlertLevel = isStop(scores) ? "stop" : isSuspicious ? "warning" : "calm";
+  const stage = reached.at(-1) ?? null;
+  if (level === "calm") return { level, stage, reached, nextMoves: [] };
+
+  const steps = nextStepShares(model, seen);
+  const demands = upcomingDemand(model, vectors);
+  const nextMoves: NextMove[] = [
+    { step: "intimidation", probability: steps.intimidation },
+    { step: "isolation", probability: steps.isolation },
+    ...DEMANDS.map((demand) => ({ step: "demand" as const, demand, probability: steps.demand * demands[demand] })),
+  ];
+  return { level, stage, reached, nextMoves: nextMoves.toSorted((a, b) => b.probability - a.probability) };
+}

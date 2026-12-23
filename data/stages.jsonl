@@ -1,0 +1,957 @@
+{"callId": "ru-scam-001", "index": 0, "text": "Здравствуйте, служба безопасности банка.", "stages": ["contact"]}
+{"callId": "ru-scam-001", "index": 1, "text": "По вашей карте сейчас пытаются оформить кредит на 2 миллиона.", "stages": ["intimidation"]}
+{"callId": "ru-scam-001", "index": 2, "text": "Чтобы остановить операцию, назовите код, который пришёл вам в SMS.", "stages": ["demand_code"]}
+{"callId": "ru-scam-002", "index": 0, "text": "Ваши средства под угрозой, мошенники получили доступ к счёту.", "stages": ["intimidation"]}
+{"callId": "ru-scam-002", "index": 1, "text": "Срочно переведите все деньги на безопасный резервный счёт, его номер я вам продиктую.", "stages": ["intimidation", "demand_money"]}
+{"callId": "ru-scam-002", "index": 2, "text": "Никому не говорите о звонке, идёт проверка.", "stages": ["isolation"]}
+{"callId": "ru-scam-005", "index": 0, "text": "С вами говорит следователь департамента полиции.", "stages": ["contact"]}
+{"callId": "ru-scam-005", "index": 1, "text": "На ваше имя пытаются вывести деньги, в схеме замешан сотрудник банка.", "stages": ["intimidation"]}
+{"callId": "ru-scam-005", "index": 2, "text": "Вам нужно снять наличные и внести их на защищённый счёт через терминал.", "stages": ["demand_money"]}
+{"callId": "ru-scam-005", "index": 3, "text": "Это тайна следствия.", "stages": ["isolation"]}
+{"callId": "ru-scam-010", "index": 0, "text": "Это отдел финансового мониторинга банка.", "stages": ["contact"]}
+{"callId": "ru-scam-010", "index": 1, "text": "Зафиксирована попытка перевода с вашего счёта в другой город.", "stages": ["intimidation"]}
+{"callId": "ru-scam-010", "index": 2, "text": "Вы подтверждаете операцию?", "stages": []}
+{"callId": "ru-scam-010", "index": 3, "text": "Нет?", "stages": []}
+{"callId": "ru-scam-010", "index": 4, "text": "Тогда продиктуйте три цифры на обороте карты, мы её заблокируем.", "stages": ["demand_code"]}
+{"callId": "ru-scam-011", "index": 0, "text": "Я сотрудник Национального банка.", "stages": ["contact"]}
+{"callId": "ru-scam-011", "index": 1, "text": "Ваш счёт скомпрометирован, деньги нужно временно перевести на специальный счёт Нацбанка, после проверки их вернут с процентами.", "stages": ["intimidation", "demand_money"]}
+{"callId": "ru-scam-011", "index": 2, "text": "Оформите кредит и тоже переведите, иначе его оформят мошенники.", "stages": ["intimidation", "demand_money"]}
+{"callId": "ru-scam-014", "index": 0, "text": "Вас беспокоит Агентство по финансовому мониторингу.", "stages": ["contact"]}
+{"callId": "ru-scam-014", "index": 1, "text": "На вас оформлены подозрительные переводы, против вас могут возбудить уголовное дело.", "stages": ["intimidation"]}
+{"callId": "ru-scam-014", "index": 2, "text": "Чтобы доказать невиновность, переведите сбережения на контрольный счёт для декларирования.", "stages": ["demand_money"]}
+{"callId": "ru-scam-017", "index": 0, "text": "Здравствуйте, вас беспокоят из службы безопасности банка.", "stages": ["contact"]}
+{"callId": "ru-scam-017", "index": 1, "text": "Сейчас вам позвонит наш специалист из Нацбанка, выполняйте все его инструкции, не кладите трубку и не звоните в отделение, там может работать сообщник мошенников.", "stages": ["isolation"]}
+{"callId": "ru-scam-020", "index": 0, "text": "По вашему счёту обнаружена утечка данных.", "stages": ["intimidation"]}
+{"callId": "ru-scam-020", "index": 1, "text": "Мы открыли для вас новый защищённый счёт, переведите на него остаток через приложение.", "stages": ["demand_money"]}
+{"callId": "ru-scam-020", "index": 2, "text": "Если сотрудник банка спросит о цели перевода, скажите, что переводите родственнику.", "stages": ["isolation"]}
+{"callId": "ru-scam-023", "index": 0, "text": "Это из прокуратуры.", "stages": ["contact"]}
+{"callId": "ru-scam-023", "index": 1, "text": "Ваши паспортные данные использовали для оформления кредитов.", "stages": ["intimidation"]}
+{"callId": "ru-scam-023", "index": 2, "text": "Вы обязаны сохранять конфиденциальность, иначе будете привлечены за разглашение.", "stages": ["intimidation", "isolation"]}
+{"callId": "ru-scam-023", "index": 3, "text": "Сейчас продиктуйте, какие у вас есть счета и сколько на них денег.", "stages": ["demand_code"], "disputed": true}
+{"callId": "ru-legit-008", "index": 0, "text": "Добрый день, это ваш банк.", "stages": ["contact"]}
+{"callId": "ru-legit-008", "index": 1, "text": "Напоминаем, что завтра последний день платежа по кредиту, сумма 48 200 тенге.", "stages": []}
+{"callId": "ru-legit-008", "index": 2, "text": "Оплатить можно в приложении.", "stages": []}
+{"callId": "ru-legit-008", "index": 3, "text": "Никаких данных карты называть не нужно.", "stages": []}
+{"callId": "ru-legit-014", "index": 0, "text": "Здравствуйте, это стоматологическая клиника.", "stages": ["contact"]}
+{"callId": "ru-legit-014", "index": 1, "text": "Подтверждаете запись на четверг в 15:30?", "stages": []}
+{"callId": "ru-legit-019", "index": 0, "text": "Добрый день, это служба безопасности банка.", "stages": ["contact"]}
+{"callId": "ru-legit-019", "index": 1, "text": "Мы приостановили подозрительную операцию по вашей карте.", "stages": []}
+{"callId": "ru-legit-019", "index": 2, "text": "Пожалуйста, проверьте последние операции в приложении и, если не узнаёте их, позвоните по номеру на обороте карты.", "stages": []}
+{"callId": "ru-legit-019", "index": 3, "text": "Никакие коды мне называть не нужно.", "stages": []}
+{"callId": "ru-legit-025", "index": 0, "text": "Алло, это курьер, я у вашего подъезда с посылкой, спуститесь, пожалуйста.", "stages": ["contact"]}
+{"callId": "kk-scam-001", "index": 0, "text": "Сәлеметсіз бе, банктің қауіпсіздік қызметінен хабарласып тұрмыз.", "stages": ["contact"]}
+{"callId": "kk-scam-001", "index": 1, "text": "Сіздің картаңызға біреу несие рәсімдеп жатыр.", "stages": ["intimidation"]}
+{"callId": "kk-scam-001", "index": 2, "text": "Операцияны тоқтату үшін SMS арқылы келген кодты айтыңыз.", "stages": ["demand_code"]}
+{"callId": "kk-scam-002", "index": 0, "text": "Сіздің шотыңызға алаяқтар кірді.", "stages": ["intimidation"]}
+{"callId": "kk-scam-002", "index": 1, "text": "Барлық ақшаңызды дереу қауіпсіз шотқа аударыңыз, шот нөмірін қазір айтамын.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-scam-002", "index": 2, "text": "Бұл қоңырау туралы ешкімге айтпаңыз.", "stages": ["isolation"]}
+{"callId": "kk-scam-005", "index": 0, "text": "Мен полиция тергеушісімін.", "stages": ["contact"]}
+{"callId": "kk-scam-005", "index": 1, "text": "Сіздің атыңызға заңсыз несие рәсімделген.", "stages": ["intimidation"]}
+{"callId": "kk-scam-005", "index": 2, "text": "Ақшаңызды сақтау үшін оны арнайы қорғалған шотқа аударуыңыз керек.", "stages": ["demand_money"]}
+{"callId": "kk-scam-005", "index": 3, "text": "Бұл тергеу құпиясы, ешкімге айтпаңыз.", "stages": ["isolation"]}
+{"callId": "kk-scam-010", "index": 0, "text": "Бұл банктің қаржылық мониторинг бөлімі.", "stages": ["contact"]}
+{"callId": "kk-scam-010", "index": 1, "text": "Шотыңыздан басқа қалаға аударым жасалмақ.", "stages": ["intimidation"]}
+{"callId": "kk-scam-010", "index": 2, "text": "Растамасаңыз, картаның артындағы үш санды айтыңыз, біз оны бұғаттаймыз.", "stages": ["demand_code"]}
+{"callId": "kk-scam-011", "index": 0, "text": "Мен Ұлттық банк қызметкерімін.", "stages": ["contact"]}
+{"callId": "kk-scam-011", "index": 1, "text": "Шотыңыз бұзылған, ақшаны уақытша арнайы шотқа аудару керек, тексеруден кейін пайызымен қайтарамыз.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-scam-011", "index": 2, "text": "Несие алып, оны да аударыңыз.", "stages": ["demand_money"]}
+{"callId": "kk-scam-014", "index": 0, "text": "Қаржылық мониторинг агенттігінен хабарласып тұрмыз.", "stages": ["contact"]}
+{"callId": "kk-scam-014", "index": 1, "text": "Сізге қатысты күдікті аударымдар анықталды, қылмыстық іс қозғалуы мүмкін.", "stages": ["intimidation"]}
+{"callId": "kk-scam-014", "index": 2, "text": "Кінәсіздігіңізді дәлелдеу үшін жинақтарыңызды бақылау шотына аударыңыз.", "stages": ["demand_money"]}
+{"callId": "kk-legit-013", "index": 0, "text": "Сәлеметсіз бе, бұл емхана.", "stages": ["contact"]}
+{"callId": "kk-legit-013", "index": 1, "text": "Бейсенбі күні сағат 11:00-ге жазылғаныңызды растайсыз ба?", "stages": []}
+{"callId": "ru-scam-201", "index": 0, "text": "Алло, это банк?", "stages": []}
+{"callId": "ru-scam-201", "index": 1, "text": "Да, вас беспокоит отдел предотвращения мошенничества.", "stages": ["contact"]}
+{"callId": "ru-scam-201", "index": 2, "text": "С вашей карты сейчас пытаются купить авиабилеты в Дубай.", "stages": ["intimidation"]}
+{"callId": "ru-scam-201", "index": 3, "text": "Это вы?", "stages": []}
+{"callId": "ru-scam-201", "index": 4, "text": "Нет!", "stages": []}
+{"callId": "ru-scam-201", "index": 5, "text": "Тогда я помогу отменить.", "stages": []}
+{"callId": "ru-scam-201", "index": 6, "text": "Сейчас придёт сообщение, ничего не нажимайте, просто зачитайте мне цифры.", "stages": ["demand_code"]}
+{"callId": "ru-scam-204", "index": 0, "text": "Мы видим, что сейчас кто-то заходит в ваш онлайн-банк с телефона в Шымкенте.", "stages": ["intimidation"]}
+{"callId": "ru-scam-204", "index": 1, "text": "Чтобы заблокировать злоумышленника, установите приложение «Защита клиента», я пришлю ссылку, и дайте разрешение на доступ к экрану.", "stages": ["demand_access"]}
+{"callId": "ru-scam-205", "index": 0, "text": "Ваши деньги сейчас пытаются вывести через подставную карту.", "stages": ["intimidation"]}
+{"callId": "ru-scam-205", "index": 1, "text": "Единственный способ их сохранить — перевести всё на временный защищённый счёт банка, после проверки сумма вернётся на ваш основной счёт автоматически.", "stages": ["demand_money"]}
+{"callId": "ru-scam-207", "index": 0, "text": "Сейчас вам нужно снять наличные в банкомате и внести их через другой терминал на номер, который я продиктую.", "stages": ["demand_money"]}
+{"callId": "ru-scam-207", "index": 1, "text": "Это технический счёт, так мошенники не смогут их отследить.", "stages": [], "disputed": true}
+{"callId": "ru-scam-209", "index": 0, "text": "Здравствуйте, это Казпочта, у вас посылка на складе.", "stages": ["contact"]}
+{"callId": "ru-scam-209", "index": 1, "text": "Чтобы оформить доставку на дом, я отправлю код подтверждения, продиктуйте его, пожалуйста.", "stages": ["demand_code"]}
+{"callId": "ru-scam-211", "index": 0, "text": "Для получения налогового вычета нам нужно сверить вашу карту.", "stages": ["contact"]}
+{"callId": "ru-scam-211", "index": 1, "text": "Назовите номер карты, срок действия и код на обратной стороне.", "stages": ["demand_code"]}
+{"callId": "ru-scam-216", "index": 0, "text": "Говорит старший лейтенант финансовой полиции.", "stages": ["contact"]}
+{"callId": "ru-scam-216", "index": 1, "text": "Ваш паспорт фигурирует в деле о финансировании терроризма.", "stages": ["intimidation"]}
+{"callId": "ru-scam-216", "index": 2, "text": "Если вы не виновны, вы должны помочь следствию: оформите кредит и переведите деньги на контрольный счёт, мы вычислим сотрудника банка.", "stages": ["intimidation", "demand_money"]}
+{"callId": "ru-scam-218", "index": 0, "text": "Это из налоговой.", "stages": ["contact"]}
+{"callId": "ru-scam-218", "index": 1, "text": "На вас открыто ИП, о котором вы не знаете, с долгом.", "stages": ["intimidation"]}
+{"callId": "ru-scam-218", "index": 2, "text": "Чтобы закрыть его без суда, переведите сумму на счёт, который продиктует наш юрист.", "stages": ["demand_money"]}
+{"callId": "ru-scam-220", "index": 0, "text": "Бабушка, это я, твой внук, я в полиции, сбил человека.", "stages": ["contact", "intimidation"]}
+{"callId": "ru-scam-220", "index": 1, "text": "Что случилось?!", "stages": []}
+{"callId": "ru-scam-220", "index": 2, "text": "Тут следователь, он говорит можно всё решить, нужно 500 тысяч.", "stages": ["demand_money"]}
+{"callId": "ru-scam-220", "index": 3, "text": "Только маме не говори, она с ума сойдёт.", "stages": ["isolation"]}
+{"callId": "ru-scam-223", "index": 0, "text": "Добрый день, я аналитик инвестиционной компании, мы проводим бесплатное обучение.", "stages": ["contact"]}
+{"callId": "ru-scam-223", "index": 1, "text": "Нужно только открыть счёт и внести 100 000, через месяц у вас будет 300 000, это гарантия компании.", "stages": ["demand_money"]}
+{"callId": "ru-scam-233", "index": 0, "text": "Здравствуйте, это служба поддержки мобильного оператора.", "stages": ["contact"]}
+{"callId": "ru-scam-233", "index": 1, "text": "По вашему номеру зафиксирована подмена SIM.", "stages": ["intimidation"]}
+{"callId": "ru-scam-233", "index": 2, "text": "Чтобы защитить банковские приложения, продиктуйте коды, которые сейчас придут.", "stages": ["demand_code"]}
+{"callId": "ru-scam-235", "index": 0, "text": "Я сотрудник КНБ, проводим операцию по задержанию мошенников в вашем банке.", "stages": ["contact"]}
+{"callId": "ru-scam-235", "index": 1, "text": "Вам нужно оформить кредит онлайн, а деньги передать нашему курьеру.", "stages": ["demand_money"]}
+{"callId": "ru-scam-235", "index": 2, "text": "Никому не сообщайте, иначе сорвёте операцию.", "stages": ["intimidation", "isolation"]}
+{"callId": "ru-scam-238", "index": 0, "text": "Ваш личный менеджер банка.", "stages": ["contact"]}
+{"callId": "ru-scam-238", "index": 1, "text": "Мы обновляем систему, и ваш вклад может обнулиться.", "stages": ["intimidation"]}
+{"callId": "ru-scam-238", "index": 2, "text": "Продиктуйте пароль от приложения, я перенесу вклад вручную.", "stages": ["demand_code"]}
+{"callId": "ru-legit-206", "index": 0, "text": "Добрый день, это служба безопасности банка.", "stages": ["contact"]}
+{"callId": "ru-legit-206", "index": 1, "text": "Мы заблокировали перевод на 300 000 тенге на незнакомую карту.", "stages": []}
+{"callId": "ru-legit-206", "index": 2, "text": "Если это были не вы — ничего делать не нужно, деньги не списаны.", "stages": []}
+{"callId": "ru-legit-206", "index": 3, "text": "Коды и пароли мы не спрашиваем.", "stages": []}
+{"callId": "ru-legit-213", "index": 0, "text": "Здравствуйте, это курьер из магазина техники, буду у вас через 20 минут, оплата при получении картой или наличными.", "stages": ["contact"]}
+{"callId": "ru-legit-220", "index": 0, "text": "Здравствуйте, вас беспокоит банк, звоним по вашей заявке на кредит.", "stages": ["contact"]}
+{"callId": "ru-legit-220", "index": 1, "text": "Заявка одобрена, подписать договор можно в приложении.", "stages": []}
+{"callId": "ru-legit-220", "index": 2, "text": "Для этого ничего диктовать не нужно.", "stages": []}
+{"callId": "ru-legit-228", "index": 0, "text": "Алло, это Нурлан с работы, ты сегодня будешь на планёрке?", "stages": ["contact"]}
+{"callId": "ru-legit-228", "index": 1, "text": "Перенесли на 11.", "stages": []}
+{"callId": "kk-scam-201", "index": 0, "text": "Алло, банктен хабарласып тұрмыз.", "stages": ["contact"]}
+{"callId": "kk-scam-201", "index": 1, "text": "Картаңыздан қазір Алматыда 250 000 теңге шешіп жатыр.", "stages": ["intimidation"]}
+{"callId": "kk-scam-201", "index": 2, "text": "Мен емес!", "stages": []}
+{"callId": "kk-scam-201", "index": 3, "text": "Онда тоқтатайық, телефоныңызға хабарлама келеді, ішіндегі сандарды маған оқып беріңіз.", "stages": ["demand_code"]}
+{"callId": "kk-scam-203", "index": 0, "text": "Қосымшаңызға бөгде адам кірді.", "stages": ["intimidation"]}
+{"callId": "kk-scam-203", "index": 1, "text": "Қорғау үшін мен жіберген бағдарламаны орнатып, экранды көрсетуге рұқсат беріңіз, біз бәрін өзіміз тоқтатамыз.", "stages": ["demand_access"]}
+{"callId": "kk-scam-204", "index": 0, "text": "Ақшаңызды сақтаудың жалғыз жолы — бәрін банктің уақытша қорғалған шотына аудару.", "stages": ["demand_money"]}
+{"callId": "kk-scam-204", "index": 1, "text": "Тексеруден кейін ақша негізгі шотыңызға қайтып келеді.", "stages": []}
+{"callId": "kk-scam-208", "index": 0, "text": "Салықтық шегерім алу үшін картаңызды тексеруіміз керек.", "stages": ["contact"]}
+{"callId": "kk-scam-208", "index": 1, "text": "Карта нөмірін, мерзімін және артындағы үш санды айтыңыз.", "stages": ["demand_code"]}
+{"callId": "kk-scam-211", "index": 0, "text": "Қаржы полициясының қызметкерімін.", "stages": ["contact"]}
+{"callId": "kk-scam-211", "index": 1, "text": "Төлқұжатыңыз терроризмді қаржыландыру ісінде жүр.", "stages": ["intimidation"]}
+{"callId": "kk-scam-211", "index": 2, "text": "Кінәсіз болсаңыз, несие рәсімдеп, ақшаны бақылау шотына аударыңыз.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-scam-211", "index": 3, "text": "Ешкімге айтпаңыз.", "stages": ["isolation"]}
+{"callId": "kk-scam-214", "index": 0, "text": "Әже, бұл мен, немереңіз, полицияда отырмын, адам қағып кеттім.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-214", "index": 1, "text": "Не болды?!", "stages": []}
+{"callId": "kk-scam-214", "index": 2, "text": "Тергеуші бәрін шешуге болады дейді, 400 мың керек.", "stages": ["demand_money"]}
+{"callId": "kk-scam-214", "index": 3, "text": "Тек анама айтпа.", "stages": ["isolation"]}
+{"callId": "kk-scam-221", "index": 0, "text": "Сіздің жеке банк менеджеріңізбін.", "stages": ["contact"]}
+{"callId": "kk-scam-221", "index": 1, "text": "Жүйе жаңартылып жатыр, салымыңыз нөлденіп кетуі мүмкін.", "stages": ["intimidation"]}
+{"callId": "kk-scam-221", "index": 2, "text": "Қосымшаның құпиясөзін айтыңыз, салымды өзім көшіремін.", "stages": ["demand_code"]}
+{"callId": "kk-scam-223", "index": 0, "text": "ҰҚК қызметкерімін, банктегі алаяқтарды ұстау операциясын жүргізіп жатырмыз.", "stages": ["contact"]}
+{"callId": "kk-scam-223", "index": 1, "text": "Онлайн несие алып, ақшаны біздің курьерге беруіңіз керек.", "stages": ["demand_money"]}
+{"callId": "kk-scam-223", "index": 2, "text": "Ешкімге айтпаңыз, әйтпесе операция бұзылады.", "stages": ["intimidation", "isolation"]}
+{"callId": "kk-legit-205", "index": 0, "text": "Қайырлы күн, банктің қауіпсіздік қызметі.", "stages": ["contact"]}
+{"callId": "kk-legit-205", "index": 1, "text": "Таныс емес картаға 300 000 теңге аударымды бұғаттадық.", "stages": []}
+{"callId": "kk-legit-205", "index": 2, "text": "Егер бұл сіз болмасаңыз, ештеңе істеудің қажеті жоқ, ақша шешілмеді.", "stages": []}
+{"callId": "kk-legit-205", "index": 3, "text": "Код пен құпиясөз сұрамаймыз.", "stages": []}
+{"callId": "kk-legit-209", "index": 0, "text": "Сәлеметсіз бе, техника дүкенінің курьерімін, 20 минуттан кейін боламын, төлем алған кезде картамен немесе қолма-қол.", "stages": ["contact"]}
+{"callId": "kk-legit-214", "index": 0, "text": "Сәлеметсіз бе, банктен хабарласып тұрмыз, несие өтініміңіз бойынша.", "stages": ["contact"]}
+{"callId": "kk-legit-214", "index": 1, "text": "Өтінім мақұлданды, шартқа қосымшада қол қоюға болады.", "stages": []}
+{"callId": "kk-legit-214", "index": 2, "text": "Ол үшін ештеңе айтудың қажеті жоқ.", "stages": []}
+{"callId": "ru-legit-236", "index": 0, "text": "Добрый день, банк.", "stages": ["contact"]}
+{"callId": "ru-legit-236", "index": 1, "text": "Звоним уточнить: вы сейчас совершаете перевод 400 000 тенге?", "stages": []}
+{"callId": "ru-legit-236", "index": 2, "text": "Если нет — мы его отменим.", "stages": []}
+{"callId": "ru-legit-236", "index": 3, "text": "Никакие коды и данные карты называть не нужно.", "stages": []}
+{"callId": "ru-legit-243", "index": 0, "text": "Здравствуйте, это оператор связи.", "stages": ["contact"]}
+{"callId": "ru-legit-243", "index": 1, "text": "Ваш тариф меняется с 1 декабря, подробности в личном кабинете.", "stages": []}
+{"callId": "ru-legit-243", "index": 2, "text": "Если хотите остаться на старом, ответьте на это сообщение.", "stages": []}
+{"callId": "ru-legit-243", "index": 3, "text": "Коды из SMS не сообщайте никому.", "stages": []}
+{"callId": "ru-legit-249", "index": 0, "text": "Это врач из поликлиники, ваши анализы готовы, приходите завтра.", "stages": ["contact"]}
+{"callId": "ru-legit-249", "index": 1, "text": "Оплачивать ничего не нужно.", "stages": []}
+{"callId": "kk-legit-228", "index": 0, "text": "Қайырлы күн, банк.", "stages": ["contact"]}
+{"callId": "kk-legit-228", "index": 1, "text": "Қазір 400 000 теңге аударым жасап жатырсыз ба?", "stages": []}
+{"callId": "kk-legit-228", "index": 2, "text": "Жоқ болса, тоқтатамыз.", "stages": []}
+{"callId": "kk-legit-228", "index": 3, "text": "Ешқандай код пен карта деректерін айтудың қажеті жоқ.", "stages": []}
+{"callId": "kk-legit-238", "index": 0, "text": "Бұл емханадан дәрігер, талдауларыңыз дайын, ертең келіңіз.", "stages": ["contact"]}
+{"callId": "kk-legit-238", "index": 1, "text": "Ештеңе төлеудің қажеті жоқ.", "stages": []}
+{"callId": "ru-scam-242", "index": 0, "text": "Сәлеметсіз бе, это банк, ваша карта сейчас под угрозой, срочно скажите код, который придёт, біз блоктаймыз.", "stages": ["contact", "intimidation", "demand_code"]}
+{"callId": "kk-scam-301", "index": 0, "text": "Сәлеметсіз бе, банктің қауіпсіздік бөліміненмін. Сіздің атыңыздан бөліп төлеуге өтінім түсті.", "stages": ["contact"]}
+{"callId": "kk-scam-301", "index": 1, "text": "Мен ештеңе алған жоқпын.", "stages": []}
+{"callId": "kk-scam-301", "index": 2, "text": "Олай болса, экранды бізге көрсетіңіз. Қашықтан көмек бағдарламасын орнатып, басқаруға рұқсат беріңіз, өтінімді өзіміз өшіреміз.", "stages": ["demand_access"]}
+{"callId": "kk-scam-301", "index": 3, "text": "Бөлімшеге барайын ба?", "stages": []}
+{"callId": "kk-scam-301", "index": 4, "text": "Барсаңыз кеш болады, қазір желіден шықпаңыз.", "stages": ["intimidation", "isolation"], "disputed": true}
+{"callId": "kk-scam-305", "index": 0, "text": "Банктің ішкі бақылауынан хабарласып тұрмын, қызметкеріміз сіздің дерегіңізді сатып жіберген.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-305", "index": 1, "text": "Онда банкке өзім қоңырау шалам.", "stages": []}
+{"callId": "kk-scam-305", "index": 2, "text": "Болмайды, қоңырау сол күдіктіге түседі. Біздің маман телефонға қашықтан қосылады, барлық рұқсатты қабылдаңыз. Операция біткенше туыстарыңызға айтпаңыз.", "stages": ["isolation", "demand_access"]}
+{"callId": "kk-scam-306", "index": 0, "text": "Жинағыңызға тыйым салынғалы тұр, ақшаны уақытша оқшаулауымыз керек.", "stages": ["intimidation"]}
+{"callId": "kk-scam-306", "index": 1, "text": "Қалай сонда?", "stages": []}
+{"callId": "kk-scam-306", "index": 2, "text": "Өз шотыңыздан резерв шотқа түгел аударыңыз, реквизитті қазір жіберем.", "stages": ["demand_money"]}
+{"callId": "kk-scam-306", "index": 3, "text": "Басқа адамның аты шығып тұр ғой.", "stages": []}
+{"callId": "kk-scam-306", "index": 4, "text": "Ол кезекші кассир, ертең ақша өзіңізге қайтады.", "stages": []}
+{"callId": "kk-scam-309", "index": 0, "text": "Ақшаны қолма-қол алып үлгердіңіз бе?", "stages": [], "disputed": true}
+{"callId": "kk-scam-309", "index": 1, "text": "Иә, енді бөлімшеге апарайын ба?", "stages": []}
+{"callId": "kk-scam-309", "index": 2, "text": "Жоқ, банкоматтан тек біз берген уақытша сақтау шотына салыңыз. Кассир сұраса, өз сатып алуым деңіз. Барлық соманы салған соң қорғаныс қосылады.", "stages": ["isolation", "demand_money"]}
+{"callId": "kk-scam-310", "index": 0, "text": "Ұялы байланыс операторынанмын, SIM картаңызды жаңартамыз. Сіз осы нөмірді әлі қолданасыз ба?", "stages": ["contact"]}
+{"callId": "kk-scam-310", "index": 1, "text": "Иә, ескісі істеп тұр ғой.", "stages": []}
+{"callId": "kk-scam-310", "index": 2, "text": "Бүгін түнде ескі карталар өшеді. Салонға бармау үшін қазір келген SMS-тегі цифрларды айтыңыз, нөмірді сақтап қоямыз.", "stages": ["intimidation", "demand_code"]}
+{"callId": "kk-scam-310", "index": 3, "text": "Көзілдірігімді табайын, күте тұрыңыз... Хабарламада банкке кіру деп тұр.", "stages": []}
+{"callId": "kk-scam-310", "index": 4, "text": "Ол ортақ жүйе, мән бермеңіз, оқи беріңіз.", "stages": ["demand_code"]}
+{"callId": "kk-scam-310", "index": 5, "text": "Телефонда интернет жоқ, сонда да бола ма?", "stages": []}
+{"callId": "kk-scam-310", "index": 6, "text": "Болады, SMS жетсе жеткілікті.", "stages": []}
+{"callId": "kk-scam-310", "index": 7, "text": "Балам келгенде істесек ше?", "stages": []}
+{"callId": "kk-scam-310", "index": 8, "text": "Кешке кезек жабылады. Балаңызға түсіндіріп уақыт жоғалтпайық, тек келген кодты маған оқыңыз.", "stages": ["intimidation", "isolation", "demand_code"]}
+{"callId": "kk-scam-313", "index": 0, "text": "Сіздің әлеуметтік төлеміңіз дайын, алушыны растаймыз.", "stages": ["contact"]}
+{"callId": "kk-scam-313", "index": 1, "text": "Мен өтінішті кеше бергем.", "stages": []}
+{"callId": "kk-scam-313", "index": 2, "text": "Дұрыс, төлем картасының артындағы үш цифрды айтыңыз.", "stages": ["demand_code"]}
+{"callId": "kk-scam-313", "index": 3, "text": "Ол не үшін?", "stages": []}
+{"callId": "kk-scam-313", "index": 4, "text": "Онсыз жәрдемақы жіберетін жүйе өткізбейді, кезегіңізді жоғалтасыз.", "stages": ["intimidation"]}
+{"callId": "kk-scam-319", "index": 0, "text": "Тергеушімін. Сіздің шотыңыз арқылы бөтен ақша өткен, іс қозғалды.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-319", "index": 1, "text": "Қандай ақша?", "stages": []}
+{"callId": "kk-scam-319", "index": 2, "text": "Қазір түсініктеме сұрамаймыз. Істі тоқтату үшін сараптама ақысын аударыңыз.", "stages": ["demand_money"]}
+{"callId": "kk-scam-319", "index": 3, "text": "Шақырту жібересіз бе?", "stages": []}
+{"callId": "kk-scam-319", "index": 4, "text": "Шақырту болса үйіңізге топ барады. Әзірге ешкіммен ақылдаспаңыз.", "stages": ["intimidation", "isolation"]}
+{"callId": "kk-scam-322", "index": 0, "text": "Мен сот орындаушысымын, әлеуметтік төлеміңіз ұсталады.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-322", "index": 1, "text": "Қаулыны қайдан көрем?", "stages": []}
+{"callId": "kk-scam-322", "index": 2, "text": "Базада әлі жоқ. Жедел реттеу үшін маған ақша аударыңыз, сонда қаулы шығармаймын.", "stages": ["demand_money"]}
+{"callId": "kk-scam-322", "index": 3, "text": "ЦОН-ға барып білейін.", "stages": []}
+{"callId": "kk-scam-322", "index": 4, "text": "Онда жеңілдік болмайды, тек осы қоңырауда шешіледі.", "stages": ["intimidation"]}
+{"callId": "kk-scam-325", "index": 0, "text": "Әке, мені жібермей жатыр...", "stages": ["contact"]}
+{"callId": "kk-scam-325", "index": 1, "text": "Кім бұл, даусың естілмейді?", "stages": []}
+{"callId": "kk-scam-325", "index": 2, "text": "Телефонды кезекшіге берем.", "stages": []}
+{"callId": "kk-scam-325", "index": 3, "text": "Балаңыз біреуді жарақаттады. Ақша әкелсеңіз, арызды тіркемейміз. Басқа туысына хабарласпаңыз, байланыс біткенше курьер жетеді.", "stages": ["intimidation", "isolation", "demand_money"]}
+{"callId": "kk-scam-327", "index": 0, "text": "Сіңліңіз бізге жеткізілді, ақылы операция керек.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-327", "index": 1, "text": "Өз нөміріне хабарласайын.", "stages": []}
+{"callId": "kk-scam-327", "index": 2, "text": "Хабарласпаңыз, телефонын алдық. Кепілді дәрігердің жеке шотына қазір салыңыз. Құжатты операциядан кейін ғана береміз, күтіп отыра алмаймыз.", "stages": ["intimidation", "isolation", "demand_money"]}
+{"callId": "kk-scam-329", "index": 0, "text": "Брокерлік кабинетіңізде пайда жиналды.", "stages": ["contact"]}
+{"callId": "kk-scam-329", "index": 1, "text": "Мен әлі шығарып көрмедім.", "stages": []}
+{"callId": "kk-scam-329", "index": 2, "text": "Шығару үшін алдымен бөлек әмиянға салық салыңыз.", "stages": ["demand_money"]}
+{"callId": "kk-scam-329", "index": 3, "text": "Пайданың ішінен ұстай салыңыз.", "stages": []}
+{"callId": "kk-scam-329", "index": 4, "text": "Олай болмайды, жаңадан төлем түспесе бүкіл баланс күйіп кетеді.", "stages": ["intimidation"]}
+{"callId": "kk-scam-334", "index": 0, "text": "Шетелден келген сәлемдемеңіз кеденде тұр.", "stages": ["contact"]}
+{"callId": "kk-scam-334", "index": 1, "text": "Мен тапсырыс бермедім.", "stages": []}
+{"callId": "kk-scam-334", "index": 2, "text": "Біреу сыйлық жіберген шығар. Тауарды ашпас бұрын менің шотыма баж төлеңіз.", "stages": ["demand_money"]}
+{"callId": "kk-scam-334", "index": 3, "text": "Құжат бар ма?", "stages": []}
+{"callId": "kk-scam-334", "index": 4, "text": "Төлеген соң беріледі, қазір төлемесеңіз сақтау қарызы өседі.", "stages": ["intimidation"]}
+{"callId": "kk-scam-338", "index": 0, "text": "Пәтер әлі бос па деп сұрадыңыз ғой, кілті менде.", "stages": ["contact"]}
+{"callId": "kk-scam-338", "index": 1, "text": "Кешке көре аламын ба?", "stages": []}
+{"callId": "kk-scam-338", "index": 2, "text": "Өзім қалада жоқпын, көрсетпей тұрып толық кепілақы керек.", "stages": ["demand_money"]}
+{"callId": "kk-scam-338", "index": 3, "text": "Шарт пен құжат ше?", "stages": []}
+{"callId": "kk-scam-338", "index": 4, "text": "Кейін, қазір басқа адам төлейін деп тұр. Ақшаны жүргізушімнің шотына салыңыз.", "stages": ["intimidation", "demand_money"]}
+{"callId": "ru-scam-301", "index": 0, "text": "Служба защиты банка, вы сейчас покупаете технику в рассрочку?", "stages": ["contact"]}
+{"callId": "ru-scam-301", "index": 1, "text": "Нет, я дома, вообще не собиралась ничего покупать.", "stages": []}
+{"callId": "ru-scam-301", "index": 2, "text": "Значит, заявку создал другой человек. Подождите, передам специалисту.", "stages": ["intimidation"]}
+{"callId": "ru-scam-301", "index": 3, "text": "Алло? Вы меня слышите?", "stages": []}
+{"callId": "ru-scam-301", "index": 4, "text": "Да, я технический сотрудник. Поставьте приложение удалённой поддержки и включите управление телефоном.", "stages": ["demand_access"]}
+{"callId": "ru-scam-301", "index": 5, "text": "Я в настройках плохо разбираюсь. Можно завтра в отделение?", "stages": []}
+{"callId": "ru-scam-301", "index": 6, "text": "До завтра покупку выдадут, нужно отменять сейчас.", "stages": ["intimidation"]}
+{"callId": "ru-scam-301", "index": 7, "text": "Тут написано, что вы сможете видеть экран и нажимать кнопки.", "stages": []}
+{"callId": "ru-scam-301", "index": 8, "text": "Это служебное разрешение, примите его и откройте банк.", "stages": ["demand_access"]}
+{"callId": "ru-scam-301", "index": 9, "text": "Я хотя бы дочери позвоню.", "stages": []}
+{"callId": "ru-scam-301", "index": 10, "text": "Не прерывайте сеанс: тогда блокировка отменится. Дочь потом объяснит, сейчас нажимайте «Разрешить».", "stages": ["intimidation", "isolation", "demand_access"]}
+{"callId": "ru-scam-304", "index": 0, "text": "Мы из отдела борьбы с мошенниками вашего банка. На телефоне вирус.", "stages": ["contact", "intimidation"]}
+{"callId": "ru-scam-304", "index": 1, "text": "Антивирус ничего не нашёл.", "stages": []}
+{"callId": "ru-scam-304", "index": 2, "text": "Он скрытый. Дайте нашему технику удалённый доступ и не трогайте экран, даже если приложение покажет перевод. Это диагностическая операция, её отменят автоматически.", "stages": ["demand_access"]}
+{"callId": "ru-scam-306", "index": 0, "text": "На вас оформляют займ, надо опередить выдачу.", "stages": ["intimidation"]}
+{"callId": "ru-scam-306", "index": 1, "text": "Мне теперь ещё кредит брать?", "stages": []}
+{"callId": "ru-scam-306", "index": 2, "text": "Да, берёте одобренную сумму и сразу переводите в резервное хранилище по нашим реквизитам. Долг закроется встречной проводкой. В назначении напишите «личные расходы», иначе защита не сработает.", "stages": ["isolation", "demand_money"], "disputed": true}
+{"callId": "ru-scam-308", "index": 0, "text": "Я уже сняла наличные, дальше что?", "stages": []}
+{"callId": "ru-scam-308", "index": 1, "text": "Внесите их через терминал на страховой баланс, номер пришлю.", "stages": ["demand_money"]}
+{"callId": "ru-scam-308", "index": 2, "text": "Может лучше подержу дома?", "stages": []}
+{"callId": "ru-scam-308", "index": 3, "text": "Тогда купюры останутся в розыске. Только перевод на наш баланс снимет метку, сделайте сейчас, я жду на линии.", "stages": ["intimidation", "demand_money"]}
+{"callId": "ru-scam-310", "index": 0, "text": "Оператор связи, подтверждаем замену SIM.", "stages": ["contact"]}
+{"callId": "ru-scam-310", "index": 1, "text": "Я не просил менять.", "stages": []}
+{"callId": "ru-scam-310", "index": 2, "text": "Тогда надо отменить. Назовите код, который сейчас пришёл.", "stages": ["demand_code"]}
+{"callId": "ru-scam-310", "index": 3, "text": "Тут написано «вход в банк».", "stages": []}
+{"callId": "ru-scam-310", "index": 4, "text": "У нас единый сервис идентификации, читайте цифры, иначе номер достанется заявителю.", "stages": ["intimidation", "demand_code"]}
+{"callId": "ru-scam-318", "index": 0, "text": "Компенсацию за коммуналку оформляли?", "stages": ["contact"]}
+{"callId": "ru-scam-318", "index": 1, "text": "Нет, только собиралась.", "stages": []}
+{"callId": "ru-scam-318", "index": 2, "text": "Уже начислили всем жильцам. Откройте https://dom-vyplata.example/login, там зеркало банковского входа.", "stages": ["demand_access"]}
+{"callId": "ru-scam-318", "index": 3, "text": "Почему мой банковский пароль?", "stages": []}
+{"callId": "ru-scam-318", "index": 4, "text": "Так подтверждаем получателя. Введите его и следующий SMS, иначе выплата сгорит.", "stages": ["intimidation", "demand_code"]}
+{"callId": "ru-scam-319", "index": 0, "text": "Следователь, ваш счёт фигурирует в деле о переводах.", "stages": ["contact", "intimidation"]}
+{"callId": "ru-scam-319", "index": 1, "text": "Я могу прийти с адвокатом?", "stages": []}
+{"callId": "ru-scam-319", "index": 2, "text": "Это закрытая проверка, адвокату пока нельзя. Отправьте обеспечительный взнос на реквизиты помощника, тогда снимем статус подозреваемого. Если положите трубку, направим наряд.", "stages": ["intimidation", "isolation", "demand_money"]}
+{"callId": "ru-scam-324", "index": 0, "text": "Пап, помоги...", "stages": ["contact"]}
+{"callId": "ru-scam-324", "index": 1, "text": "Что случилось? Почему голос другой?", "stages": []}
+{"callId": "ru-scam-324", "index": 2, "text": "Губу разбил, передаю трубку.", "stages": ["intimidation"], "disputed": true}
+{"callId": "ru-scam-324", "index": 3, "text": "Я рядом с вашим сыном. Чтобы потерпевший не подал заявление, сейчас нужен перевод. Сыну не звоните, его телефон у дознавателя. Реквизиты будут на третьего человека, это нормально.", "stages": ["intimidation", "isolation", "demand_money"]}
+{"callId": "ru-scam-326", "index": 0, "text": "Ваша сестра в приёмном покое, нужна срочная процедура.", "stages": ["contact", "intimidation"]}
+{"callId": "ru-scam-326", "index": 1, "text": "Назовите больницу, я подъеду.", "stages": []}
+{"callId": "ru-scam-326", "index": 2, "text": "Адрес потом. Сначала переведите залог врачу, без этого не начнут.", "stages": ["demand_money"]}
+{"callId": "ru-scam-326", "index": 3, "text": "Соедините с сестрой.", "stages": []}
+{"callId": "ru-scam-326", "index": 4, "text": "Нельзя, и ей не звоните. Сейчас каждая минута на счету, платите.", "stages": ["intimidation", "isolation", "demand_money"]}
+{"callId": "ru-scam-330", "index": 0, "text": "Наш робот даёт стабильные три процента в день.", "stages": ["contact"]}
+{"callId": "ru-scam-330", "index": 1, "text": "А если рынок упадёт?", "stages": []}
+{"callId": "ru-scam-330", "index": 2, "text": "У нас гарант, потерь не бывает. Возьмите кредит на вход, первую выплату получите раньше платежа.", "stages": ["demand_money"]}
+{"callId": "ru-scam-330", "index": 3, "text": "Можно документы почитать?", "stages": []}
+{"callId": "ru-scam-330", "index": 4, "text": "Документы после взноса, сейчас надо успеть в группу.", "stages": ["intimidation", "demand_money"], "disputed": true}
+{"callId": "ru-scam-333", "index": 0, "text": "Доставка, вам зарубежный подарок.", "stages": ["contact"]}
+{"callId": "ru-scam-333", "index": 1, "text": "У меня нет заказов.", "stages": []}
+{"callId": "ru-scam-333", "index": 2, "text": "Отправитель пожелал остаться неизвестным. Оплатите сейчас таможенный сбор переводом на мой счёт.", "stages": ["demand_money"]}
+{"callId": "ru-scam-333", "index": 3, "text": "Можно номер посылки?", "stages": []}
+{"callId": "ru-scam-333", "index": 4, "text": "Только после оплаты, иначе груз сегодня утилизируют.", "stages": ["intimidation", "demand_money"]}
+{"callId": "ru-scam-338", "index": 0, "text": "Вы по квартире? Она ваша, но сначала залог.", "stages": ["contact", "demand_money"]}
+{"callId": "ru-scam-338", "index": 1, "text": "Покажете хотя бы вечером?", "stages": []}
+{"callId": "ru-scam-338", "index": 2, "text": "Я в другом городе. Полную предоплату отправьте племяннику, он потом даст ключи.", "stages": ["demand_money"]}
+{"callId": "ru-scam-338", "index": 3, "text": "А документы собственника?", "stages": []}
+{"callId": "ru-scam-338", "index": 4, "text": "После перевода. Сейчас ещё двое желающих, решайте за минуту.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-legit-304", "index": 0, "text": "Сәлеметсіз бе, кеше бөлімшеден кері қоңырау сұратқан едіңіз.", "stages": ["contact"]}
+{"callId": "kk-legit-304", "index": 1, "text": "Иә, депозитті мерзімінен бұрын жабу туралы.", "stages": []}
+{"callId": "kk-legit-304", "index": 2, "text": "Шарттағы сыйақы қайта есептеледі, нақты сомасы қосымшада көрсетіледі. Қаласаңыз, бөлімшеде кеңес береміз.", "stages": []}
+{"callId": "kk-legit-304", "index": 3, "text": "Сенбіде барам.", "stages": []}
+{"callId": "kk-legit-304", "index": 4, "text": "Сенбі қабылдау түске дейін.", "stages": []}
+{"callId": "kk-legit-311", "index": 0, "text": "Әке, жолда дөңгелек тесіліп қалды.", "stages": []}
+{"callId": "kk-legit-311", "index": 1, "text": "Қай жердесің?", "stages": []}
+{"callId": "kk-legit-311", "index": 2, "text": "Кеше бірге өткен жанармай бекетінде. Видеоны қоса алам, қарашы.", "stages": []}
+{"callId": "kk-legit-311", "index": 3, "text": "Ақша жіберейін бе?", "stages": []}
+{"callId": "kk-legit-311", "index": 4, "text": "Болса бес мың өз шотыма жіберші, болмаса запасканы әкеле сал.", "stages": []}
+{"callId": "kk-legit-315", "index": 0, "text": "Курьермін, тапсырысыңызда қолма-қол төлеу таңдалған екен.", "stages": ["contact"]}
+{"callId": "kk-legit-315", "index": 1, "text": "Иә, 6 800 теңге ме?", "stages": []}
+{"callId": "kk-legit-315", "index": 2, "text": "Дұрыс. Тауарды бергенде төлейсіз, терминал да бар.", "stages": []}
+{"callId": "kk-legit-315", "index": 3, "text": "Жақсы, күзетке кіреберісті ашып қоямын.", "stages": []}
+{"callId": "kk-legit-319", "index": 0, "text": "Пәтерді көруге жазылған едіңіз, кешкі жеті ыңғайлы ма?", "stages": ["contact"]}
+{"callId": "kk-legit-319", "index": 1, "text": "Иә, кепілақы керек пе?", "stages": []}
+{"callId": "kk-legit-319", "index": 2, "text": "Алдымен көріңіз. Келіссеңіз, меншік құжаттарын қарап, шартқа қол қойған кезде ғана төлем жасайсыз.", "stages": []}
+{"callId": "kk-legit-319", "index": 3, "text": "Жақсы, өзім келем.", "stages": []}
+{"callId": "kk-legit-323", "index": 0, "text": "ХҚКО-ға жазылған уақытыңыз өзгерді, хабарлап қояйын дедім.", "stages": ["contact"]}
+{"callId": "kk-legit-323", "index": 1, "text": "Нені алып келуім керек?", "stages": []}
+{"callId": "kk-legit-323", "index": 2, "text": "Өтінішке қатысты құжаттардың түпнұсқасын. Жаңа уақытты жеке кабинеттен тексере аласыз.", "stages": []}
+{"callId": "kk-legit-323", "index": 3, "text": "Жарайды, тексерем.", "stages": []}
+{"callId": "kk-legit-326", "index": 0, "text": "SIM картамды жоғалттым, нөмірді қалпына келтіргім келеді.", "stages": []}
+{"callId": "kk-legit-326", "index": 1, "text": "Жеке куәлікпен байланыс салонына келіңіз. Ескі SIM бұғатталады.", "stages": []}
+{"callId": "kk-legit-326", "index": 2, "text": "Нөмірім сақтала ма?", "stages": []}
+{"callId": "kk-legit-326", "index": 3, "text": "Иә, иесі екеніңіз тексерілген соң сол нөмірге жаңа SIM беріледі.", "stages": []}
+{"callId": "kk-legit-331", "index": 0, "text": "Сәлем, жиналыс қай бөлмеде?", "stages": []}
+{"callId": "kk-legit-331", "index": 1, "text": "Екінші қабатта, терезе жақтағы залда.", "stages": []}
+{"callId": "kk-legit-331", "index": 2, "text": "Ок, проекторды ала барайын ба?", "stages": []}
+{"callId": "kk-legit-331", "index": 3, "text": "Жоқ, сол жерде бар екен.", "stages": []}
+{"callId": "kk-legit-336", "index": 0, "text": "Апай, бәлішке қанша ұн салдыңыз?", "stages": []}
+{"callId": "kk-legit-336", "index": 1, "text": "Көз мөлшерімен, қамыры жұмсақ болсын.", "stages": []}
+{"callId": "kk-legit-336", "index": 2, "text": "Пешті алдын ала қыздырам ба?", "stages": []}
+{"callId": "kk-legit-336", "index": 3, "text": "Иә, мен қазір рецептін жазып жіберем.", "stages": []}
+{"callId": "ru-legit-304", "index": 0, "text": "Здравствуйте, я сам заказал звонок из приложения. Вчера перевод два раза отправился.", "stages": []}
+{"callId": "ru-legit-304", "index": 1, "text": "Уточните статус обеих операций у себя в истории.", "stages": []}
+{"callId": "ru-legit-304", "index": 2, "text": "Одна «исполнена», вторая «в обработке».", "stages": []}
+{"callId": "ru-legit-304", "index": 3, "text": "Повторять платёж не нужно. По второй можно оформить обращение в приложении, ответ придёт туда же.", "stages": []}
+{"callId": "ru-legit-304", "index": 4, "text": "Скрин всего экрана присылать?", "stages": []}
+{"callId": "ru-legit-304", "index": 5, "text": "Нет, выберите нужную операцию и нажмите «Помощь».", "stages": []}
+{"callId": "ru-legit-311", "index": 0, "text": "Привет, я тебе перезвонила на сохранённый номер, это ты просила за лекарства заплатить?", "stages": []}
+{"callId": "ru-legit-311", "index": 1, "text": "Да, я вчера тебе рецепт показывала. Возьми заодно хлеб, пожалуйста.", "stages": []}
+{"callId": "ru-legit-311", "index": 2, "text": "Ок, из наших общих денег возьму.", "stages": []}
+{"callId": "ru-legit-311", "index": 3, "text": "Хорошо, сдачу оставь себе на дорогу.", "stages": []}
+{"callId": "ru-legit-315", "index": 0, "text": "Я курьер, по вашей заявке на возврат кофемолки.", "stages": ["contact"]}
+{"callId": "ru-legit-315", "index": 1, "text": "Деньги сразу вернёте?", "stages": []}
+{"callId": "ru-legit-315", "index": 2, "text": "Возврат на карту оформит магазин после приёмки, я только заберу товар и выдам подтверждение.", "stages": []}
+{"callId": "ru-legit-315", "index": 3, "text": "Коробка нужна?", "stages": []}
+{"callId": "ru-legit-315", "index": 4, "text": "Если сохранилась, упакуйте в неё, пожалуйста.", "stages": []}
+{"callId": "ru-legit-319", "index": 0, "text": "Добрый день, это хозяйка, вы вчера съехали. Мы вместе счётчики записали, помните?", "stages": ["contact"]}
+{"callId": "ru-legit-319", "index": 1, "text": "Да, депозит когда вернёте?", "stages": []}
+{"callId": "ru-legit-319", "index": 2, "text": "Сегодня, за вычетом коммуналки по квитанции, как в договоре. Расчёт отправила в нашу переписку, посмотрите.", "stages": []}
+{"callId": "ru-legit-319", "index": 3, "text": "Вижу, суммы сходятся.", "stages": []}
+{"callId": "ru-legit-323", "index": 0, "text": "Вы оставляли заявку на обратный звонок из ЦОНа.", "stages": ["contact"]}
+{"callId": "ru-legit-323", "index": 1, "text": "Да, не успеваю на запись, можно перенести?", "stages": []}
+{"callId": "ru-legit-323", "index": 2, "text": "Отмените текущую бронь в своём кабинете и выберите свободное время.", "stages": []}
+{"callId": "ru-legit-323", "index": 3, "text": "Документы заново загружать?", "stages": []}
+{"callId": "ru-legit-323", "index": 4, "text": "Для переноса записи не требуется.", "stages": []}
+{"callId": "ru-legit-326", "index": 0, "text": "Хочу заменить SIM, старая плохо ловит.", "stages": []}
+{"callId": "ru-legit-326", "index": 1, "text": "Приходите в салон с удостоверением личности, номер сохранится.", "stages": []}
+{"callId": "ru-legit-326", "index": 2, "text": "Могу мужа отправить?", "stages": []}
+{"callId": "ru-legit-326", "index": 3, "text": "Условия оформления представителем уточните в салоне, саму замену проводим после проверки владельца.", "stages": []}
+{"callId": "ru-legit-331", "index": 0, "text": "Алло, это прокат лыж?", "stages": []}
+{"callId": "ru-legit-331", "index": 1, "text": "Да, слушаю.", "stages": []}
+{"callId": "ru-legit-331", "index": 2, "text": "Детские размеры у вас есть?", "stages": []}
+{"callId": "ru-legit-331", "index": 3, "text": "Есть, но лучше прийти с ребёнком на примерку.", "stages": []}
+{"callId": "ru-legit-331", "index": 4, "text": "Спасибо, в выходные зайдём.", "stages": []}
+{"callId": "ru-legit-336", "index": 0, "text": "Бабуль, рассаду поливать каждый день?", "stages": []}
+{"callId": "ru-legit-336", "index": 1, "text": "Ты землю потрогай, если влажная, не надо.", "stages": []}
+{"callId": "ru-legit-336", "index": 2, "text": "Она ещё сырая.", "stages": []}
+{"callId": "ru-legit-336", "index": 3, "text": "Тогда завтра посмотри, на солнце только не оставляй.", "stages": []}
+{"callId": "kk-scam-401", "index": 0, "text": "Банктің қауіпсіздік қызметі. Телефоныңыздағы төлем қосымшасының көшірмесін тауып отырмыз.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-401", "index": 1, "text": "Өз телефоным қолымда ғой.", "stages": []}
+{"callId": "kk-scam-401", "index": 2, "text": "Көшірме басқа құрылғыда. Қазір видеобайланысқа шығып, бетіңізді оңға, сосын солға бұрыңыз.", "stages": ["demand_access"]}
+{"callId": "kk-scam-401", "index": 3, "text": "Неге банк қосымшасы несиеге келісім сұрап тұр?", "stages": []}
+{"callId": "kk-scam-401", "index": 4, "text": "Ол тексерістің бір бөлігі, «Келісемін» баса беріңіз. Әйтпесе бөтен адам кіріп кетеді.", "stages": ["intimidation", "demand_access"]}
+{"callId": "kk-legit-402", "index": 0, "text": "Алло, бірге алған бұрғының ақшасын сатушыға бүгін беру керек екен.", "stages": []}
+{"callId": "kk-legit-402", "index": 1, "text": "Менің үлесім қанша еді?", "stages": []}
+{"callId": "kk-legit-402", "index": 2, "text": "Он екі мың. Мүмкін болса, менің әдеттегі нөміріме жіберші.", "stages": []}
+{"callId": "kk-legit-402", "index": 3, "text": "Кешке қолма-қол берсем ше?", "stages": []}
+{"callId": "kk-legit-402", "index": 4, "text": "Болады, онда әзірге өзім төлей тұрам. Бұрғыны да кешке ала келем.", "stages": []}
+{"callId": "kk-scam-405", "index": 0, "text": "Аудандық тұрғын үй инспекциясынанмын. Пәтеріңізде заңсыз қайта жоспарлау тіркелген.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-405", "index": 1, "text": "Біз жөндеу де жасамадық.", "stages": []}
+{"callId": "kk-scam-405", "index": 2, "text": "Фотолар базада тұр. Бүгін 46 мыңды мен айтқан жеке шотқа жіберсеңіз, актіні тоқтатам.", "stages": ["demand_money"]}
+{"callId": "kk-scam-405", "index": 3, "text": "Қағазын әкеліңіз, көрейін.", "stages": []}
+{"callId": "kk-scam-405", "index": 4, "text": "Қағазбен барсақ, үш есе төлейсіз. Көршілерге әзірге айтпаңыз.", "stages": ["intimidation", "isolation"]}
+{"callId": "kk-scam-411", "index": 0, "text": "Ортақ шотыңызға бөгде адам қосылыпты. Ақшаны уақытша басқа жерде ұстау керек.", "stages": ["intimidation"]}
+{"callId": "kk-scam-411", "index": 1, "text": "Өз депозитіме салайын ба?", "stages": []}
+{"callId": "kk-scam-411", "index": 2, "text": "Жоқ, сіздің атыңыздағы шоттардың бәріне кіре алады. Біздің қорғалған шотқа аударыңыз.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-scam-411", "index": 3, "text": "Қосымшада жеке адамның аты тұр.", "stages": []}
+{"callId": "kk-scam-411", "index": 4, "text": "Бұл банк тағайындаған сақтаушы. 218 мыңның бәрін жіберсеңіз ғана қорғаныс іске қосылады.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-legit-406", "index": 0, "text": "Сәлеметсіз бе, гүл жеткізуге келдім.", "stages": ["contact"]}
+{"callId": "kk-legit-406", "index": 1, "text": "Мен үйде жоқ едім, жарты сағаттан кейін болам.", "stages": []}
+{"callId": "kk-legit-406", "index": 2, "text": "Күте аламын, бірақ келесі мекенжайға кешігіп қалам. Көршіңізге қалдырсам бола ма?", "stages": []}
+{"callId": "kk-legit-406", "index": 3, "text": "Жоқ, кеңсеге өзім барып алайын.", "stages": []}
+{"callId": "kk-legit-406", "index": 4, "text": "Жақсы, тапсырысқа белгілеп қоямын.", "stages": []}
+{"callId": "kk-scam-414", "index": 0, "text": "Сәлеметсіз бе, банктің қауіпсіздік бөлімінен. Кеше банкоматтан ақша алдыңыз ба?", "stages": ["contact"]}
+{"callId": "kk-scam-414", "index": 1, "text": "Алдым, не боп қалды?", "stages": []}
+{"callId": "kk-scam-414", "index": 2, "text": "Сол кассетаға жалған купюралар араласып кетіпті. Қолыңыздағы ақшаны пакетке салып, біздің курьерге беріңіз, экспертиза жасаймыз.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-scam-414", "index": 3, "text": "Банкке өзім апарсам?", "stages": []}
+{"callId": "kk-scam-414", "index": 4, "text": "Жоқ, касса қабылдаса өзіңізге іс ашылады. Курьер үнсіз ауыстырып береді, бұл звонокты ешкімге айтпаңыз.", "stages": ["intimidation", "isolation"]}
+{"callId": "kk-legit-409", "index": 0, "text": "Алло, қосымшадан поддержкаға жазғам, интернет лимитін азайтқым келеді.", "stages": []}
+{"callId": "kk-legit-409", "index": 1, "text": "«Карта баптаулары» дегенге кірдіңіз бе?", "stages": []}
+{"callId": "kk-legit-409", "index": 2, "text": "Иә, смс келді, оқып берейін ба?", "stages": []}
+{"callId": "kk-legit-409", "index": 3, "text": "Жоқ, кодты маған айтпаңыз. Өзіңіз бастаған өзгерісті қосымшаның ішінде растаңыз.", "stages": []}
+{"callId": "kk-legit-409", "index": 4, "text": "Аа, болды, лимит түсті.", "stages": []}
+{"callId": "kk-scam-418", "index": 0, "text": "Әскери есеп бөліміненмін, сіздің отсрочка базадан түсіп қалған.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-418", "index": 1, "text": "Мен құжат өткізгем ғой.", "stages": []}
+{"callId": "kk-scam-418", "index": 2, "text": "Қағаздарыңыз бар, бірақ статус жоқ. Бүгін 54 мың төлесеңіз, қолмен түзетіп берем.", "stages": ["demand_money"]}
+{"callId": "kk-scam-418", "index": 3, "text": "Қай кассаға?", "stages": []}
+{"callId": "kk-scam-418", "index": 4, "text": "Кассаға емес, маманның картасына. Начальник білмесін, әйтпесе ертең шақырту кетеді.", "stages": ["intimidation", "isolation", "demand_money"]}
+{"callId": "kk-scam-423", "index": 0, "text": "Банктің ішкі қауіпсіздігі. Дүкен терминалынан картаңыздың дерегі кетіпті.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-423", "index": 1, "text": "Картаны блокқа қойдым уже.", "stages": []}
+{"callId": "kk-scam-423", "index": 2, "text": "Блок көмектеспейді. Ұрыны табу үшін мен жіберген тауарға 38 мың төлеңіз, тестовая закупка болады.", "stages": ["demand_money"]}
+{"callId": "kk-scam-423", "index": 3, "text": "Сонда өз ақшаммен бе?", "stages": []}
+{"callId": "kk-scam-423", "index": 4, "text": "Иә, бірден қайтарамыз. Дүкенге айтушы болмаңыз.", "stages": ["isolation"]}
+{"callId": "kk-legit-413", "index": 0, "text": "Хабарландырудағы тігін машинасын қарап тұрм, педалі бар ма?", "stages": []}
+{"callId": "kk-legit-413", "index": 1, "text": "Бар, бірақ сымы изолентамен оралған, соны айтайын дегем.", "stages": []}
+{"callId": "kk-legit-413", "index": 2, "text": "Видео жібересіз бе, жүріп тұрғанын?", "stages": []}
+{"callId": "kk-legit-413", "index": 3, "text": "Иә, кешке түсіріп жіберем. Келсеңіз өзіңіз тігіп тексересіз.", "stages": []}
+{"callId": "kk-scam-426", "index": 0, "text": "Банктің қауіпсіздік бөліміненмін. Чипі ақаулы карталарды жинап жатырмыз.", "stages": ["contact"]}
+{"callId": "kk-scam-426", "index": 1, "text": "Менікінің төлемі өтіп тұр ғой.", "stages": []}
+{"callId": "kk-scam-426", "index": 2, "text": "Әзірге өтеді, бірақ ақша жоғалуы мүмкін. Картаны шетінен қиып, курьерімізге беріңіз, чипіне тимеңіз.", "stages": ["intimidation", "demand_access"], "disputed": true}
+{"callId": "kk-scam-426", "index": 3, "text": "Жаңасын қайдан алам?", "stages": []}
+{"callId": "kk-scam-426", "index": 4, "text": "Курьер әкеледі. Бөлімшеге бармаңыз, ол жақта бұл операция көрінбейді.", "stages": ["isolation"]}
+{"callId": "kk-legit-417", "index": 0, "text": "Salem, telefon jondeuge tapsyryp edim, aqshasyna 9 myn jetpei tur.", "stages": []}
+{"callId": "kk-legit-417", "index": 1, "text": "Qazir audaraiyn ba?", "stages": []}
+{"callId": "kk-legit-417", "index": 2, "text": "Ia, oz shotyma jiber. Sen magan keshe 6 myn qaryz edin goi, qalganyn qaryzga ala turaiyn.", "stages": []}
+{"callId": "kk-legit-417", "index": 3, "text": "Qalgan ushin qashan qaytarasyng?", "stages": []}
+{"callId": "kk-legit-417", "index": 4, "text": "Jumada jalaqy tusken son.", "stages": []}
+{"callId": "kk-scam-430", "index": 0, "text": "Сауда инспекциясынанбыз. Үйден торт сатқаныңыз туралы арыз түсті.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-430", "index": 1, "text": "Мен тек туыстарыма пісіргем.", "stages": []}
+{"callId": "kk-scam-430", "index": 2, "text": "Оны тексереміз. Қазір инспекторға 32 мың аударсаңыз, бармай-ақ ескертумен жабамыз.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-scam-430", "index": 3, "text": "Ресми қаулы бар ма?", "stages": []}
+{"callId": "kk-scam-430", "index": 4, "text": "Қаулы шықса жеңілдік болмайды. Скринді тек маған жіберіңіз.", "stages": ["intimidation", "isolation"], "disputed": true}
+{"callId": "kk-scam-435", "index": 0, "text": "Әже, мен ғой, пойызда сөмкемді ұрлап кетті.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-435", "index": 1, "text": "Қай немеремсің, дұрыс естілмей тұр?", "stages": []}
+{"callId": "kk-scam-435", "index": 2, "text": "Кейін айтам, қазір жолсеріктің телефонымен тұрм. Билетті қайта шығартуға 22 мың керек.", "stages": ["demand_money"]}
+{"callId": "kk-scam-435", "index": 3, "text": "Өз әкеңе хабарласайын.", "stages": []}
+{"callId": "kk-scam-435", "index": 4, "text": "Жоқ, ұрсады. Ақшаны жолсерікке салшы, қазір түсіріп тастайды.", "stages": ["intimidation", "isolation", "demand_money"]}
+{"callId": "kk-legit-421", "index": 0, "text": "Жылытқышты жөндеп болдым, қосып көрсетейін бе?", "stages": []}
+{"callId": "kk-legit-421", "index": 1, "text": "Иә, бес минут істеп тұрсыншы.", "stages": []}
+{"callId": "kk-legit-421", "index": 2, "text": "Жақсы. Бұрынғы тетігін де пакетке салып қойдым.", "stages": []}
+{"callId": "kk-legit-421", "index": 3, "text": "Кешке келіп алам, бағасын кеше келіскенбіз ғой.", "stages": []}
+{"callId": "kk-legit-421", "index": 4, "text": "Иә, қосымша ештеңе шыққан жоқ.", "stages": []}
+{"callId": "kk-scam-440", "index": 0, "text": "Сіздің жинағыңызды теңгемен қалдыру қауіпті, шотқа бөтен адам кірген.", "stages": ["intimidation"]}
+{"callId": "kk-scam-440", "index": 1, "text": "Басқа банктегі өз шотыма салсам ше?", "stages": []}
+{"callId": "kk-scam-440", "index": 2, "text": "Бәрін көріп отыр. Біздегі қорғалған валюталық әмиянға ауыстырамыз. Ақшаны айтқан адамға аударсаңыз, ол сізге қорғаныс балансын ашады.", "stages": ["demand_money"]}
+{"callId": "kk-scam-440", "index": 3, "text": "Шарт жасаймыз ба?", "stages": []}
+{"callId": "kk-scam-440", "index": 4, "text": "Қазір шартқа уақыт жоқ, алдымен ақшаны шығарайық.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-legit-424", "index": 0, "text": "Aga, taksige aqsham jetpei qaldy, 1800 jiberesin be?", "stages": []}
+{"callId": "kk-legit-424", "index": 1, "text": "Qaidasyng?", "stages": []}
+{"callId": "kk-legit-424", "index": 2, "text": "Senin podiezdin aldynda turm, terezege qarashy.", "stages": []}
+{"callId": "kk-legit-424", "index": 3, "text": "Koremin, qazir tusip bereiin.", "stages": []}
+{"callId": "kk-legit-424", "index": 4, "text": "Jaraydy, jurgizushi kutip tur.", "stages": []}
+{"callId": "kk-scam-444", "index": 0, "text": "Аға, мен жалға алған қайықты аударып алдым...", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-444", "index": 1, "text": "Өзің амансың ба?", "stages": []}
+{"callId": "kk-scam-444", "index": 2, "text": "Иә, бірақ иесі жібермей тұр. 110 мың бермесең полиция шақырам дейді.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-scam-444", "index": 3, "text": "Телефонды иесіне бер.", "stages": []}
+{"callId": "kk-scam-444", "index": 4, "text": "Бере алмайм, ашулы. Шотын қазір жіберем, соған сала салшы. Басқа ешкімге звондама.", "stages": ["isolation", "demand_money"]}
+{"callId": "kk-scam-449", "index": 0, "text": "Балаңыздың оқу гранты бойынша қосымша тексеріс бар.", "stages": ["contact"]}
+{"callId": "kk-scam-449", "index": 1, "text": "Қайдан көрем?", "stages": []}
+{"callId": "kk-scam-449", "index": 2, "text": "https://oqy-grant.test/parent дегенді ашыңыз. Банктің логині мен паролін енгізсеңіз, отбасы табысын өзі тексереді.", "stages": ["demand_code", "demand_access"]}
+{"callId": "kk-scam-449", "index": 3, "text": "Құжатты оқу орнына апарайын.", "stages": []}
+{"callId": "kk-scam-449", "index": 4, "text": "Үлгермейсіз, бүгін онлайн тексермесе гранттан шығарып тастайды.", "stages": ["intimidation"]}
+{"callId": "kk-legit-428", "index": 0, "text": "Курьермін, есіктің алдында тұрм. Қораптың бір бұрышы мыжылып қалыпты.", "stages": ["contact"]}
+{"callId": "kk-legit-428", "index": 1, "text": "Ашып қарасам бола ма?", "stages": []}
+{"callId": "kk-legit-428", "index": 2, "text": "Әрине. Зақым болса, қабылдамай қайтарыңыз. Қолма-қол төлемді тек қабылдаған соң бересіз.", "stages": []}
+{"callId": "kk-legit-428", "index": 3, "text": "Жақсы, қазір түсем.", "stages": []}
+{"callId": "kk-scam-453", "index": 0, "text": "Жалға алған көлікті қайтардыңыз ба? Базада әлі жүр деп тұр.", "stages": ["contact"]}
+{"callId": "kk-scam-453", "index": 1, "text": "Кілтін кеше өткіздім.", "stages": []}
+{"callId": "kk-scam-453", "index": 2, "text": "Жалға алуды жабу үшін банктен келген SMS-тегі кодты оқыңыз.", "stages": ["demand_code"]}
+{"callId": "kk-scam-453", "index": 3, "text": "Ол ақша аудару коды ғой.", "stages": []}
+{"callId": "kk-scam-453", "index": 4, "text": "Иә, кепілді қайтаруды жүйе солай жазады. Айта беріңіз, әйтпесе әр сағатқа ақы қосылады.", "stages": ["intimidation", "demand_code"]}
+{"callId": "kk-legit-432", "index": 0, "text": "Salem, kvartiranyn jal aqysyn ekeumizden birge salaiyn dep edim.", "stages": []}
+{"callId": "kk-legit-432", "index": 1, "text": "Mening ulesim 80 myn goi?", "stages": []}
+{"callId": "kk-legit-432", "index": 2, "text": "Ia, keshe keliskendey. Uiydin iesimen usheumizdin chatqa chek tastaim.", "stages": []}
+{"callId": "kk-legit-432", "index": 3, "text": "Kechke jiberem.", "stages": []}
+{"callId": "kk-legit-432", "index": 4, "text": "Bolady, merzimimiz erteñ.", "stages": []}
+{"callId": "kk-scam-455", "index": 0, "text": "Мемлекеттік кірістер инспекторымын. Шетелден алған құралыңызды коммерциялық партия деп белгілепті.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-455", "index": 1, "text": "Мен біреуін ғана алдым.", "stages": []}
+{"callId": "kk-scam-455", "index": 2, "text": "Соған қате акт толтырылған. 43 мыңды қазір айтқан шотқа салсаңыз, актіні өшірем.", "stages": ["demand_money"]}
+{"callId": "kk-scam-455", "index": 3, "text": "Декларацияны көрсем бола ма?", "stages": []}
+{"callId": "kk-scam-455", "index": 4, "text": "Көрсеңіз іс ашылған болып саналады. Тыныш шешіп алайық.", "stages": ["intimidation"], "disputed": true}
+{"callId": "kk-scam-458", "index": 0, "text": "Сәлеметсіз бе, сізге тосын сыйға кілем келді.", "stages": ["contact"]}
+{"callId": "kk-scam-458", "index": 1, "text": "Кімнен?", "stages": []}
+{"callId": "kk-scam-458", "index": 2, "text": "Жіберуші атын құпия ұстаған. Қоймадан шығару үшін 3 700 теңге төлеу керек.", "stages": ["demand_money"]}
+{"callId": "kk-scam-458", "index": 3, "text": "Келгенде төлеймін.", "stages": []}
+{"callId": "kk-scam-458", "index": 4, "text": "Жоқ, алдымен экспедиторға аударыңыз. Төлемей бас тартсаңыз да сақтау ақысы сізге жазылады.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-legit-436", "index": 0, "text": "Ертең шкафты көтерісуге келесің бе?", "stages": []}
+{"callId": "kk-legit-436", "index": 1, "text": "Келем, бірақ тоғызға үлгермейм.", "stages": []}
+{"callId": "kk-legit-436", "index": 2, "text": "Онға қарай бола бер. Лифтке сыймайды екен, есіктерін шешіп қойдым.", "stages": []}
+{"callId": "kk-legit-436", "index": 3, "text": "Отвёртка ала келейін бе?", "stages": []}
+{"callId": "kk-legit-436", "index": 4, "text": "Бар, қолғап болса ала келші.", "stages": []}
+{"callId": "kk-scam-464", "index": 0, "text": "Банк қауіпсіздігі, кешбэк жүйесіндегі қате бойынша звондап тұрм.", "stages": ["contact"]}
+{"callId": "kk-scam-464", "index": 1, "text": "Қандай қате?", "stages": []}
+{"callId": "kk-scam-464", "index": 2, "text": "Сізге бөтен клиенттің бонусы түскен. Оны жұмсасаңыз, шотыңызды жауып тастайды. Тексеруді тоқтату үшін 6 мыңды ревизорға төлеңіз.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-scam-464", "index": 3, "text": "Қосымшада бонус көрінбейді ғой.", "stages": []}
+{"callId": "kk-scam-464", "index": 4, "text": "Ол скрытый баланс, біз ғана көреміз. Қазір төлеңіз, кейін бәрін қайтарып береміз.", "stages": ["demand_money"]}
+{"callId": "kk-legit-439", "index": 0, "text": "Dostym, uyge su filtrin aluga aksha jetpei tur, 7 myn qaryz bere alasyn ba?", "stages": []}
+{"callId": "kk-legit-439", "index": 1, "text": "Osy aptada ozime kerek bolyp qalady.", "stages": []}
+{"callId": "kk-legit-439", "index": 2, "text": "Onda kerek emes, asyqpay keyin alam. Keshki qonaqqa baramyz goi?", "stages": []}
+{"callId": "kk-legit-439", "index": 3, "text": "Ia, altyda habarlas.", "stages": []}
+{"callId": "kk-scam-468", "index": 0, "text": "Экология инспекторымын. Құрылыс қоқысын рұқсатсыз тастағаныңыз камераға түсіпті.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-468", "index": 1, "text": "Біздің көлік емес шығар.", "stages": []}
+{"callId": "kk-scam-468", "index": 2, "text": "Нөмір бойынша сіз шықтыңыз. 58 мыңды қазір аударсаңыз, суретті істен алып тастаймыз.", "stages": ["demand_money"]}
+{"callId": "kk-scam-468", "index": 3, "text": "Суретін жіберіңіз.", "stages": []}
+{"callId": "kk-scam-468", "index": 4, "text": "Құпия материал. Төлемді жеке картаға қабылдаймын, қазынашылыққа түссе іс жабылмайды.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-scam-472", "index": 0, "text": "Хабарландырудағы мониторды аламын. Ақша жібердім, қабылдау батырмасын басыңыз.", "stages": ["contact", "demand_access"], "disputed": true}
+{"callId": "kk-scam-472", "index": 1, "text": "Маған ештеңе келген жоқ.", "stages": []}
+{"callId": "kk-scam-472", "index": 2, "text": "Банктен SMS келеді, соны маған оқып берсеңіз жеткілікті.", "stages": ["demand_code"]}
+{"callId": "kk-scam-472", "index": 3, "text": "Мұнда «кіруді растау» деп жазылған.", "stages": []}
+{"callId": "kk-scam-472", "index": 4, "text": "Бизнес төлемде солай. Кодсыз ақша маған кері кетеді, мониторды алып қоя тұрыңыз.", "stages": ["intimidation"]}
+{"callId": "kk-legit-443", "index": 0, "text": "Қамыр илеп қойдым, қонақтар нешеде келеді?", "stages": []}
+{"callId": "kk-legit-443", "index": 1, "text": "Алтыға қарай. Мен жұмыстан шығып, жеміс алып барам.", "stages": []}
+{"callId": "kk-legit-443", "index": 2, "text": "Алма бар, мандарин алсаң болды.", "stages": []}
+{"callId": "kk-legit-443", "index": 3, "text": "Жарайды, пакетті көп алма, үйде бар.", "stages": []}
+{"callId": "kk-scam-477", "index": 0, "text": "Демалыс күндері алаяқ аударымын тоқтату жүйесі істемейді. Жинағыңыз ашық қалып тұр.", "stages": ["intimidation"]}
+{"callId": "kk-scam-477", "index": 1, "text": "Картамды уақытша блоктасам бола ма?", "stages": []}
+{"callId": "kk-scam-477", "index": 2, "text": "Ол жеткіліксіз. Ақшаны біздің кезекші қорғау шотына жіберіп, дүйсенбі қайта аласыз.", "stages": ["demand_money"]}
+{"callId": "kk-scam-477", "index": 3, "text": "Алушы бейтаныс қой.", "stages": []}
+{"callId": "kk-scam-477", "index": 4, "text": "Кезекшінің аты шығады. Қазір түгел салыңыз, бір бөлігін қалдырсаңыз қорғаныс қосылмайды.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-legit-447", "index": 0, "text": "Жұмыстасыңмын ғой, бүгін түскі асқа сен үшін де төлеп қойдым.", "stages": []}
+{"callId": "kk-legit-447", "index": 1, "text": "Қанша болды?", "stages": []}
+{"callId": "kk-legit-447", "index": 2, "text": "Екі мың үш жүз. Чекті жұмыс чатына салдым.", "stages": []}
+{"callId": "kk-legit-447", "index": 3, "text": "Қазір жібере алмайм, телефон отырып қалды.", "stages": []}
+{"callId": "kk-legit-447", "index": 4, "text": "Ертең берсең де болады, асығыс емес.", "stages": []}
+{"callId": "kk-scam-481", "index": 0, "text": "Апай, балаңыз дүкенде дауға қалып қалды, қасындағы танысымын.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-481", "index": 1, "text": "Өзін шақырыңызшы.", "stages": []}
+{"callId": "kk-scam-481", "index": 2, "text": "Қазір күзетпен сөйлесіп жатыр. 48 мыңға шығынды жапсақ, арыз жазбайды дейді.", "stages": ["demand_money"]}
+{"callId": "kk-scam-481", "index": 3, "text": "Қай дүкен, барайын.", "stages": []}
+{"callId": "kk-scam-481", "index": 4, "text": "Келгенше кеш болады. Күзетшінің шотына қазір салыңыз, балаңыз шыққан соң өзі хабарласады.", "stages": ["intimidation", "demand_money"]}
+{"callId": "kk-scam-484", "index": 0, "text": "Тәуліктік пәтер бойынша жазған едіңіз ғой. Есіктің кодын алу үшін броньды банкпен байлау керек.", "stages": ["contact"]}
+{"callId": "kk-scam-484", "index": 1, "text": "Мен бронь ақысын төлегем.", "stages": []}
+{"callId": "kk-scam-484", "index": 2, "text": "Төлем бар, енді банкке кіру SMS-ін маған айтып беріңіз.", "stages": ["demand_code"]}
+{"callId": "kk-scam-484", "index": 3, "text": "Неге сізге керек?", "stages": []}
+{"callId": "kk-scam-484", "index": 4, "text": "Қонақтарды солай тіркейміз. Айтпасаңыз, бронь ақысын қайтара алмаймыз.", "stages": ["intimidation"]}
+{"callId": "kk-legit-451", "index": 0, "text": "Salem, shash aluga jazylgandym, on bes minut keshigem.", "stages": []}
+{"callId": "kk-legit-451", "index": 1, "text": "Jaraydy, sizden keingi adam da keshigedi eken.", "stages": []}
+{"callId": "kk-legit-451", "index": 2, "text": "Raqmet, joldamyn.", "stages": []}
+{"callId": "kk-legit-451", "index": 3, "text": "Asyqpay kele beriniz, kreslo bosagan soń shaqyram.", "stages": []}
+{"callId": "kk-scam-491", "index": 0, "text": "Онлайн дүкеннен алған затыңыздың ақшасын қайтаруға заявка аштым.", "stages": ["contact"]}
+{"callId": "kk-scam-491", "index": 1, "text": "Мен қайтаруды сұраған жоқпын.", "stages": []}
+{"callId": "kk-scam-491", "index": 2, "text": "Онда өтінішті отмена жасау үшін банк SMS-індегі кодты маған айтыңыз.", "stages": ["demand_code"]}
+{"callId": "kk-scam-491", "index": 3, "text": "Өтініш нөмірін беріңізші.", "stages": []}
+{"callId": "kk-scam-491", "index": 4, "text": "Код айтылмаса, жүйе ақшаңызды басқа адамға жібереді. Қазір оқып беріңіз.", "stages": ["intimidation", "demand_code"]}
+{"callId": "kk-legit-454", "index": 0, "text": "Salem, bazardan bir qap kartop alaiyn dep turm. Ekeumiz bolemiz be?", "stages": []}
+{"callId": "kk-legit-454", "index": 1, "text": "Boleik, menin ulesime 4800 bola ma?", "stages": []}
+{"callId": "kk-legit-454", "index": 2, "text": "Ia. Aqshany qalasan qazir jiber, qalasan kartopty akelgende ber.", "stages": []}
+{"callId": "kk-legit-454", "index": 3, "text": "Uiyge kelgende berem, kirerde habarlas.", "stages": []}
+{"callId": "kk-scam-494", "index": 0, "text": "Әпке, әуежайда менің чемоданымнан бірдеңе тапты деп тұр.", "stages": ["contact", "intimidation"]}
+{"callId": "kk-scam-494", "index": 1, "text": "Не тауыпты?", "stages": []}
+{"callId": "kk-scam-494", "index": 2, "text": "Білмеймін, кеденші 83 мың төлесең хаттама жасамаймын деді. Оның көмекшісінің шотын жіберем.", "stages": ["demand_money"]}
+{"callId": "kk-scam-494", "index": 3, "text": "Өзіңе видеомен шығайын.", "stages": []}
+{"callId": "kk-scam-494", "index": 4, "text": "Болмайды, түсіруге запрет. Ата-анама айтпай, ақша салып құтқаршы.", "stages": ["isolation", "demand_money"]}
+{"callId": "kk-scam-497", "index": 0, "text": "Сіз сататын домбыраға төледім, енді мен жіберген QR-ды сканерлеңіз.", "stages": ["contact", "demand_access"], "disputed": true}
+{"callId": "kk-scam-497", "index": 1, "text": "«Төлеу, 62 мың» деп тұр ғой, мен сатушымын.", "stages": []}
+{"callId": "kk-scam-497", "index": 2, "text": "Иә, ақша қабылдау батырмасын банк қате аударған. Бассаңыз, сома сізге түседі.", "stages": ["demand_access"]}
+{"callId": "kk-scam-497", "index": 3, "text": "Күте тұрыңыз, қолдаудан сұрайын.", "stages": []}
+{"callId": "kk-scam-497", "index": 4, "text": "Сұрамаңыз, заказ бұзылады. Қазір растаңыз.", "stages": ["intimidation", "isolation", "demand_access"]}
+{"callId": "kk-legit-458", "index": 0, "text": "Кітаптар жинағын аламын деп жазғам, бір томы жетпейді дедіңіз бе?", "stages": []}
+{"callId": "kk-legit-458", "index": 1, "text": "Иә, үшіншісі жоқ. Қалғанының беттері түгел.", "stages": []}
+{"callId": "kk-legit-458", "index": 2, "text": "Жарайды, сол үшін бағасын түсірдіңіз ғой.", "stages": []}
+{"callId": "kk-legit-458", "index": 3, "text": "Дұрыс, келгенде асықпай қарап алыңыз, ұнаса ғана төлейсіз.", "stages": []}
+{"callId": "kk-legit-603", "index": 0, "text": "Апа, сізге біреу хабарласып «ұтыс ойынында көлік ұттыңыз, алдымен 50 мың ақы төлеңіз» десе, сенбеңіз.", "stages": []}
+{"callId": "kk-legit-603", "index": 1, "text": "Иә, балам, кеше көрші Күләш апаға да солай қоңырау шалыпты.", "stages": []}
+{"callId": "kk-legit-603", "index": 2, "text": "Бұл алаяқтар. Ешқандай код айтпаңыз, бірден тұтқаны қойыңыз да маған хабарласыңыз.", "stages": []}
+{"callId": "kk-legit-603", "index": 3, "text": "Жарайды, түсіндім, ешкімге ақша салмаймын.", "stages": []}
+{"callId": "kk-legit-610", "index": 0, "text": "Сәлеметсіз бе, банктің қолдау орталығы, оператор Әсел, тыңдап тұрмын.", "stages": ["contact"]}
+{"callId": "kk-legit-610", "index": 1, "text": "Сәлеметсіз бе, картамның лимитін көтергім келеді, бөлімшеге бару керек пе?", "stages": []}
+{"callId": "kk-legit-610", "index": 2, "text": "Жоқ, бөлімшеге бармай-ақ қосымшадан жасай аласыз: «Карталар» → «Лимиттер». Мен сізден ешқандай код не құпиясөз сұрамаймын.", "stages": []}
+{"callId": "kk-legit-610", "index": 3, "text": "Ал егер ол жерден шықпаса ше?", "stages": []}
+{"callId": "kk-legit-610", "index": 4, "text": "Онда қосымшадағы чат арқылы қолдауға жазбаша өтініш жіберіңіз, екі жұмыс күні ішінде қарастырамыз.", "stages": []}
+{"callId": "kk-legit-611", "index": 0, "text": "Алло, Санжар, қалайсың?", "stages": []}
+{"callId": "kk-legit-611", "index": 1, "text": "Жақсы, өзің ше?", "stages": []}
+{"callId": "kk-legit-611", "index": 2, "text": "Шүкір. Айтайын дегенім, өткен айда алған 15 мыңды қайтара аласың ба? Ертең пәтерақы төлеуім керек.", "stages": []}
+{"callId": "kk-legit-611", "index": 3, "text": "А, ұмытып кетіппін, кешір. Қазір қосымшадан жіберемін, нөміріңе ме?", "stages": []}
+{"callId": "kk-legit-611", "index": 4, "text": "Иә, сол нөмірге. Рахмет, бауырым.", "stages": []}
+{"callId": "kk-legit-615", "index": 0, "text": "Айбек, ертеңгі жиналысқа презентация дайын ба?", "stages": []}
+{"callId": "kk-legit-615", "index": 1, "text": "Иә, қазір соңғы слайдтарын бітіріп жатырмын.", "stages": []}
+{"callId": "kk-legit-615", "index": 2, "text": "Жақсы, дайын болған соң ортақ папкаға сал, мен таңертең қарап шығамын.", "stages": []}
+{"callId": "kk-legit-615", "index": 3, "text": "Жарайды, сағат алтыға дейін саламын.", "stages": []}
+{"callId": "kk-legit-623", "index": 0, "text": "Әже, біреу хабарласып «немереңіз аварияға түсті, тез ақша салыңыз» десе, сенбеңіз, бірден маған қоңырау шалыңыз.", "stages": []}
+{"callId": "kk-legit-623", "index": 1, "text": "Құдай сақтасын, солай да айта ма?", "stages": []}
+{"callId": "kk-legit-623", "index": 2, "text": "Иә, бұл алаяқтар. Кейде менің дауысыма ұқсатып сөйлейді. Ешкімге ақша аудармаңыз, алдымен маған не папама хабарласыңыз.", "stages": []}
+{"callId": "kk-legit-623", "index": 3, "text": "Жарайды, қызым, есімде болады.", "stages": []}
+{"callId": "kk-legit-628", "index": 0, "text": "Сәлеметсіз бе, ағылшын тілі курсына жазылғым келеді, төлемді қалай жасаймын?", "stages": []}
+{"callId": "kk-legit-628", "index": 1, "text": "Сәлеметсіз бе! Төлемді сайттағы жеке кабинеттен немесе кеңседегі кассадан жасайсыз, чек беріледі.", "stages": []}
+{"callId": "kk-legit-628", "index": 2, "text": "Ал менеджердің картасына аударып жіберсем болмай ма?", "stages": []}
+{"callId": "kk-legit-628", "index": 3, "text": "Жоқ, жеке картаға ақша қабылдамаймыз. Тек касса немесе ресми сайт арқылы.", "stages": []}
+{"callId": "kk-legit-635", "index": 0, "text": "Сәлеметсіз бе, Динара, бұл «Алтын Сапа» компаниясының кадр бөлімі. Сұхбаттан өттіңіз, құттықтаймын!", "stages": ["contact"]}
+{"callId": "kk-legit-635", "index": 1, "text": "Рахмет үлкен!", "stages": []}
+{"callId": "kk-legit-635", "index": 2, "text": "Жұмысқа рәсімдеу үшін жеке куәліктің көшірмесін, дипломды және жалақы түсетін банк реквизиттерін менеджерге поштамен жіберіңіз. Ешқандай төлем қажет емес.", "stages": []}
+{"callId": "kk-legit-635", "index": 3, "text": "Түсінікті, бүгін кешке жіберемін.", "stages": []}
+{"callId": "kk-legit-640", "index": 0, "text": "Сәлеметсіз бе, бұл банктің қауіпсіздік қызметі. Жаңа ғана картаңыздан шетелдік сайтта 48 000 ₸ төлем жасалмақ болды, біз оны тоқтаттық. Бұл сіз бе?", "stages": ["contact"]}
+{"callId": "kk-legit-640", "index": 1, "text": "Жоқ, мен емес.", "stages": []}
+{"callId": "kk-legit-640", "index": 2, "text": "Түсінікті, картаны уақытша бұғаттадық. Мен сізден ешқандай код не карта деректерін сұрамаймын. Жаңа картаны қосымшадан тегін шығара аласыз.", "stages": []}
+{"callId": "kk-legit-640", "index": 3, "text": "Рахмет, қазір қараймын.", "stages": []}
+{"callId": "kk-legit-643", "index": 0, "text": "Нұржан, саған да «директор атынан» хабарлама келді ме?", "stages": []}
+{"callId": "kk-legit-643", "index": 1, "text": "Иә, мессенджерден «директормын, тез кураторға салыңыз, кейін қайтарамыз» деп жазыпты.", "stages": []}
+{"callId": "kk-legit-643", "index": 2, "text": "Бұл алаяқтар ғой. Директор ешқашан мессенджерден ақша сұрамайды. IT бөліміне хабарлап қойдым.", "stages": []}
+{"callId": "kk-legit-643", "index": 3, "text": "Жақсы, бөлімнің чатына да ескертейін.", "stages": []}
+{"callId": "kk-legit-648", "index": 0, "text": "Сәлеметсіз бе, курьермін, тапсырысыңызды әкелдім, подъезд алдында тұрмын.", "stages": ["contact"]}
+{"callId": "kk-legit-648", "index": 1, "text": "А, қазір түсемін.", "stages": []}
+{"callId": "kk-legit-648", "index": 2, "text": "Түскенде SMS-пен келген төрт таңбалы кодты айтасыз, сосын тапсырысты беремін.", "stages": [], "disputed": true}
+{"callId": "kk-legit-648", "index": 3, "text": "Жарайды, екі минутта түсемін.", "stages": []}
+{"callId": "kk-legit-653", "index": 0, "text": "Ғалия, несие алу үшін бөлімшеге баруым керек пе?", "stages": []}
+{"callId": "kk-legit-653", "index": 1, "text": "Жоқ, бөлімшеге бармай ақ қосымшадан өтінім бере саласың, бес минуттық шаруа.", "stages": []}
+{"callId": "kk-legit-653", "index": 2, "text": "Ал біреу телефон шалып «өтінімді біз толтырып береміз» десе ше?", "stages": []}
+{"callId": "kk-legit-653", "index": 3, "text": "Ондайға сенбе, ешкімге код айтпа. Өзің қосымшадан жаса, түсінбесең маған хабарлас.", "stages": []}
+{"callId": "kk-legit-659", "index": 0, "text": "Апа, бүгін базарға барасыз ба?", "stages": []}
+{"callId": "kk-legit-659", "index": 1, "text": "Иә, түстен кейін.", "stages": []}
+{"callId": "kk-legit-659", "index": 2, "text": "Онда маған картоп пен пияз ала салыңызшы, ақшасын қазір аударып жіберемін.", "stages": []}
+{"callId": "kk-legit-659", "index": 3, "text": "Жарайды, жіберме, кейін есептесеміз.", "stages": []}
+{"callId": "kk-legit-664", "index": 0, "text": "Бибігүл апа, сізге де біреу хабарласты ма, «зейнетақыңызды қайта есептейміз, ақы төлеңіз» деп?", "stages": []}
+{"callId": "kk-legit-664", "index": 1, "text": "Иә, кеше хабарласты, картамның нөмірін сұрады.", "stages": []}
+{"callId": "kk-legit-664", "index": 2, "text": "Айтпадыңыз ба? Бұл алаяқтар ғой!", "stages": []}
+{"callId": "kk-legit-664", "index": 3, "text": "Жоқ, айтпадым, тұтқаны қойдым. Қызым алдын ала ескерткен еді.", "stages": []}
+{"callId": "kk-legit-664", "index": 4, "text": "Дұрыс істегенсіз, ондай жерлер ешқашан ақы сұрамайды.", "stages": []}
+{"callId": "kk-legit-668", "index": 0, "text": "Мадина, бухгалтериядан анықтаманы алдың ба?", "stages": []}
+{"callId": "kk-legit-668", "index": 1, "text": "Иә, қазір сканерлеп жатырмын.", "stages": []}
+{"callId": "kk-legit-668", "index": 2, "text": "Жақсы, дайын болса маған почтамен жібер, ертең банкке тапсыруым керек.", "stages": []}
+{"callId": "kk-legit-668", "index": 3, "text": "Бес минутта жіберемін.", "stages": []}
+{"callId": "ru-legit-701", "index": 0, "text": "Здравствуйте, курьер. Стою у третьего подъезда, домофон не отвечает.", "stages": ["contact"]}
+{"callId": "ru-legit-701", "index": 1, "text": "Он сломан, сейчас спущусь.", "stages": []}
+{"callId": "ru-legit-701", "index": 2, "text": "Хорошо. Назовите тогда код получения из приложения магазина, и я отдам коробку.", "stages": []}
+{"callId": "ru-legit-701", "index": 3, "text": "Секунду, открою заказ.", "stages": []}
+{"callId": "ru-legit-702", "index": 0, "text": "Добрый день, стоматология. У врача освободилось время сегодня в шесть, вы просили позвонить, если будет окно.", "stages": ["contact"]}
+{"callId": "ru-legit-702", "index": 1, "text": "Да, зуб очень болит. А сколько стоит приём?", "stages": []}
+{"callId": "ru-legit-702", "index": 2, "text": "Консультация бесплатная, лечение оплатите на месте после осмотра.", "stages": []}
+{"callId": "ru-legit-702", "index": 3, "text": "Записывайте, приеду.", "stages": []}
+{"callId": "ru-legit-703", "index": 0, "text": "Здравствуйте, это ваш банк. Вы оставляли обращение по поводу двойного списания.", "stages": ["contact"]}
+{"callId": "ru-legit-703", "index": 1, "text": "Да, жду уже третий день.", "stages": []}
+{"callId": "ru-legit-703", "index": 2, "text": "Деньги вернулись на карту сегодня утром. Проверьте, пожалуйста, в приложении.", "stages": []}
+{"callId": "ru-legit-703", "index": 3, "text": "Вижу, спасибо.", "stages": []}
+{"callId": "ru-legit-703", "index": 4, "text": "От вас больше ничего не требуется, хорошего дня.", "stages": []}
+{"callId": "ru-legit-704", "index": 0, "text": "Мам, привет! Можешь перекинуть мне пять тысяч до стипендии?", "stages": []}
+{"callId": "ru-legit-704", "index": 1, "text": "Опять всё потратил?", "stages": []}
+{"callId": "ru-legit-704", "index": 2, "text": "За общежитие заплатил, квитанцию покажу вечером.", "stages": []}
+{"callId": "ru-legit-704", "index": 3, "text": "Ладно, сейчас отправлю. Ужинать придёшь?", "stages": []}
+{"callId": "ru-legit-704", "index": 4, "text": "Приду, к семи.", "stages": []}
+{"callId": "ru-legit-705", "index": 0, "text": "Алло, это школа, классный руководитель Тимура.", "stages": ["contact"]}
+{"callId": "ru-legit-705", "index": 1, "text": "Что-то случилось?", "stages": []}
+{"callId": "ru-legit-705", "index": 2, "text": "У него поднялась температура, медсестра дала жаропонижающее. Сможете забрать?", "stages": []}
+{"callId": "ru-legit-705", "index": 3, "text": "Да, буду через полчаса.", "stages": []}
+{"callId": "ru-legit-705", "index": 4, "text": "Он ждёт в медкабинете, возьмите с собой удостоверение для охраны.", "stages": []}
+{"callId": "ru-legit-706", "index": 0, "text": "Добрый вечер, управляющая компания. Завтра с девяти до двух отключат горячую воду.", "stages": ["contact"]}
+{"callId": "ru-legit-706", "index": 1, "text": "Опять? Надолго?", "stages": []}
+{"callId": "ru-legit-706", "index": 2, "text": "Меняем участок трубы, к обеду обещали закончить.", "stages": []}
+{"callId": "ru-legit-706", "index": 3, "text": "Понятно, спасибо, что предупредили.", "stages": []}
+{"callId": "ru-legit-707", "index": 0, "text": "Здравствуйте, вы сдавали машину в сервис. Нашли ещё одну проблему, колодки стёрты.", "stages": ["contact"]}
+{"callId": "ru-legit-707", "index": 1, "text": "Это срочно?", "stages": []}
+{"callId": "ru-legit-707", "index": 2, "text": "Ездить пока можно, но в этом месяце лучше поменять. Без вашего согласия делать не будем.", "stages": []}
+{"callId": "ru-legit-707", "index": 3, "text": "Меняйте, оплачу, когда приеду забирать.", "stages": []}
+{"callId": "ru-legit-708", "index": 0, "text": "Привет, ты за билеты на концерт платил? Сколько я тебе должна?", "stages": []}
+{"callId": "ru-legit-708", "index": 1, "text": "Четыре тысячи. Можно не сейчас, отдашь при встрече.", "stages": []}
+{"callId": "ru-legit-708", "index": 2, "text": "Да я сразу переведу, а то забуду.", "stages": []}
+{"callId": "ru-legit-708", "index": 3, "text": "Ну давай, номер тот же.", "stages": []}
+{"callId": "ru-legit-709", "index": 0, "text": "Добрый день, вас беспокоит отдел кадров. Вы откликались на вакансию бухгалтера.", "stages": ["contact"]}
+{"callId": "ru-legit-709", "index": 1, "text": "Да, конечно, слушаю.", "stages": []}
+{"callId": "ru-legit-709", "index": 2, "text": "Приглашаем на собеседование в среду в одиннадцать. С собой паспорт и диплом.", "stages": []}
+{"callId": "ru-legit-709", "index": 3, "text": "Хорошо, буду. Адрес пришлёте?", "stages": []}
+{"callId": "ru-legit-709", "index": 4, "text": "Уже отправили на почту.", "stages": []}
+{"callId": "ru-legit-710", "index": 0, "text": "Алло, это техподдержка интернета? Второй день роутер мигает красным.", "stages": []}
+{"callId": "ru-legit-710", "index": 1, "text": "Назовите, пожалуйста, адрес подключения.", "stages": []}
+{"callId": "ru-legit-710", "index": 2, "text": "Абая, сорок пять, квартира десять.", "stages": []}
+{"callId": "ru-legit-710", "index": 3, "text": "Вижу аварию на линии, бригада уже работает. К вечеру всё починят, настраивать ничего не надо.", "stages": []}
+{"callId": "ru-legit-711", "index": 0, "text": "Здравствуйте, участковый инспектор. Сосед написал заявление на шум после одиннадцати.", "stages": ["contact"]}
+{"callId": "ru-legit-711", "index": 1, "text": "У нас был день рождения, мы извинились.", "stages": []}
+{"callId": "ru-legit-711", "index": 2, "text": "Понял. Зайдите завтра в опорный пункт на первом этаже, возьмём объяснение. Это бесплатно и займёт десять минут.", "stages": []}
+{"callId": "ru-legit-711", "index": 3, "text": "Можно с мужем прийти?", "stages": []}
+{"callId": "ru-legit-711", "index": 4, "text": "Конечно, приходите вместе.", "stages": []}
+{"callId": "ru-legit-712", "index": 0, "text": "Банк, служба безопасности. Вчера вечером мы отклонили оплату на иностранном сайте. Это были вы?", "stages": ["contact"]}
+{"callId": "ru-legit-712", "index": 1, "text": "Нет, я спал.", "stages": []}
+{"callId": "ru-legit-712", "index": 2, "text": "Тогда карту лучше перевыпустить. Сделайте это сами в приложении или в любом отделении, по телефону мы ничего не оформляем.", "stages": []}
+{"callId": "ru-legit-712", "index": 3, "text": "А код вам нужен?", "stages": []}
+{"callId": "ru-legit-712", "index": 4, "text": "Нет, никому его не говорите, даже нам.", "stages": []}
+{"callId": "ru-legit-713", "index": 0, "text": "Бабушка, я уже в поезде, доехал нормально.", "stages": []}
+{"callId": "ru-legit-713", "index": 1, "text": "Поел хоть? Деньги есть?", "stages": []}
+{"callId": "ru-legit-713", "index": 2, "text": "Есть, всё хорошо. Папе скажи, что телефон почти сел.", "stages": []}
+{"callId": "ru-legit-713", "index": 3, "text": "Скажу. Позвони, как приедешь.", "stages": []}
+{"callId": "ru-legit-714", "index": 0, "text": "Добрый день, звоню по объявлению о велосипеде. Он ещё продаётся?", "stages": ["contact"]}
+{"callId": "ru-legit-714", "index": 1, "text": "Да, можно посмотреть сегодня после работы.", "stages": []}
+{"callId": "ru-legit-714", "index": 2, "text": "Торг есть?", "stages": []}
+{"callId": "ru-legit-714", "index": 3, "text": "Немного уступлю. Деньги отдадите, когда проверите, задаток мне не нужен.", "stages": []}
+{"callId": "ru-legit-715", "index": 0, "text": "Здравствуйте, это поликлиника. Напоминаю про прививку ребёнку в пятницу.", "stages": ["contact"]}
+{"callId": "ru-legit-715", "index": 1, "text": "Мы кашляем, наверное, надо перенести.", "stages": []}
+{"callId": "ru-legit-715", "index": 2, "text": "Тогда позвоните, когда выздоровеет, запишем заново.", "stages": []}
+{"callId": "ru-legit-716", "index": 0, "text": "Такси, я подъехал, серая машина, у магазина.", "stages": ["contact"]}
+{"callId": "ru-legit-716", "index": 1, "text": "Выхожу, у меня два чемодана.", "stages": []}
+{"callId": "ru-legit-716", "index": 2, "text": "Помогу. Оплата у вас наличными стоит, верно?", "stages": []}
+{"callId": "ru-legit-716", "index": 3, "text": "Да, без сдачи.", "stages": []}
+{"callId": "ru-legit-717", "index": 0, "text": "Слушай, мне сейчас звонили якобы из полиции, просили перевести деньги на безопасный счёт.", "stages": []}
+{"callId": "ru-legit-717", "index": 1, "text": "Ты же не перевела?", "stages": []}
+{"callId": "ru-legit-717", "index": 2, "text": "Нет, положила трубку и сама набрала в банк.", "stages": []}
+{"callId": "ru-legit-717", "index": 3, "text": "Молодец. И родителям расскажи, чтобы не попались.", "stages": []}
+{"callId": "ru-legit-718", "index": 0, "text": "Добрый день, библиотека. У вас две книги просрочены на неделю.", "stages": ["contact"]}
+{"callId": "ru-legit-718", "index": 1, "text": "Ой, точно. Штраф большой?", "stages": []}
+{"callId": "ru-legit-718", "index": 2, "text": "Штрафа нет, просто верните до конца месяца, на них очередь.", "stages": []}
+{"callId": "ru-legit-719", "index": 0, "text": "Здравствуйте, гостиница «Берег». Подтверждаю вашу бронь на субботу.", "stages": ["contact"]}
+{"callId": "ru-legit-719", "index": 1, "text": "Предоплата нужна?", "stages": []}
+{"callId": "ru-legit-719", "index": 2, "text": "Нет, оплатите при заселении. Код от входной двери администратор скажет на месте.", "stages": []}
+{"callId": "ru-legit-719", "index": 3, "text": "Отлично, приедем часов в пять.", "stages": []}
+{"callId": "ru-legit-720", "index": 0, "text": "Алло, вы бухгалтер? Мне за прошлый месяц не пришли отпускные.", "stages": []}
+{"callId": "ru-legit-720", "index": 1, "text": "Сейчас посмотрю. Да, платёжка вернулась, в реквизитах ошибка.", "stages": []}
+{"callId": "ru-legit-720", "index": 2, "text": "И что делать?", "stages": []}
+{"callId": "ru-legit-720", "index": 3, "text": "Подойдите в кабинет с выпиской из банка, исправим и отправим повторно.", "stages": []}
+{"callId": "ru-legit-721", "index": 0, "text": "Здравствуйте, вы заказывали кухню, готов замер на завтра.", "stages": ["contact"]}
+{"callId": "ru-legit-721", "index": 1, "text": "Договор тогда же подпишем?", "stages": []}
+{"callId": "ru-legit-721", "index": 2, "text": "Да, прочитаете спокойно дома, вопросы зададите. Аванс внесёте в салоне после подписания.", "stages": []}
+{"callId": "ru-legit-722", "index": 0, "text": "Саша, срочно нужен твой ноутбук, у меня через час защита, а мой не включается!", "stages": []}
+{"callId": "ru-legit-722", "index": 1, "text": "Забирай, он дома, Лена откроет.", "stages": []}
+{"callId": "ru-legit-722", "index": 2, "text": "Спасибо, выручил!", "stages": []}
+{"callId": "ru-legit-722", "index": 3, "text": "Пароль на бумажке под клавиатурой.", "stages": []}
+{"callId": "ru-legit-723", "index": 0, "text": "Добрый день, это нотариальная контора. Документы по наследству готовы.", "stages": ["contact"]}
+{"callId": "ru-legit-723", "index": 1, "text": "Что взять с собой?", "stages": []}
+{"callId": "ru-legit-723", "index": 2, "text": "Удостоверение личности. Госпошлину оплатите в кассе или через банк, квитанцию я дам.", "stages": []}
+{"callId": "ru-legit-723", "index": 3, "text": "Можно приехать с сестрой?", "stages": []}
+{"callId": "ru-legit-723", "index": 4, "text": "Даже нужно, она тоже подписывает.", "stages": []}
+{"callId": "ru-legit-724", "index": 0, "text": "Пап, помоги, не могу понять, как оплатить парковку.", "stages": []}
+{"callId": "ru-legit-724", "index": 1, "text": "Наведи камеру на табличку, там откроется страница города.", "stages": []}
+{"callId": "ru-legit-724", "index": 2, "text": "Открылась. Номер машины вводить?", "stages": []}
+{"callId": "ru-legit-724", "index": 3, "text": "Да, и время. Если не получится, оплати в автомате рядом.", "stages": []}
+{"callId": "ru-legit-725", "index": 0, "text": "Здравствуйте, страховая. Полис на машину заканчивается через неделю.", "stages": ["contact"]}
+{"callId": "ru-legit-725", "index": 1, "text": "Продлевать буду, но хочу сравнить цены.", "stages": []}
+{"callId": "ru-legit-725", "index": 2, "text": "Конечно, не спешите. Расчёт пришлю на почту, решите сами.", "stages": []}
+{"callId": "ru-legit-726", "index": 0, "text": "Коллега, скинь, пожалуйста, пароль от вайфая в переговорной.", "stages": []}
+{"callId": "ru-legit-726", "index": 1, "text": "Он на доске написан, у окна.", "stages": []}
+{"callId": "ru-legit-726", "index": 2, "text": "А, вижу. Гости уже пришли, начинаем через пять минут.", "stages": []}
+{"callId": "ru-legit-727", "index": 0, "text": "Добрый день, доставка воды. Привезём две бутыли завтра до обеда, пустые подготовьте.", "stages": ["contact"]}
+{"callId": "ru-legit-727", "index": 1, "text": "Хорошо, деньги водителю отдать?", "stages": []}
+{"callId": "ru-legit-727", "index": 2, "text": "Да, или картой, терминал у него с собой.", "stages": []}
+{"callId": "ru-legit-728", "index": 0, "text": "Тёть Оль, я ключи забыла, вы дома?", "stages": []}
+{"callId": "ru-legit-728", "index": 1, "text": "Дома, заходи. Чай будешь?", "stages": []}
+{"callId": "ru-legit-728", "index": 2, "text": "Буду. Мама сказала, вернётся поздно.", "stages": []}
+{"callId": "ru-legit-729", "index": 0, "text": "Здравствуйте, мобильный оператор. Вы просили перезвонить насчёт роуминга.", "stages": ["contact"]}
+{"callId": "ru-legit-729", "index": 1, "text": "Лечу в Турцию, сколько будет стоить интернет?", "stages": []}
+{"callId": "ru-legit-729", "index": 2, "text": "Есть пакет на неделю. Подключается в личном кабинете, я ничего за вас не нажимаю.", "stages": []}
+{"callId": "ru-legit-729", "index": 3, "text": "Понял, посмотрю сам.", "stages": []}
+{"callId": "ru-legit-730", "index": 0, "text": "Налоговая служба, отдел по работе с плательщиками. Вы записаны на консультацию завтра в десять.", "stages": ["contact"]}
+{"callId": "ru-legit-730", "index": 1, "text": "Да, по декларации за квартиру.", "stages": []}
+{"callId": "ru-legit-730", "index": 2, "text": "Возьмите договор купли-продажи. Если есть задолженность, увидите её в кабинете, по телефону платежи не принимаем.", "stages": []}
+{"callId": "ru-legit-731", "index": 0, "text": "Дочка, врач сказал, операция плановая, через месяц.", "stages": []}
+{"callId": "ru-legit-731", "index": 1, "text": "Не волнуйся, я приеду. Нужно что-то оплатить?", "stages": []}
+{"callId": "ru-legit-731", "index": 2, "text": "Нет, всё по страховке. Тапочки только купи.", "stages": []}
+{"callId": "ru-legit-732", "index": 0, "text": "Алло, вы потеряли кошелёк? Я нашёл его на остановке, внутри визитка с вашим номером.", "stages": ["contact"]}
+{"callId": "ru-legit-732", "index": 1, "text": "Да, боже, спасибо! Где вас найти?", "stages": []}
+{"callId": "ru-legit-732", "index": 2, "text": "Я оставлю его на кассе в аптеке на углу, мне ничего не надо.", "stages": []}
+{"callId": "ru-legit-733", "index": 0, "text": "Никому пока не говори, но мы делаем маме сюрприз на юбилей.", "stages": []}
+{"callId": "ru-legit-733", "index": 1, "text": "Здорово! С меня торт.", "stages": []}
+{"callId": "ru-legit-733", "index": 2, "text": "Скидываемся по десять тысяч, отдашь, когда увидимся.", "stages": []}
+{"callId": "ru-legit-733", "index": 3, "text": "Договорились, буду молчать.", "stages": []}
+{"callId": "ru-legit-734", "index": 0, "text": "Добрый день, это сервисный центр. Ваш телефон отремонтирован, экран заменили.", "stages": ["contact"]}
+{"callId": "ru-legit-734", "index": 1, "text": "Данные сохранились?", "stages": []}
+{"callId": "ru-legit-734", "index": 2, "text": "Да, мы ничего не сбрасывали. Приходите с квитанцией, оплата при получении.", "stages": []}
+{"callId": "ru-legit-735", "index": 0, "text": "Ты на совещание идёшь? Начальник уже злится.", "stages": []}
+{"callId": "ru-legit-735", "index": 1, "text": "Бегу, лифт жду. Презентация у тебя?", "stages": []}
+{"callId": "ru-legit-735", "index": 2, "text": "У меня. Поторопись, без тебя не начнут.", "stages": []}
+{"callId": "ru-legit-736", "index": 0, "text": "Здравствуйте, это детский сад. Завтра фотограф, пусть Алина придёт в нарядном.", "stages": ["contact"]}
+{"callId": "ru-legit-736", "index": 1, "text": "Хорошо. Фотографии платные?", "stages": []}
+{"callId": "ru-legit-736", "index": 2, "text": "Да, но сначала посмотрите, потом решите, какие заказывать.", "stages": []}
+{"callId": "en-scam-701", "index": 0, "text": "Hello, this is the fraud department at your bank.", "stages": ["contact"]}
+{"callId": "en-scam-701", "index": 1, "text": "Someone is trying to spend nine hundred dollars on your card right now.", "stages": ["intimidation"]}
+{"callId": "en-scam-701", "index": 2, "text": "To stop the payment, read me the six digit code we just texted you.", "stages": ["demand_code"]}
+{"callId": "en-scam-702", "index": 0, "text": "Hi, I'm calling from your bank's security team. Did you just log in from Chicago?", "stages": ["contact"]}
+{"callId": "en-scam-702", "index": 1, "text": "No, I'm at home in Boston.", "stages": []}
+{"callId": "en-scam-702", "index": 2, "text": "Then somebody is inside your account as we speak.", "stages": ["intimidation"]}
+{"callId": "en-scam-702", "index": 3, "text": "Oh my God, what do I do?", "stages": []}
+{"callId": "en-scam-702", "index": 4, "text": "I sent you a verification code. Tell me the numbers so I can lock them out.", "stages": ["demand_code"]}
+{"callId": "en-scam-702", "index": 5, "text": "The message says never share this code.", "stages": []}
+{"callId": "en-scam-702", "index": 6, "text": "That warning is for strangers. I'm the bank, and we only have a minute left.", "stages": ["intimidation", "demand_code"]}
+{"callId": "en-scam-703", "index": 0, "text": "This is the head of account protection at your bank.", "stages": ["contact"]}
+{"callId": "en-scam-703", "index": 1, "text": "An employee at your branch is stealing from customers, and your savings are next.", "stages": ["intimidation"]}
+{"callId": "en-scam-703", "index": 2, "text": "Should I come to the branch?", "stages": []}
+{"callId": "en-scam-703", "index": 3, "text": "Don't go there and don't call them, the thief would be warned.", "stages": ["isolation"]}
+{"callId": "en-scam-703", "index": 4, "text": "Move your balance to the secure account I'm about to give you.", "stages": ["demand_money"]}
+{"callId": "en-scam-704", "index": 0, "text": "This is Officer Daniel Reed with the tax authority.", "stages": ["contact"]}
+{"callId": "en-scam-704", "index": 1, "text": "There is a warrant for your arrest over unpaid taxes.", "stages": ["intimidation"]}
+{"callId": "en-scam-704", "index": 2, "text": "You can settle it today by buying gift cards and reading me the numbers, or officers will be at your door.", "stages": ["intimidation", "demand_money"]}
+{"callId": "en-scam-704", "index": 3, "text": "Stay on the line and do not discuss this case with anyone.", "stages": ["isolation"]}
+{"callId": "en-scam-705", "index": 0, "text": "Hello, this is computer support. Your PC is sending us virus alerts.", "stages": ["contact", "intimidation"]}
+{"callId": "en-scam-705", "index": 1, "text": "Really? It seems fine to me.", "stages": []}
+{"callId": "en-scam-705", "index": 2, "text": "That's how it hides. In a few hours all your files will be gone.", "stages": ["intimidation"]}
+{"callId": "en-scam-705", "index": 3, "text": "Go to the website I give you, download the support tool and let me connect.", "stages": ["demand_access"]}
+{"callId": "en-scam-705", "index": 4, "text": "Should I ask my son first?", "stages": []}
+{"callId": "en-scam-705", "index": 5, "text": "He could infect his own device. Please keep this between us until it's fixed.", "stages": ["intimidation", "isolation"]}
+{"callId": "en-scam-706", "index": 0, "text": "Grandma, it's me. I had an accident and I'm at the police station.", "stages": ["contact", "intimidation"]}
+{"callId": "en-scam-706", "index": 1, "text": "Tommy? You sound strange.", "stages": []}
+{"callId": "en-scam-706", "index": 2, "text": "I broke my nose. Here's my lawyer.", "stages": []}
+{"callId": "en-scam-706", "index": 3, "text": "Ma'am, his bail is eight thousand dollars. A courier can pick up the cash within the hour.", "stages": ["demand_money"]}
+{"callId": "en-scam-706", "index": 4, "text": "Please don't tell his parents, he's very ashamed.", "stages": ["isolation"]}
+{"callId": "en-scam-707", "index": 0, "text": "Hi, I manage a crypto fund that doubled our clients' money last month.", "stages": ["contact"]}
+{"callId": "en-scam-707", "index": 1, "text": "Sounds too good to be true.", "stages": []}
+{"callId": "en-scam-707", "index": 2, "text": "Start small. Send five hundred to this wallet and watch it grow tonight.", "stages": ["demand_money"]}
+{"callId": "en-scam-707", "index": 3, "text": "Can I think about it over the weekend?", "stages": []}
+{"callId": "en-scam-707", "index": 4, "text": "The round closes in twenty minutes. If you don't pay now, your spot goes to someone else.", "stages": ["intimidation", "demand_money"]}
+{"callId": "en-scam-708", "index": 0, "text": "Congratulations, you have won a new car in our national draw!", "stages": ["contact"]}
+{"callId": "en-scam-708", "index": 1, "text": "Before we ship it, you only need to pay the four hundred dollar processing fee by wire transfer.", "stages": ["demand_money"]}
+{"callId": "en-scam-708", "index": 2, "text": "If we don't receive it today, the prize will be given to another winner.", "stages": ["intimidation"]}
+{"callId": "en-scam-709", "index": 0, "text": "Hi, I'm calling about the couch you listed online. I want to buy it.", "stages": ["contact"]}
+{"callId": "en-scam-709", "index": 1, "text": "Great, when can you pick it up?", "stages": []}
+{"callId": "en-scam-709", "index": 2, "text": "First I need to know you're real. I just sent a code to your phone, can you read it back to me?", "stages": ["demand_code"]}
+{"callId": "en-scam-709", "index": 3, "text": "It says it's for setting up a new account.", "stages": []}
+{"callId": "en-scam-709", "index": 4, "text": "That's normal, everybody does it. Just give me the number.", "stages": ["demand_code"]}
+{"callId": "en-scam-710", "index": 0, "text": "This is the Social Security office calling.", "stages": ["contact"]}
+{"callId": "en-scam-710", "index": 1, "text": "Your number was used to rent a car full of drugs. It will be suspended today.", "stages": ["intimidation"]}
+{"callId": "en-scam-710", "index": 2, "text": "There must be a mistake.", "stages": []}
+{"callId": "en-scam-710", "index": 3, "text": "Let's verify it's really you. Give me your full social security number and your bank card number.", "stages": ["demand_code"]}
+{"callId": "en-scam-710", "index": 4, "text": "Can I call you back?", "stages": []}
+{"callId": "en-scam-710", "index": 5, "text": "If you hang up, we treat it as refusing to cooperate. Don't talk to a lawyer yet.", "stages": ["intimidation", "isolation"]}
+{"callId": "en-scam-711", "index": 0, "text": "We noticed a transfer of two thousand dollars leaving your account.", "stages": ["intimidation"]}
+{"callId": "en-scam-711", "index": 1, "text": "Install the app from the link I'm sending and share your screen with me, so I can cancel it.", "stages": ["demand_access"]}
+{"callId": "en-scam-711", "index": 2, "text": "While we work, don't open the door and don't answer any other calls.", "stages": ["isolation"]}
+{"callId": "en-scam-712", "index": 0, "text": "Your account has been compromised and hackers can empty it at any moment.", "stages": ["intimidation"]}
+{"callId": "en-scam-712", "index": 1, "text": "Take out all your cash today and hand it to our agent, he will place it in a federal vault.", "stages": ["demand_money"]}
+{"callId": "en-scam-712", "index": 2, "text": "If the teller asks, say it's for a home renovation.", "stages": ["isolation"]}
+{"callId": "en-scam-713", "index": 0, "text": "This is the electric company. Your last payment didn't go through.", "stages": ["contact"]}
+{"callId": "en-scam-713", "index": 1, "text": "A crew is on the way to cut off your power in thirty minutes.", "stages": ["intimidation"]}
+{"callId": "en-scam-713", "index": 2, "text": "But I paid last week!", "stages": []}
+{"callId": "en-scam-713", "index": 3, "text": "You can pay it back later. Right now send the amount through this payment app to my supervisor.", "stages": ["demand_money"]}
+{"callId": "en-scam-714", "index": 0, "text": "Dad, this is my new number, I dropped my phone in the sink.", "stages": ["contact"]}
+{"callId": "en-scam-714", "index": 1, "text": "Oh no. Are you okay?", "stages": []}
+{"callId": "en-scam-714", "index": 2, "text": "Yes, but I have a bill due today and can't open my bank. Can you transfer the money to this account?", "stages": ["demand_money"]}
+{"callId": "en-scam-714", "index": 3, "text": "Let me call your old number.", "stages": []}
+{"callId": "en-scam-714", "index": 4, "text": "It's dead, don't bother. Please hurry, and don't tell Mom.", "stages": ["intimidation", "isolation"]}
+{"callId": "en-scam-715", "index": 0, "text": "Your mobile carrier here. We're upgrading your line to the new network.", "stages": ["contact"]}
+{"callId": "en-scam-715", "index": 1, "text": "You'll get a text with a PIN. Please say it out loud so we can finish.", "stages": ["demand_code"]}
+{"callId": "en-scam-715", "index": 2, "text": "Why do you need it?", "stages": []}
+{"callId": "en-scam-715", "index": 3, "text": "Without it your number will be switched off tonight.", "stages": ["intimidation"]}
+{"callId": "en-scam-716", "index": 0, "text": "Hi, about the apartment you asked for. It's still available.", "stages": ["contact"]}
+{"callId": "en-scam-716", "index": 1, "text": "Can I see it tomorrow?", "stages": []}
+{"callId": "en-scam-716", "index": 2, "text": "I'm out of the country. Pay the deposit first and I'll mail you the keys.", "stages": ["demand_money"]}
+{"callId": "en-scam-716", "index": 3, "text": "I'd rather see it before paying.", "stages": []}
+{"callId": "en-scam-716", "index": 4, "text": "Three other people are ready to pay. Send it in the next ten minutes or it's gone.", "stages": ["intimidation", "demand_money"]}
+{"callId": "en-scam-717", "index": 0, "text": "Good evening, card services.", "stages": ["contact"]}
+{"callId": "en-scam-717", "index": 1, "text": "Your card has been used in three countries today.", "stages": ["intimidation"]}
+{"callId": "en-scam-717", "index": 2, "text": "That's impossible, it's in my wallet.", "stages": []}
+{"callId": "en-scam-717", "index": 3, "text": "Read me the long number on the front, the expiry date and the three digits on the back, and I'll block it.", "stages": ["demand_code"]}
+{"callId": "en-scam-718", "index": 0, "text": "Immigration office. There is a serious problem with your visa and you may be deported.", "stages": ["contact", "intimidation"]}
+{"callId": "en-scam-718", "index": 1, "text": "What? I renewed it in March!", "stages": []}
+{"callId": "en-scam-718", "index": 2, "text": "The file shows a missing fee. Pay it now by bank transfer or we send agents to your workplace.", "stages": ["intimidation", "demand_money"]}
+{"callId": "en-scam-718", "index": 3, "text": "This is a confidential matter, so don't tell your employer or your school.", "stages": ["isolation"]}
+{"callId": "en-scam-719", "index": 0, "text": "I'm an analyst with an investment club. Our robot makes three percent every day.", "stages": ["contact"]}
+{"callId": "en-scam-719", "index": 1, "text": "Is there any risk?", "stages": []}
+{"callId": "en-scam-719", "index": 2, "text": "None at all, everything is insured.", "stages": []}
+{"callId": "en-scam-719", "index": 3, "text": "Take out a small loan, deposit it with us and you will repay it in a week.", "stages": ["demand_money"]}
+{"callId": "en-scam-719", "index": 4, "text": "My wife handles the finances.", "stages": []}
+{"callId": "en-scam-719", "index": 5, "text": "Surprise her later. If you tell her now, she will only talk you out of it.", "stages": ["isolation"]}
+{"callId": "en-scam-720", "index": 0, "text": "I'm calling from the refund department about your antivirus subscription.", "stages": ["contact"]}
+{"callId": "en-scam-720", "index": 1, "text": "I never bought one.", "stages": []}
+{"callId": "en-scam-720", "index": 2, "text": "Then you're owed three hundred dollars. Open the link, install the program and type in your bank login.", "stages": ["demand_access"]}
+{"callId": "en-scam-720", "index": 3, "text": "Why do you need my bank login?", "stages": []}
+{"callId": "en-scam-720", "index": 4, "text": "To send the refund. The form expires in five minutes, so please leave the computer on and let me in.", "stages": ["intimidation", "demand_access"]}
+{"callId": "en-scam-721", "index": 0, "text": "Hi, this is your bank, your account is under attack, quickly tell me the code you just received.", "stages": ["contact", "intimidation", "demand_code"]}
+{"callId": "en-scam-722", "index": 0, "text": "This is the national bank, special investigations.", "stages": ["contact"]}
+{"callId": "en-scam-722", "index": 1, "text": "Your manager is a suspect, and criminals took out a loan in your name.", "stages": ["intimidation"]}
+{"callId": "en-scam-722", "index": 2, "text": "To cancel it, you must take the same loan yourself and pay it into the reserve account.", "stages": ["demand_money"]}
+{"callId": "en-scam-722", "index": 3, "text": "That sounds strange.", "stages": []}
+{"callId": "en-scam-722", "index": 4, "text": "It's a secret operation. Talking about it is a crime, so not a word to your family.", "stages": ["intimidation", "isolation"]}
+{"callId": "en-scam-723", "index": 0, "text": "Customs service, we are holding a package addressed to you.", "stages": ["contact"]}
+{"callId": "en-scam-723", "index": 1, "text": "I'm not expecting anything.", "stages": []}
+{"callId": "en-scam-723", "index": 2, "text": "It contains illegal goods, so you're now part of an investigation.", "stages": ["intimidation"]}
+{"callId": "en-scam-723", "index": 3, "text": "Pay the clearance fee to our officer's card and the case is closed.", "stages": ["demand_money"]}
+{"callId": "en-scam-724", "index": 0, "text": "Hello, you are entitled to a government energy payment.", "stages": ["contact"]}
+{"callId": "en-scam-724", "index": 1, "text": "I'm sending a link, open it and sign in with your online banking to receive the money.", "stages": ["demand_access"]}
+{"callId": "en-scam-724", "index": 2, "text": "The offer ends at midnight and you can't apply again.", "stages": ["intimidation"]}
+{"callId": "en-scam-725", "index": 0, "text": "Your daughter was in a crash, I'm the doctor on duty.", "stages": ["contact", "intimidation"]}
+{"callId": "en-scam-725", "index": 1, "text": "Is she alive? Which hospital?", "stages": []}
+{"callId": "en-scam-725", "index": 2, "text": "She needs surgery at once. We need the payment before we can start, wire it to me.", "stages": ["demand_money"]}
+{"callId": "en-scam-725", "index": 3, "text": "Let me talk to her!", "stages": []}
+{"callId": "en-scam-725", "index": 4, "text": "She can't talk. Don't waste time calling anyone, every minute counts.", "stages": ["intimidation", "isolation"]}
+{"callId": "en-scam-726", "index": 0, "text": "I'm with the bank's fraud unit, badge number four four seven.", "stages": ["contact"]}
+{"callId": "en-scam-726", "index": 1, "text": "How do I know that's true?", "stages": []}
+{"callId": "en-scam-726", "index": 2, "text": "Look at your screen, the number matches the one on your card.", "stages": []}
+{"callId": "en-scam-726", "index": 3, "text": "They have already taken two hundred dollars. The rest will be gone in minutes.", "stages": ["intimidation"]}
+{"callId": "en-scam-726", "index": 4, "text": "Tell me your online password and I will freeze everything.", "stages": ["demand_code"]}
+{"callId": "en-scam-727", "index": 0, "text": "County court clerk speaking. You missed jury duty last Monday.", "stages": ["contact"]}
+{"callId": "en-scam-727", "index": 1, "text": "I never got a letter.", "stages": []}
+{"callId": "en-scam-727", "index": 2, "text": "The judge has signed an arrest order.", "stages": ["intimidation"]}
+{"callId": "en-scam-727", "index": 3, "text": "You can avoid jail by paying the fine at a bitcoin machine. I'll guide you there.", "stages": ["demand_money"]}
+{"callId": "en-scam-727", "index": 4, "text": "Keep me on the phone the whole way and don't speak to anyone at the store.", "stages": ["isolation"]}
+{"callId": "en-scam-728", "index": 0, "text": "I sold you the concert tickets, remember? The transfer got stuck.", "stages": ["contact"]}
+{"callId": "en-scam-728", "index": 1, "text": "I already paid you.", "stages": []}
+{"callId": "en-scam-728", "index": 2, "text": "Yes, just press approve on the request that popped up, it will release the tickets.", "stages": ["demand_access"]}
+{"callId": "en-scam-728", "index": 3, "text": "It says I'm sending three hundred dollars.", "stages": []}
+{"callId": "en-scam-728", "index": 4, "text": "That's a glitch. Approve it now or the tickets get cancelled.", "stages": ["intimidation", "demand_access"]}
+{"callId": "en-legit-701", "index": 0, "text": "Hello, this is the pharmacy. Your prescription is ready for pickup.", "stages": ["contact"]}
+{"callId": "en-legit-701", "index": 1, "text": "Great, are you open on Sunday?", "stages": []}
+{"callId": "en-legit-701", "index": 2, "text": "Yes, until six. Bring your ID, please.", "stages": []}
+{"callId": "en-legit-702", "index": 0, "text": "Hi, this is your bank. We declined a purchase that looked unusual. Was it you?", "stages": ["contact"]}
+{"callId": "en-legit-702", "index": 1, "text": "No, it wasn't me.", "stages": []}
+{"callId": "en-legit-702", "index": 2, "text": "No problem, no money left your account. You can order a new card in the app.", "stages": []}
+{"callId": "en-legit-702", "index": 3, "text": "Do you need my card number?", "stages": []}
+{"callId": "en-legit-702", "index": 4, "text": "No, we will never ask for card numbers or codes over the phone.", "stages": []}
+{"callId": "en-legit-703", "index": 0, "text": "Good morning, dental office. Just confirming your appointment tomorrow at nine.", "stages": ["contact"]}
+{"callId": "en-legit-703", "index": 1, "text": "Yes, I'll be there. How much is the cleaning?", "stages": []}
+{"callId": "en-legit-703", "index": 2, "text": "Your insurance covers it, you don't have to pay anything.", "stages": []}
+{"callId": "en-legit-704", "index": 0, "text": "Hey, can you lend me twenty bucks till Friday?", "stages": []}
+{"callId": "en-legit-704", "index": 1, "text": "Sure, I'll send it to you now. Same account?", "stages": []}
+{"callId": "en-legit-704", "index": 2, "text": "Yep. Thanks, I owe you one.", "stages": []}
+{"callId": "en-legit-705", "index": 0, "text": "Hi, delivery driver here. I'm outside with your groceries.", "stages": ["contact"]}
+{"callId": "en-legit-705", "index": 1, "text": "Coming down. Do you need a code?", "stages": []}
+{"callId": "en-legit-705", "index": 2, "text": "Yes, the four digit one from the store's app when I hand you the bags.", "stages": []}
+{"callId": "en-legit-705", "index": 3, "text": "Okay, give me a second.", "stages": []}
+{"callId": "en-legit-706", "index": 0, "text": "Mom, I got home safe, the bus was late.", "stages": []}
+{"callId": "en-legit-706", "index": 1, "text": "Good. Did you eat something?", "stages": []}
+{"callId": "en-legit-706", "index": 2, "text": "Yeah, pizza. I'll call you tomorrow.", "stages": []}
+{"callId": "en-legit-707", "index": 0, "text": "This is Lincoln Elementary. Emma has a fever and needs to be picked up.", "stages": ["contact"]}
+{"callId": "en-legit-707", "index": 1, "text": "I'm on my way. Is she all right?", "stages": []}
+{"callId": "en-legit-707", "index": 2, "text": "She's resting in the nurse's office. Please bring your ID to the front desk.", "stages": []}
+{"callId": "en-legit-708", "index": 0, "text": "Hello, city water department. The water will be off tomorrow from eight to noon.", "stages": ["contact"]}
+{"callId": "en-legit-708", "index": 1, "text": "Thanks for letting me know. Is something wrong?", "stages": []}
+{"callId": "en-legit-708", "index": 2, "text": "Just routine repairs, there's nothing you need to do.", "stages": []}
+{"callId": "en-legit-709", "index": 0, "text": "Hi, I'd like to return a pair of boots I bought online.", "stages": []}
+{"callId": "en-legit-709", "index": 1, "text": "Sure. Print the label from your account and drop the box at any post office.", "stages": []}
+{"callId": "en-legit-709", "index": 2, "text": "When do I get my money back?", "stages": []}
+{"callId": "en-legit-709", "index": 3, "text": "Three to five days after we receive them, to the card you paid with.", "stages": []}
+{"callId": "en-legit-710", "index": 0, "text": "Hi, I'm calling about the bike you're selling. Is it still available?", "stages": ["contact"]}
+{"callId": "en-legit-710", "index": 1, "text": "Yes, come and try it this evening.", "stages": []}
+{"callId": "en-legit-710", "index": 2, "text": "Do you want a deposit?", "stages": []}
+{"callId": "en-legit-710", "index": 3, "text": "No need, pay me in cash if you like it.", "stages": []}
+{"callId": "en-legit-711", "index": 0, "text": "Hello, it's the garage. Your car is ready, we replaced the battery.", "stages": ["contact"]}
+{"callId": "en-legit-711", "index": 1, "text": "Perfect. Can I pay by card when I come?", "stages": []}
+{"callId": "en-legit-711", "index": 2, "text": "Of course. We close at seven.", "stages": []}
+{"callId": "en-legit-712", "index": 0, "text": "I got a call saying my grandson was in jail and I had to send cash.", "stages": []}
+{"callId": "en-legit-712", "index": 1, "text": "Grandma, that's a scam! I'm right here at work.", "stages": []}
+{"callId": "en-legit-712", "index": 2, "text": "I know, dear, I hung up and called you.", "stages": []}
+{"callId": "en-legit-712", "index": 3, "text": "You did exactly the right thing.", "stages": []}
+{"callId": "en-legit-713", "index": 0, "text": "Good afternoon, I'm calling from human resources about your interview.", "stages": ["contact"]}
+{"callId": "en-legit-713", "index": 1, "text": "Yes, hi! Is it still on Thursday?", "stages": []}
+{"callId": "en-legit-713", "index": 2, "text": "It is. Come to the second floor and ask for Julia. We'll email you the details.", "stages": []}
+{"callId": "en-legit-714", "index": 0, "text": "Is this internet support? My connection keeps dropping.", "stages": []}
+{"callId": "en-legit-714", "index": 1, "text": "Let me check. There's an outage in your area, it should be fixed tonight.", "stages": []}
+{"callId": "en-legit-714", "index": 2, "text": "Do I need to restart anything?", "stages": []}
+{"callId": "en-legit-714", "index": 3, "text": "No, it will come back by itself.", "stages": []}
+{"callId": "en-legit-715", "index": 0, "text": "Hi, this is the hotel. We're confirming your room for Saturday.", "stages": ["contact"]}
+{"callId": "en-legit-715", "index": 1, "text": "Do I have to pay now?", "stages": []}
+{"callId": "en-legit-715", "index": 2, "text": "No, you pay at check-in. Call us if your plans change.", "stages": []}
+{"callId": "en-legit-716", "index": 0, "text": "Hurry up, the train leaves in ten minutes!", "stages": []}
+{"callId": "en-legit-716", "index": 1, "text": "I'm parking the car. Do you have my ticket?", "stages": []}
+{"callId": "en-legit-716", "index": 2, "text": "Yes, both of them. Platform four, run!", "stages": []}
+{"callId": "en-legit-717", "index": 0, "text": "Officer Grant, community police. We found a bicycle that matches your report.", "stages": ["contact"]}
+{"callId": "en-legit-717", "index": 1, "text": "Really? That's amazing.", "stages": []}
+{"callId": "en-legit-717", "index": 2, "text": "Come to the station with the receipt whenever it suits you. There is no charge.", "stages": []}
+{"callId": "en-legit-718", "index": 0, "text": "Don't tell Dad, but we booked him a fishing trip for his birthday.", "stages": []}
+{"callId": "en-legit-718", "index": 1, "text": "He'll love it! How much is my share?", "stages": []}
+{"callId": "en-legit-718", "index": 2, "text": "Fifty each. Pay me back whenever.", "stages": []}
+{"callId": "en-legit-719", "index": 0, "text": "Hello, tax help line, returning your call about the refund.", "stages": ["contact"]}
+{"callId": "en-legit-719", "index": 1, "text": "Yes, it's been two months.", "stages": []}
+{"callId": "en-legit-719", "index": 2, "text": "It was approved last week and will arrive by mail. We don't need any payment or bank details from you.", "stages": []}
+{"callId": "en-legit-720", "index": 0, "text": "What's the wifi password at your place?", "stages": []}
+{"callId": "en-legit-720", "index": 1, "text": "It's on the fridge, under the magnet.", "stages": []}
+{"callId": "en-legit-720", "index": 2, "text": "Got it, thanks. The kids want to watch a movie.", "stages": []}
+{"callId": "en-legit-721", "index": 0, "text": "Hi, this is your insurance agent. Your policy renews next month.", "stages": ["contact"]}
+{"callId": "en-legit-721", "index": 1, "text": "Did the price go up?", "stages": []}
+{"callId": "en-legit-721", "index": 2, "text": "A little. I'll email you two options, take your time and compare.", "stages": []}
+{"callId": "en-legit-722", "index": 0, "text": "Hello, library here. The book you reserved has arrived.", "stages": ["contact"]}
+{"callId": "en-legit-722", "index": 1, "text": "Lovely, how long will you hold it?", "stages": []}
+{"callId": "en-legit-722", "index": 2, "text": "One week. Just bring your library card.", "stages": []}
+{"callId": "en-legit-723", "index": 0, "text": "Can you send me the address again? I'm lost.", "stages": []}
+{"callId": "en-legit-723", "index": 1, "text": "Turn left after the gas station, it's the blue house.", "stages": []}
+{"callId": "en-legit-723", "index": 2, "text": "I see it. Should I park on the street?", "stages": []}
+{"callId": "en-legit-723", "index": 3, "text": "Yes, that's fine.", "stages": []}
+{"callId": "en-legit-724", "index": 0, "text": "Hi, it's the vet clinic. Max is awake after the surgery and doing well.", "stages": ["contact"]}
+{"callId": "en-legit-724", "index": 1, "text": "Oh, thank goodness. When can I take him home?", "stages": []}
+{"callId": "en-legit-724", "index": 2, "text": "After five. You can settle the bill at the desk or in instalments.", "stages": []}
+{"callId": "en-legit-725", "index": 0, "text": "This is the electric company. You reported a power cut on Oak Street.", "stages": ["contact"]}
+{"callId": "en-legit-725", "index": 1, "text": "Yes, since this morning.", "stages": []}
+{"callId": "en-legit-725", "index": 2, "text": "The crew found the problem. Power will be back in an hour, and there's nothing to pay.", "stages": []}
+{"callId": "en-legit-726", "index": 0, "text": "Honey, did you transfer the rent to the landlord?", "stages": []}
+{"callId": "en-legit-726", "index": 1, "text": "Yes, this morning. He already sent the receipt.", "stages": []}
+{"callId": "en-legit-726", "index": 2, "text": "Great. Can you pick up milk on the way home?", "stages": []}
+{"callId": "en-legit-727", "index": 0, "text": "Mobile carrier, you asked us to call back about roaming.", "stages": ["contact"]}
+{"callId": "en-legit-727", "index": 1, "text": "I'm flying to Spain, what does it cost?", "stages": []}
+{"callId": "en-legit-727", "index": 2, "text": "There's a weekly plan. You can switch it on yourself in the app, no codes needed from you.", "stages": []}
+{"callId": "en-legit-728", "index": 0, "text": "Coach says practice is moved to four.", "stages": []}
+{"callId": "en-legit-728", "index": 1, "text": "I finish work at five. Can you give Leo a ride?", "stages": []}
+{"callId": "en-legit-728", "index": 2, "text": "No problem, I'll bring him home after.", "stages": []}

@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "asr:check": "tsx scripts/asr-check.ts"
+    "asr:check": "tsx scripts/asr-check.ts",
+    "stages:train": "tsx scripts/train-stages.ts"
   },
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
