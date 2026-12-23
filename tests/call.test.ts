@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SAMPLE_RATE, createSegmenter } from "@/lib/call/segmenter";
-import { addUtterance, emptyCall, viewCall } from "@/lib/call/session";
+import { addUtterance, newCall, viewCall } from "@/lib/call/session";
 import type { LinearModel } from "@/lib/stages/linear";
 import type { StageModel } from "@/lib/stages/model";
 import { STAGE_LABELS, type StageLabel } from "@/lib/stages/types";
@@ -63,27 +63,34 @@ const model: StageModel = {
 
 describe("разговор на экране", () => {
   it("пустой звонок спокоен", () => {
-    expect(viewCall(model, emptyCall)).toMatchObject({ lines: [], assessment: { level: "calm" }, stoppedAt: null });
+    expect(viewCall(model, newCall("ru"))).toMatchObject({ lines: [], assessment: { level: "calm" }, stoppedAt: null });
   });
 
   it("числа на экран не попадают, даже если код диктуют по цифре с паузами", () => {
-    const call = ["Код", "один", "один", "семь", "Один вопрос"].reduce((c, t) => addUtterance(c, t, vectorOf()), emptyCall);
+    const call = ["Код", "один", "один", "семь", "Один вопрос"].reduce((c, t) => addUtterance(c, t, vectorOf()), newCall("ru"));
     expect(viewCall(model, call).lines.slice(0, 4)).toEqual(["Код", "•••", "•••", "•••"]);
   });
 
   it("перенос внутри распознанного текста не сдвигает строки", () => {
-    const call = addUtterance(addUtterance(emptyCall, "Алло,\nэто\u2028банк ", vectorOf("contact")), "Да", vectorOf());
+    const call = addUtterance(addUtterance(newCall("ru"), "Алло,\nэто\u2028банк ", vectorOf("contact")), "Да", vectorOf());
     expect(viewCall(model, call).lines).toEqual(["Алло, это банк", "Да"]);
   });
 
   it("запоминает реплику, на которой сработал «Стоп», и не снимает его", () => {
     const steps = [vectorOf("contact"), vectorOf("intimidation"), vectorOf("demand_code"), vectorOf(), vectorOf("isolation")];
-    const call = steps.reduce((c, v, i) => addUtterance(c, `Реплика ${"абвгд"[i]}`, v), emptyCall);
-    expect(viewCall(model, call)).toMatchObject({ assessment: { level: "stop" }, stoppedAt: 2 });
+    const call = steps.reduce((c, v, i) => addUtterance(c, `Реплика ${"абвгд"[i]}`, v), newCall("ru"));
+    expect(viewCall(model, call)).toMatchObject({ assessment: { level: "stop" }, warnedAt: 1, stoppedAt: 2 });
+  });
+
+  it("запоминает реплику, на которой звонок стал подозрительным", () => {
+    const calm = addUtterance(newCall("ru"), "Алло", vectorOf("contact"));
+    const warned = addUtterance(addUtterance(calm, "Вас взломали", vectorOf("intimidation")), "Да", vectorOf());
+    expect(viewCall(model, calm)).toMatchObject({ assessment: { level: "calm" }, warnedAt: null });
+    expect(viewCall(model, warned)).toMatchObject({ assessment: { level: "warning" }, warnedAt: 1, stoppedAt: null });
   });
 
   it("не меняет прежнее состояние и отклоняет испорченный вектор до добавления", () => {
-    const before = addUtterance(emptyCall, "Алло", vectorOf("contact"));
+    const before = addUtterance(newCall("ru"), "Алло", vectorOf("contact"));
     addUtterance(before, "Да", vectorOf());
     expect(before.utterances).toHaveLength(1);
     expect(() => addUtterance(before, "Да", [NaN])).toThrow();

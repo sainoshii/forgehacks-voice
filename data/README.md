@@ -27,20 +27,21 @@ use in this project, including fine-tuning on an external service. Texts were dr
 
 ## `calls-forgehacks.jsonl`
 
-92 more synthetic calls written **during the hackathon** by an AI assistant (Claude Code), same fields,
+132 more synthetic calls written **during the hackathon** by an AI assistant (Claude Code), same fields,
 `source` is `forgehacks`. Names, numbers and codes are made up.
 
 | | Scam | Ordinary |
 |---|---|---|
-| Russian | 0 | 36 |
-| English | 28 | 28 |
+| Russian | 0 | 45 |
+| Kazakh | 0 | 25 |
+| English | 28 | 34 |
 
 Ordinary calls include hard cases: a courier asking for a delivery code, a real bank, relatives asking for
 money, someone retelling a scam call.
 
 ## `stages.jsonl`
 
-Every call from both files split into 957 utterances with a stage label. Labelled during the hackathon by the
+Every call from both files split into 1084 utterances with a stage label. Labelled during the hackathon by the
 AI assistant; 13 debatable labels are marked `disputed` and listed in [docs/disputed-labels.md](../docs/disputed-labels.md).
 
 | Field | Meaning |
@@ -49,6 +50,12 @@ AI assistant; 13 debatable labels are marked `disputed` and listed in [docs/disp
 | `text` | utterance without the leading `— ` |
 | `stages` | any of `contact`, `intimidation`, `isolation`, `demand_code`, `demand_money`, `demand_access`; empty for ordinary talk and the victim's replies |
 | `disputed` | `true` if the label is debatable |
+
+## `stages-heard.jsonl`
+
+The 489 Kazakh utterances as speech recognition (GigaAM) heard them, 978 lines: each was read by a synthetic voice and
+recognised twice, with `moderate` and `strong` artificial noise. Used only to train and check the stage model.
+Fields: `callId` and `index` as in `stages.jsonl`, `noise`, `text`.
 
 `scenario-families.json` lists calls that are translations or close variants of each other. They are never split
 between training and checking.

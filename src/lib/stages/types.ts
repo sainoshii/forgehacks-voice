@@ -25,3 +25,6 @@ export interface LabelledSegment {
   stages: StageLabel[];
   disputed?: boolean;
 }
+
+export const CALL_LANGUAGES = ["ru", "kk", "en"] as const;
+export type CallLanguage = (typeof CALL_LANGUAGES)[number];

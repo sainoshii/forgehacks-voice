@@ -9,12 +9,14 @@
  * Слова вроде «один» и «one» скрываются только рядом с другим числом или друг с другом: одна такая цифра
  * не раскрывает код, а вопрос «вы дома одна?» должен остаться читаемым.
  */
-import { wordKind, type WordKind } from "./number-words";
+import type { CallLanguage } from "../stages/types";
+import { INVISIBLE, MAX_NUMERAL, gluedLength, isOrdinary, toPlain, wordKind, type WordKind } from "./number-words";
 
 const HIDDEN = "•••";
 
-/** Слово (буквы со знаками ударения) или число: `\p{N}` — цифры любой записи, в том числе «４» и «④». */
-const TOKEN = /\p{L}[\p{L}\p{M}]*|\p{N}+/gu;
+/** Слово (буквы со знаками ударения и невидимыми символами внутри) или число: `\p{N}` — цифры любой записи, в том числе «４» и «④». */
+const TOKEN = new RegExp(`\\p{L}[\\p{L}\\p{M}${INVISIBLE}]*|\\p{N}+`, "gu");
+const VISIBLE_PART = new RegExp(`[^${INVISIBLE}]+`, "gu");
 const STARTS_WITH_DIGIT = /^\p{N}/u;
 
 /** Между соседними числами до трёх знаков, кроме переноса строки: «4, 8, 2, 1» — одно число. */
@@ -29,12 +31,52 @@ interface Token {
   kind: WordKind;
 }
 
-function tokenize(text: string): Token[] {
-  return Array.from(text.matchAll(TOKEN), (match) => ({
-    start: match.index,
-    end: match.index + match[0].length,
-    kind: STARTS_WITH_DIGIT.test(match[0]) ? "number" : wordKind(match[0]),
-  }));
+/** По-казахски «он» — всегда десять, местоимения «он» в этом языке нет. */
+const kindIn = (language: CallLanguage, kind: WordKind) => (language === "kk" && kind === "kazakhTen" ? "kazakh" : kind);
+
+/**
+ * Невидимый символ бывает и внутри слова («че|тыре»), и вместо пробела («код|четыре|восемь»).
+ * Поэтому с каждой видимой части берётся самая длинная склейка: известное слово или цепочка чисел.
+ */
+function splitWord(word: string, start: number): Token[] {
+  const parts = Array.from(word.matchAll(VISIBLE_PART), (match) => ({
+    from: match.index,
+    to: match.index + match[0].length,
+    plain: toPlain(match[0]),
+  })).filter(({ plain }) => plain !== ""); // часть из одних знаков ударения букв не добавляет
+  if (parts.length < 2) return [{ start, end: start + word.length, kind: wordKind(word) }];
+
+  const letters = parts.map((part) => part.plain).join("");
+  const ends: number[] = []; // где в `letters` кончается каждая часть
+  for (const { plain } of parts) ends.push((ends.at(-1) ?? 0) + plain.length);
+  const boundaries = new Set(ends);
+  const partEndingAt = new Map(ends.map((end, i) => [end, i]));
+
+  const tokens: Token[] = [];
+  let next = 0;
+  while (next < parts.length) {
+    const from = next === 0 ? 0 : ends[next - 1];
+    let last = next;
+    let isOneWord = true; // дальше начинается число, и к обычному слову оно уже не относится
+    for (let i = next + 1; i < parts.length && ends[i] - from <= MAX_NUMERAL; i++) {
+      const joined = letters.slice(from, ends[i]);
+      isOneWord &&= gluedLength(letters, ends[i - 1], boundaries) === 0;
+      if ((isOneWord && isOrdinary(joined)) || wordKind(joined) !== "other") last = i;
+    }
+    const glued = gluedLength(letters, from, boundaries);
+    if (from + glued > ends[last]) last = partEndingAt.get(from + glued) ?? last;
+    tokens.push({ start: start + parts[next].from, end: start + parts[last].to, kind: wordKind(letters.slice(from, ends[last])) });
+    next = last + 1;
+  }
+  return tokens;
+}
+
+function tokenize(text: string, language: CallLanguage): Token[] {
+  return Array.from(text.matchAll(TOKEN), ({ 0: word, index }): Token[] =>
+    STARTS_WITH_DIGIT.test(word)
+      ? [{ start: index, end: index + word.length, kind: "number" }]
+      : splitWord(word, index).map((token) => ({ ...token, kind: kindIn(language, token.kind) })),
+  ).flat();
 }
 
 const isCertain = (kind: WordKind) => kind === "number" || kind === "kazakh";
@@ -91,8 +133,8 @@ function hiddenTokens(tokens: readonly Token[]): Set<number> {
   return new Set([...inRuns, ...nearby]);
 }
 
-export function hideNumbers(text: string): string {
-  const tokens = tokenize(text);
+export function hideNumbers(text: string, language: CallLanguage = "ru"): string {
+  const tokens = tokenize(text, language);
   const hidden = hiddenTokens(tokens);
   const parts: string[] = [];
   let end = 0;

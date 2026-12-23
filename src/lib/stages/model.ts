@@ -87,13 +87,15 @@ function trainTransitions(calls: readonly EmbeddedSegment[][]): Record<string, N
   );
 }
 
-export function trainStageModel(segments: readonly EmbeddedSegment[]): StageModel {
+/** `heard` — те же реплики, какими их услышало распознавание: по ним модель привыкает к его ошибкам. */
+export function trainStageModel(segments: readonly EmbeddedSegment[], heard: readonly EmbeddedSegment[] = []): StageModel {
   const calls = groupByCall(segments);
-  const vectors = segments.map((s) => s.vector);
+  const examples = [...segments, ...heard];
+  const vectors = examples.map((s) => s.vector);
   const prefixes = calls.flatMap(demandPrefixes);
   const prefixVectors = prefixes.map(({ prefix }) => meanVector(prefix.map((s) => s.vector)));
   return {
-    stages: mapKeys(STAGE_LABELS, (label) => train(vectors, segments.map((s) => s.stages.includes(label)))),
+    stages: mapKeys(STAGE_LABELS, (label) => train(vectors, examples.map((s) => s.stages.includes(label)))),
     upcomingDemand: mapKeys(DEMANDS, (d) => train(prefixVectors, prefixes.map(({ demands }) => demands.includes(d)))),
     transitions: trainTransitions(calls),
   };

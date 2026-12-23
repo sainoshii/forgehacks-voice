@@ -1,1 +1,2 @@
 CHECK_CMD=npm run check
+FRONTEND_ZONE=src/ui,index.html,public

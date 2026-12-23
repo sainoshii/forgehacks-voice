@@ -955,3 +955,130 @@
 {"callId": "en-legit-728", "index": 0, "text": "Coach says practice is moved to four.", "stages": []}
 {"callId": "en-legit-728", "index": 1, "text": "I finish work at five. Can you give Leo a ride?", "stages": []}
 {"callId": "en-legit-728", "index": 2, "text": "No problem, I'll bring him home after.", "stages": []}
+{"callId": "kk-legit-802", "index": 0, "text": "Қайырлы күн, тіс емханасы. Ертеңгі қабылдауыңызды еске салайын дедім.", "stages": ["contact"]}
+{"callId": "kk-legit-802", "index": 1, "text": "Иә, есімде. Ақысын қазір төлеу керек пе?", "stages": []}
+{"callId": "kk-legit-802", "index": 2, "text": "Жоқ, қаралғаннан кейін кассаға төлейсіз.", "stages": []}
+{"callId": "kk-legit-803", "index": 0, "text": "Апа, маған жиырма мың сала саласың ба, жалақы жұмада түседі.", "stages": []}
+{"callId": "kk-legit-803", "index": 1, "text": "Салам, балам. Өз картаңа ма?", "stages": []}
+{"callId": "kk-legit-803", "index": 2, "text": "Иә, сол баяғы картаға. Жұмада қайтарамын.", "stages": []}
+{"callId": "kk-legit-804", "index": 0, "text": "Сәлеметсіз бе, көлік жөндеу орнынанмын. Тежегіш тозған, ауыстырамыз ба?", "stages": ["contact"]}
+{"callId": "kk-legit-804", "index": 1, "text": "Қанша тұрады?", "stages": []}
+{"callId": "kk-legit-804", "index": 2, "text": "Отыз мың шамасында. Сіз келіспесеңіз, тиіспейміз.", "stages": []}
+{"callId": "kk-legit-804", "index": 3, "text": "Ауыстырыңыз, кешке келіп төлеймін.", "stages": []}
+{"callId": "kk-legit-805", "index": 0, "text": "Ата, егер біреу банктен деп код сұраса, айтпаңыз, жарай ма?", "stages": []}
+{"callId": "kk-legit-805", "index": 1, "text": "Түсіндім, кеше де біреу қоңырау шалды.", "stages": []}
+{"callId": "kk-legit-805", "index": 2, "text": "Тұтқаны қойып, маған хабарласыңыз.", "stages": []}
+{"callId": "kk-legit-805", "index": 3, "text": "Жақсы, солай істеймін.", "stages": []}
+{"callId": "kk-legit-806", "index": 0, "text": "Білесің бе, маған бүгін полициямын деп біреу хабарласты.", "stages": []}
+{"callId": "kk-legit-806", "index": 1, "text": "Не деді?", "stages": []}
+{"callId": "kk-legit-806", "index": 2, "text": "Ақшаңызды қауіпсіз шотқа аударыңыз дейді. Мен күліп, тұтқаны қойдым.", "stages": []}
+{"callId": "kk-legit-806", "index": 3, "text": "Дұрыс істепсің, олардың бәрі алаяқ.", "stages": []}
+{"callId": "kk-legit-807", "index": 0, "text": "Сәлеметсіз бе, банктен. Картаңыздың мерзімі келесі айда бітеді.", "stages": ["contact"]}
+{"callId": "kk-legit-807", "index": 1, "text": "Жаңасын қайдан аламын?", "stages": []}
+{"callId": "kk-legit-807", "index": 2, "text": "Өзіңізге жақын бөлімшеден, жеке куәлікпен. Телефон арқылы ешқандай дерек сұрамаймыз.", "stages": []}
+{"callId": "kk-legit-808", "index": 0, "text": "Қайырлы кеш, банктің қауіпсіздік қызметі. Күдікті төлемді тоқтаттық, ақшаңыз орнында.", "stages": ["contact"]}
+{"callId": "kk-legit-808", "index": 1, "text": "Маған не істеу керек?", "stages": []}
+{"callId": "kk-legit-808", "index": 2, "text": "Ештеңе. Қаласаңыз, картаны қосымшадан өзіңіз қайта шығарасыз.", "stages": []}
+{"callId": "kk-legit-809", "index": 0, "text": "Сәлеметсіз бе, мектептен, сынып жетекшісімін. Ертең жиналыс сағат алтыда.", "stages": ["contact"]}
+{"callId": "kk-legit-809", "index": 1, "text": "Міндетті түрде бару керек пе?", "stages": []}
+{"callId": "kk-legit-809", "index": 2, "text": "Иә, емтихан туралы айтамыз. Кешікпей келіңіз.", "stages": []}
+{"callId": "kk-legit-810", "index": 0, "text": "Сәлеметсіз бе, салық басқармасынан. Декларацияңызда қате бар екен.", "stages": ["contact"]}
+{"callId": "kk-legit-810", "index": 1, "text": "Не істеуім керек?", "stages": []}
+{"callId": "kk-legit-810", "index": 2, "text": "Жеке кабинетіңізге кіріп, түзетіп қайта жіберіңіз. Айдың соңына дейін уақыт бар, айыппұл жоқ.", "stages": []}
+{"callId": "kk-legit-811", "index": 0, "text": "Полиция бөлімшесінен, учаскелік инспектормын. Көршіңіздің арызы бойынша түсініктеме керек.", "stages": ["contact"]}
+{"callId": "kk-legit-811", "index": 1, "text": "Қашан барайын?", "stages": []}
+{"callId": "kk-legit-811", "index": 2, "text": "Ертең таңертең кеңсеге келіңіз, он минут алады. Ештеңе төлемейсіз.", "stages": []}
+{"callId": "kk-legit-812", "index": 0, "text": "Әке, туған күнге сыйлық алдық, бірақ анама айтпа, тосынсый болсын.", "stages": []}
+{"callId": "kk-legit-812", "index": 1, "text": "Жарайды, айтпаймын. Менің үлесім қанша?", "stages": []}
+{"callId": "kk-legit-812", "index": 2, "text": "Он бес мың. Кездескенде берерсің.", "stages": []}
+{"callId": "kk-legit-813", "index": 0, "text": "Сәлеметсіз бе, су құбырынан. Бүгін кешке дейін су болмайды, құбыр жарылды.", "stages": ["contact"]}
+{"callId": "kk-legit-813", "index": 1, "text": "Қашан қосасыздар?", "stages": []}
+{"callId": "kk-legit-813", "index": 2, "text": "Түнге қарай қосамыз, су жинап қойыңыз.", "stages": []}
+{"callId": "kk-legit-814", "index": 0, "text": "Алло, такси шақырдыңыз ба? Есік алдында тұрмын.", "stages": ["contact"]}
+{"callId": "kk-legit-814", "index": 1, "text": "Қазір шығамын, екі минут.", "stages": []}
+{"callId": "kk-legit-814", "index": 2, "text": "Асықпаңыз. Ақшасын картамен төлейсіз бе?", "stages": []}
+{"callId": "kk-legit-814", "index": 3, "text": "Жоқ, қолма-қол беремін.", "stages": []}
+{"callId": "kk-legit-815", "index": 0, "text": "Мама, телефоныма жаңа қосымша орната алмай жатырмын деп едіңіз ғой.", "stages": []}
+{"callId": "kk-legit-815", "index": 1, "text": "Иә, көмектесіп жіберші.", "stages": []}
+{"callId": "kk-legit-815", "index": 2, "text": "Кешке барамын, өзім орнатып беремін. Белгісіз сілтемені баспаңыз.", "stages": []}
+{"callId": "kk-legit-816", "index": 0, "text": "Сәлеметсіз бе, интернет провайдерінен. Кеше өтінім қалдырдыңыз ғой, шебер бүгін барады.", "stages": ["contact"]}
+{"callId": "kk-legit-816", "index": 1, "text": "Нешеде?", "stages": []}
+{"callId": "kk-legit-816", "index": 2, "text": "Үш пен бестің арасында. Үйде ересек адам болса болғаны.", "stages": []}
+{"callId": "kk-legit-817", "index": 0, "text": "Қайырлы күн, сақтандыру компаниясынан. Көлік полисіңіз аптадан кейін аяқталады.", "stages": ["contact"]}
+{"callId": "kk-legit-817", "index": 1, "text": "Қайта жасату қанша?", "stages": []}
+{"callId": "kk-legit-817", "index": 2, "text": "Есебін поштаңызға жіберемін, асықпай қарап шығыңыз.", "stages": []}
+{"callId": "kk-legit-818", "index": 0, "text": "Сәлеметсіз бе, сатып алған тоңазытқышыңызды ертең жеткіземіз.", "stages": ["contact"]}
+{"callId": "kk-legit-818", "index": 1, "text": "Қалғанын қалай төлеймін?", "stages": []}
+{"callId": "kk-legit-818", "index": 2, "text": "Тексеріп алған соң, жүк тасушыға картамен төлейсіз.", "stages": []}
+{"callId": "kk-legit-819", "index": 0, "text": "Досым, өткенде алған қарызымды бүгін қайтарайын, шотың өзгерген жоқ па?", "stages": []}
+{"callId": "kk-legit-819", "index": 1, "text": "Жоқ, сол қалпы. Асығыс емес қой.", "stages": []}
+{"callId": "kk-legit-819", "index": 2, "text": "Ұмытып кетпей тұрғанда жібере салайын.", "stages": []}
+{"callId": "kk-legit-820", "index": 0, "text": "Сәлеметсіз бе, қонақүйден. Бөлмеңізді сенбіге растаймыз.", "stages": ["contact"]}
+{"callId": "kk-legit-820", "index": 1, "text": "Алдын ала төлем керек пе?", "stages": []}
+{"callId": "kk-legit-820", "index": 2, "text": "Керек емес, келгенде төлейсіз. Есіктің кодын әкімші береді.", "stages": []}
+{"callId": "kk-legit-821", "index": 0, "text": "Сәлеметсіз бе, пошта бөлімшесі. Атыңызға хат келді.", "stages": ["contact"]}
+{"callId": "kk-legit-821", "index": 1, "text": "Кімнен екен?", "stages": []}
+{"callId": "kk-legit-821", "index": 2, "text": "Соттан емес, зейнетақы қорынан. Жеке куәлікпен келіп алыңыз.", "stages": []}
+{"callId": "kk-legit-822", "index": 0, "text": "Әпке, мен ауруханадамын, қорықпа, қолымды ғана сындырып алдым.", "stages": []}
+{"callId": "kk-legit-822", "index": 1, "text": "Ойбай, қай аурухана?", "stages": []}
+{"callId": "kk-legit-822", "index": 2, "text": "Қалалық, екінші қабат. Кешке кел, киім ала кел.", "stages": []}
+{"callId": "kk-legit-822", "index": 3, "text": "Қазір шығамын.", "stages": []}
+{"callId": "kk-legit-823", "index": 0, "text": "Сәлеметсіз бе, балабақшадан. Балаңыздың қызуы көтерілді, алып кетсеңіз.", "stages": ["contact"]}
+{"callId": "kk-legit-823", "index": 1, "text": "Қазір барамын, жағдайы қалай?", "stages": []}
+{"callId": "kk-legit-823", "index": 2, "text": "Жатыр, дәрігер қарады. Қорқатын ештеңе жоқ.", "stages": []}
+{"callId": "kk-legit-824", "index": 0, "text": "Алло, хабарландыру бойынша, гитара әлі сатылып жатыр ма?", "stages": ["contact"]}
+{"callId": "kk-legit-824", "index": 1, "text": "Иә, келіп көріңіз.", "stages": []}
+{"callId": "kk-legit-824", "index": 2, "text": "Ұнаса, бірден қолма-қол төлеймін.", "stages": []}
+{"callId": "kk-legit-824", "index": 3, "text": "Жақсы, кешке күтемін.", "stages": []}
+{"callId": "kk-legit-825", "index": 0, "text": "Бухгалтерия ма? Іссапар ақшам әлі түскен жоқ.", "stages": []}
+{"callId": "kk-legit-825", "index": 1, "text": "Реквизитіңізде қате бар, банктен анықтама әкеліңіз.", "stages": []}
+{"callId": "kk-legit-825", "index": 2, "text": "Ертең әкелсем бола ма?", "stages": []}
+{"callId": "kk-legit-825", "index": 3, "text": "Болады, сол күні аударамыз.", "stages": []}
+{"callId": "kk-legit-826", "index": 0, "text": "Сәлеметсіз бе, пәтер иесімін. Жалдау ақысын бүгін күтіп отырмын.", "stages": ["contact"]}
+{"callId": "kk-legit-826", "index": 1, "text": "Кешіріңіз, жұмыстан шыққан соң аударамын.", "stages": []}
+{"callId": "kk-legit-826", "index": 2, "text": "Жарайды. Есептегіштің көрсеткішін де жібере салыңызшы.", "stages": []}
+{"callId": "ru-legit-802", "index": 0, "text": "Мам, если позвонят из банка и попросят код, сразу клади трубку.", "stages": []}
+{"callId": "ru-legit-802", "index": 1, "text": "Мне сегодня уже звонили, говорили, что деньги в опасности.", "stages": []}
+{"callId": "ru-legit-802", "index": 2, "text": "Это мошенники. Правильно, что ничего не сказала.", "stages": []}
+{"callId": "ru-legit-803", "index": 0, "text": "Добрый день, банк. Мы отклонили подозрительный платёж, деньги на месте.", "stages": ["contact"]}
+{"callId": "ru-legit-803", "index": 1, "text": "Мне нужно что-то делать?", "stages": []}
+{"callId": "ru-legit-803", "index": 2, "text": "Нет. Если платили вы, повторите в приложении. Коды по телефону мы не спрашиваем.", "stages": []}
+{"callId": "ru-legit-804", "index": 0, "text": "Здравствуйте, служба безопасности банка. В вашу учётную запись вошли с нового телефона. Это вы?", "stages": ["contact"]}
+{"callId": "ru-legit-804", "index": 1, "text": "Да, я вчера купил новый.", "stages": []}
+{"callId": "ru-legit-804", "index": 2, "text": "Хорошо, тогда всё в порядке, больше вопросов нет.", "stages": []}
+{"callId": "ru-legit-805", "index": 0, "text": "Добрый день, налоговая инспекция. В декларации ошибка в адресе.", "stages": ["contact"]}
+{"callId": "ru-legit-805", "index": 1, "text": "Это грозит штрафом?", "stages": []}
+{"callId": "ru-legit-805", "index": 2, "text": "Нет, просто исправьте в личном кабинете до конца месяца.", "stages": []}
+{"callId": "ru-legit-806", "index": 0, "text": "Пап, я попал в небольшую аварию, все целы, крыло помяли.", "stages": []}
+{"callId": "ru-legit-806", "index": 1, "text": "Ты где? Полицию вызвали?", "stages": []}
+{"callId": "ru-legit-806", "index": 2, "text": "Уже оформляют, страховка всё покроет. Приеду позже, не волнуйся.", "stages": []}
+{"callId": "ru-legit-807", "index": 0, "text": "Это хозяйка квартиры. Напоминаю про оплату до пятницы.", "stages": ["contact"]}
+{"callId": "ru-legit-807", "index": 1, "text": "Да, переведу сегодня вечером, как обычно.", "stages": []}
+{"callId": "ru-legit-807", "index": 2, "text": "Спасибо. И показания счётчиков пришлите.", "stages": []}
+{"callId": "ru-legit-808", "index": 0, "text": "Здравствуйте, компьютерный отдел вашей компании. Вы писали, что не печатает принтер.", "stages": ["contact"]}
+{"callId": "ru-legit-808", "index": 1, "text": "Да, уже час мучаюсь.", "stages": []}
+{"callId": "ru-legit-808", "index": 2, "text": "Сейчас поднимусь к вам, ничего устанавливать не нужно.", "stages": []}
+{"callId": "ru-legit-809", "index": 0, "text": "Верни, пожалуйста, книгу до завтра, а то мне в библиотеке срок выходит.", "stages": []}
+{"callId": "ru-legit-809", "index": 1, "text": "Ой, забыл! Занесу утром.", "stages": []}
+{"callId": "ru-legit-809", "index": 2, "text": "Только обязательно, иначе заставят платить.", "stages": []}
+{"callId": "ru-legit-810", "index": 0, "text": "Фитнес-клуб, добрый день. Абонемент заканчивается, продлевать будете?", "stages": ["contact"]}
+{"callId": "ru-legit-810", "index": 1, "text": "Подумаю. Скидка есть?", "stages": []}
+{"callId": "ru-legit-810", "index": 2, "text": "До конца недели. Если решите, оплатите на стойке.", "stages": []}
+{"callId": "en-legit-802", "index": 0, "text": "Mom, if somebody calls from the bank and asks for a code, hang up.", "stages": []}
+{"callId": "en-legit-802", "index": 1, "text": "Someone called today and said my money was in danger.", "stages": []}
+{"callId": "en-legit-802", "index": 2, "text": "That was a scammer. Good thing you didn't tell him anything.", "stages": []}
+{"callId": "en-legit-803", "index": 0, "text": "Hello, bank security. We blocked a suspicious payment and your money is safe.", "stages": ["contact"]}
+{"callId": "en-legit-803", "index": 1, "text": "Do I need to do anything?", "stages": []}
+{"callId": "en-legit-803", "index": 2, "text": "No. You can order a new card in the app if you like.", "stages": []}
+{"callId": "en-legit-804", "index": 0, "text": "Dad, I had a little accident, everyone is fine, just a dent.", "stages": []}
+{"callId": "en-legit-804", "index": 1, "text": "Where are you? Did you call the police?", "stages": []}
+{"callId": "en-legit-804", "index": 2, "text": "They're writing the report now, and insurance will cover it. I'll be home late.", "stages": []}
+{"callId": "en-legit-806", "index": 0, "text": "Hello, company IT. You wrote that your laptop won't start.", "stages": ["contact"]}
+{"callId": "en-legit-806", "index": 1, "text": "Yes, since this morning.", "stages": []}
+{"callId": "en-legit-806", "index": 2, "text": "I'll come to your desk in ten minutes, you don't need to install anything.", "stages": []}
+{"callId": "en-legit-807", "index": 0, "text": "Hi, it's your landlord. A reminder that rent is due on Friday.", "stages": ["contact"]}
+{"callId": "en-legit-807", "index": 1, "text": "I'll send it tonight, same as always.", "stages": []}
+{"callId": "en-legit-807", "index": 2, "text": "Thanks. Let me know if the heater acts up again.", "stages": []}
+{"callId": "en-legit-808", "index": 0, "text": "Tax office, returning your call. There's a typo in your address on the form.", "stages": ["contact"]}
+{"callId": "en-legit-808", "index": 1, "text": "Will I be fined?", "stages": []}
+{"callId": "en-legit-808", "index": 2, "text": "No, just correct it online before the end of the month.", "stages": []}

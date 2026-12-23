@@ -8,27 +8,47 @@ const WORKLET = `registerProcessor("capture", class extends AudioWorkletProcesso
   }
 });`;
 
-export async function openMicrophone(onAudio: (samples: Float32Array) => void): Promise<() => void> {
+/**
+ * Микрофон отпускается при любой ошибке и сразу по `signal`, даже если ещё не успел открыться.
+ * `onLost` — устройство отключили, отозвали доступ или сломался захват: звука больше не будет.
+ */
+export async function openMicrophone(
+  onAudio: (samples: Float32Array) => void,
+  signal?: AbortSignal,
+  onLost?: () => void,
+): Promise<() => void> {
   const stream = await navigator.mediaDevices.getUserMedia({
     // Подавление эха и шума вырезает голос из телефона на громкой связи
     audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true },
   });
-  const context = new AudioContext({ sampleRate: SAMPLE_RATE });
+  let context: AudioContext | null = null;
+  let isClosed = false;
   const close = () => {
+    if (isClosed) return;
+    isClosed = true;
     stream.getTracks().forEach((track) => track.stop());
-    void context.close();
+    void context?.close();
   };
-  const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
+  const lose = () => {
+    if (isClosed) return;
+    close();
+    onLost?.();
+  };
   try {
-    await context.audioWorklet.addModule(url);
+    stream.getTracks().forEach((track) => (track.onended = lose));
+    signal?.throwIfAborted();
+    signal?.addEventListener("abort", close, { once: true });
+    context = new AudioContext({ sampleRate: SAMPLE_RATE });
+    const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
+    await context.audioWorklet.addModule(url).finally(() => URL.revokeObjectURL(url));
+    signal?.throwIfAborted();
     const capture = new AudioWorkletNode(context, "capture", { numberOfOutputs: 0 });
     capture.port.onmessage = ({ data }: MessageEvent<Float32Array>) => onAudio(data);
+    capture.onprocessorerror = lose;
     context.createMediaStreamSource(stream).connect(capture);
     return close;
   } catch (error) {
     close();
     throw error;
-  } finally {
-    URL.revokeObjectURL(url);
   }
 }

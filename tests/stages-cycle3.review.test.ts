@@ -60,7 +60,7 @@ describe("данные для docs/stage-model.md", () => {
   it("делит сценарии в порядке обучающего скрипта, оставляя оба класса для каждой модели", () => {
     const ids = calls.map(([s]) => s.callId);
     const folds = assignFolds(ids, families);
-    expect(families).toHaveLength(47);
+    expect(families).toHaveLength(54);
     expect(new Set(folds.keys())).toEqual(new Set(ids));
     for (const family of families) expect(new Set(family.map((id) => folds.get(id))).size).toBe(1);
     for (let fold = 0; fold < FOLDS; fold++) {

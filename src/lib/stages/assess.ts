@@ -1,6 +1,6 @@
 /** Оценка звонка по репликам, услышанным к этому моменту: стадия, тревога и вероятный следующий ход. */
 import { nextStepShares, scoreSegment, upcomingDemand, type StageModel, type StageScores } from "./model";
-import { DEMANDS, STAGES, STAGE_LABELS, stageOf, type Demand, type NextStep, type Stage } from "./types";
+import { DEMANDS, STAGES, STAGE_LABELS, stageOf, type CallLanguage, type Demand, type NextStep, type Stage } from "./types";
 
 /** Стадия считается пройденной с этой вероятности. */
 const REACHED = 0.5;
@@ -8,9 +8,10 @@ const REACHED = 0.5;
 /**
  * «Стоп», когда вероятности требования и давления в сумме не меньше порога. Само по себе требование
  * бывает и в обычном звонке (код для курьера), а с запугиванием или изоляцией — уже нет.
- * Порог выбран перекрёстной проверкой, см. docs/stage-model.md.
+ * Пороги выбраны перекрёстной проверкой, см. docs/stage-model.md: ложных «Стоп» в обычных звонках около
+ * одного из десяти. При одном пороге на все языки в казахских их было бы заметно больше, чем в английских.
  */
-const STOP_THRESHOLD = 1.1;
+const STOP_THRESHOLD: Record<CallLanguage, number> = { ru: 1.15, kk: 1.2, en: 1.1 };
 
 export type AlertLevel = "calm" | "warning" | "stop";
 
@@ -29,20 +30,24 @@ export interface CallAssessment {
 
 const atLeastOne = (probabilities: readonly number[]) => 1 - probabilities.reduce((none, p) => none * (1 - p), 1);
 
-function isStop(scores: readonly StageScores[]): boolean {
+function isStop(scores: readonly StageScores[], language: CallLanguage): boolean {
   const demand = Math.max(...scores.map((s) => atLeastOne(DEMANDS.map((d) => s[d]))));
   const pressure = Math.max(...scores.map((s) => Math.max(s.intimidation, s.isolation)));
-  return demand + pressure >= STOP_THRESHOLD;
+  return demand + pressure >= STOP_THRESHOLD[language];
 }
 
-export function assessCall(model: StageModel, vectors: readonly (readonly number[])[]): CallAssessment {
+export function assessCall(
+  model: StageModel,
+  vectors: readonly (readonly number[])[],
+  language: CallLanguage,
+): CallAssessment {
   if (vectors.length === 0) return { level: "calm", stage: null, reached: [], nextMoves: [] };
 
   const scores = vectors.map((vector) => scoreSegment(model, vector));
   const seen = new Set(STAGE_LABELS.filter((label) => scores.some((s) => s[label] >= REACHED)).map(stageOf));
   const reached = STAGES.filter((stage) => seen.has(stage));
   const isSuspicious = reached.some((stage) => stage !== "contact");
-  const level: AlertLevel = isStop(scores) ? "stop" : isSuspicious ? "warning" : "calm";
+  const level: AlertLevel = isStop(scores, language) ? "stop" : isSuspicious ? "warning" : "calm";
   const stage = reached.at(-1) ?? null;
   if (level === "calm") return { level, stage, reached, nextMoves: [] };
 

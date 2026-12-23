@@ -1,20 +1,34 @@
 /** Сообщения между экраном и рабочим потоком, где живут модели. Звук и текст не покидают браузер. */
+import { CALL_LANGUAGES, type CallLanguage } from "../stages/types";
 
-export const CALL_LANGUAGES = ["ru", "kk", "en"] as const;
-export type CallLanguage = (typeof CALL_LANGUAGES)[number];
+export { CALL_LANGUAGES, type CallLanguage };
 
-export type WorkerRequest =
-  | { type: "load" }
+export type SpeechModel = "whisper" | "gigaam";
+
+/** Казахский Whisper распознаёт плохо, GigaAM ошибается в нём втрое реже, см. docs/asr-check.md. */
+export const SPEECH_MODELS: Record<CallLanguage, SpeechModel> = { ru: "whisper", en: "whisper", kk: "gigaam" };
+
+/** Всё, на что поток обязан ответить. */
+export type AnsweredRequest =
+  /** Загрузить модели, нужные для этого языка. */
+  | { type: "load"; language: CallLanguage }
   /** Реплика с микрофона, 16 кГц моно. */
   | { type: "audio"; callId: number; language: CallLanguage; samples: Float32Array }
   /** Готовый текст: пример звонка без микрофона. */
-  | { type: "text"; callId: number; text: string };
+  | { type: "text"; callId: number; language: CallLanguage; text: string };
+
+export type WorkerRequest =
+  | AnsweredRequest
+  /** Разговор стёрт: всё, что ещё не распознано, больше не нужно. Ответа на это сообщение нет. */
+  | { type: "forget" };
 
 export type WorkerResponse =
   /** Доля скачанного, от 0 до 1. */
   | { type: "progress"; loaded: number }
   | { type: "ready" }
-  /** Ответ на каждую реплику; `text: null` — речи в ней не оказалось. */
+  /** Поток заменён новым, загруженных моделей в нём нет. */
+  | { type: "lost" }
+  /** Ответ на каждую реплику; `text: null` — речи в ней не оказалось или разговор уже стёрт. */
   | { type: "utterance"; callId: number; text: string | null; vector: number[] }
   | { type: "failed"; callId: number | null; reason: FailureReason };
 

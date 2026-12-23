@@ -1,20 +1,45 @@
-/** Рабочий поток: распознаёт реплику и считает вектор её смысла. Обе модели работают в браузере. */
-import { pipeline, type AutomaticSpeechRecognitionPipeline, type ProgressInfo } from "@huggingface/transformers";
+/** Рабочий поток: распознаёт реплику и считает вектор её смысла. Все модели работают в браузере. */
+import { LogLevel, env, pipeline, type ProgressInfo } from "@huggingface/transformers";
 import { loadEmbedder, type Embed } from "../stages/embed";
-import type { CallLanguage, FailureReason, WorkerRequest, WorkerResponse } from "./messages";
+import { GIGAAM_BYTES, loadGigaam } from "./gigaam";
+import {
+  SPEECH_MODELS,
+  type AnsweredRequest,
+  type CallLanguage,
+  type FailureReason,
+  type SpeechModel,
+  type WorkerRequest,
+  type WorkerResponse,
+} from "./messages";
 import { isNoisePhrase } from "./noise-phrases";
 
-const SPEECH_MODEL = "onnx-community/whisper-large-v3-turbo";
-const WHISPER_LANGUAGES: Record<CallLanguage, string> = { ru: "russian", kk: "kazakh", en: "english" };
+const LOCAL_MODELS = "/.cache/models/";
+const usesLocalModels = import.meta.env.DEV && import.meta.env.VITE_LOCAL_MODELS === "1";
+
+// Для разработки: модели уже лежат в .cache/models, второй раз их не скачиваем
+if (usesLocalModels) {
+  env.allowRemoteModels = false;
+  env.allowLocalModels = true;
+  env.localModelPath = LOCAL_MODELS;
+  env.useBrowserCache = false;
+}
+
+// При сбое модели библиотека печатает её входные данные, а это слова из разговора
+env.logLevel = LogLevel.NONE;
+
+const WHISPER = "onnx-community/whisper-large-v3-turbo";
+const WHISPER_LANGUAGES: Partial<Record<CallLanguage, string>> = { ru: "russian", en: "english" };
 /** Реплика не длиннее 10 секунд; предел обрывает зацикливание распознавания на шуме. */
 const MAX_TOKENS = 160;
-/** Размер моделей для полосы загрузки: распознавание 563 МБ и смысл 118 МБ. */
-const TOTAL_BYTES = 681e6;
+/** Размеры моделей для полосы загрузки. */
+const SPEECH_BYTES: Record<SpeechModel, number> = { whisper: 563e6, gigaam: GIGAAM_BYTES };
+const EMBEDDER_BYTES = 118e6;
 
-interface Models {
-  recognize: AutomaticSpeechRecognitionPipeline;
-  embed: Embed;
-}
+type Recognize = (samples: Float32Array, language: CallLanguage) => Promise<string>;
+/** Пока байты идут, поток не должен казаться зависшим, даже если целый процент набирается минутами. */
+const HEARTBEAT_MS = 5000;
+
+type OnBytes = (file: string, loadedBytes: number) => void;
 
 const send = (message: WorkerResponse) => self.postMessage(message);
 
@@ -24,57 +49,98 @@ class CallFailure extends Error {
   }
 }
 
-function progressReporter(): (info: ProgressInfo) => void {
+function progressReporter(totalBytes: number): OnBytes {
   const files = new Map<string, number>();
-  return (info) => {
-    if (info.status !== "progress") return;
-    files.set(`${info.name}/${info.file}`, info.loaded);
+  let sentPercent = -1;
+  let sentAt = 0;
+  return (file, loadedBytes) => {
+    files.set(file, loadedBytes);
     const loaded = [...files.values()].reduce((a, b) => a + b, 0);
-    send({ type: "progress", loaded: Math.min(1, loaded / TOTAL_BYTES) });
+    // О каждом куске файла сообщается отдельно, тысячи раз; экрану хватает целых процентов
+    const percent = Math.min(100, Math.floor((100 * loaded) / totalBytes));
+    if (percent <= sentPercent && Date.now() - sentAt < HEARTBEAT_MS) return;
+    sentPercent = Math.max(sentPercent, percent);
+    sentAt = Date.now();
+    send({ type: "progress", loaded: sentPercent / 100 });
   };
 }
 
-async function loadModels(): Promise<Models> {
+const fromLibrary = (onBytes: OnBytes) => (info: ProgressInfo) => {
+  if (info.status === "progress") onBytes(`${info.name}/${info.file}`, info.loaded);
+};
+
+async function requireGpu(): Promise<void> {
   const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
   if (!(await gpu?.requestAdapter())) throw new CallFailure("no-webgpu");
-  const onProgress = progressReporter();
-  const embed = await loadEmbedder("wasm", onProgress);
-  const recognize = await pipeline("automatic-speech-recognition", SPEECH_MODEL, {
+}
+
+async function loadWhisper(onBytes: OnBytes): Promise<Recognize> {
+  const recognize = await pipeline("automatic-speech-recognition", WHISPER, {
     dtype: "q4f16",
     device: "webgpu",
-    progress_callback: onProgress,
+    progress_callback: fromLibrary(onBytes),
   });
   // Первый запуск собирает шейдеры несколько секунд: лучше сейчас, чем на первой реплике
   await recognize(new Float32Array(16_000), { language: "english", task: "transcribe", max_new_tokens: 1 });
-  return { recognize, embed };
+  return async (samples, language) => {
+    const output = await recognize(samples, {
+      language: WHISPER_LANGUAGES[language],
+      task: "transcribe",
+      max_new_tokens: MAX_TOKENS,
+    });
+    return (Array.isArray(output) ? output.map((o) => o.text).join(" ") : output.text).trim();
+  };
 }
 
-let models: Promise<Models> | null = null;
+const SPEECH_LOADERS: Record<SpeechModel, (onBytes: OnBytes) => Promise<Recognize>> = {
+  whisper: loadWhisper,
+  gigaam: (onBytes) => loadGigaam((bytes) => onBytes("gigaam", bytes), usesLocalModels ? LOCAL_MODELS : undefined),
+};
 
-async function transcribe({ recognize }: Models, samples: Float32Array, language: CallLanguage): Promise<string> {
-  const output = await recognize(samples, {
-    language: WHISPER_LANGUAGES[language],
-    task: "transcribe",
-    max_new_tokens: MAX_TOKENS,
-  });
-  return (Array.isArray(output) ? output.map((o) => o.text).join(" ") : output.text).trim();
+let embedder: Embed | null = null;
+const recognizers = new Map<SpeechModel, Recognize>();
+
+/** Каждая модель загружается один раз. Запросы идут по очереди, поэтому двух загрузок сразу не бывает. */
+async function loadModels(language: CallLanguage): Promise<{ recognize: Recognize; embed: Embed }> {
+  const name = SPEECH_MODELS[language];
+  const loaded = recognizers.get(name);
+  if (loaded && embedder) return { recognize: loaded, embed: embedder };
+
+  if (name === "whisper") await requireGpu();
+  const onBytes = progressReporter((loaded ? 0 : SPEECH_BYTES[name]) + (embedder ? 0 : EMBEDDER_BYTES));
+  embedder ??= await loadEmbedder("wasm", fromLibrary(onBytes));
+  const recognize = loaded ?? (await SPEECH_LOADERS[name](onBytes));
+  recognizers.set(name, recognize);
+  return { recognize, embed: embedder };
 }
 
-async function handle(request: WorkerRequest): Promise<void> {
-  models ??= loadModels();
-  const loaded = await models;
-  if (request.type === "load") return send({ type: "ready" });
+/** Растёт с каждым стёртым разговором: реплики, пришедшие раньше, уже не распознаются. */
+let conversation = 0;
 
+async function handle(request: AnsweredRequest, askedIn: number): Promise<void> {
+  if (request.type === "load") {
+    await loadModels(request.language);
+    return send({ type: "ready" });
+  }
   const { callId } = request;
-  const text = request.type === "text" ? request.text : await transcribe(loaded, request.samples, request.language);
-  if (isNoisePhrase(text)) return send({ type: "utterance", callId, text: null, vector: [] });
-  send({ type: "utterance", callId, text, vector: await loaded.embed(text) });
+  const skip = () => send({ type: "utterance", callId, text: null, vector: [] });
+  // Модель на процессоре занимает поток целиком: сначала даём прийти сообщению о том, что разговор стёрт
+  await new Promise((resolve) => setTimeout(resolve));
+  const isForgotten = () => askedIn !== conversation;
+  if (isForgotten()) return skip();
+  const { recognize, embed } = await loadModels(request.language);
+  if (isForgotten()) return skip();
+  const text = request.type === "text" ? request.text : await recognize(request.samples, request.language);
+  if (isForgotten() || isNoisePhrase(text)) return skip();
+  const vector = await embed(text);
+  if (isForgotten()) return skip();
+  send({ type: "utterance", callId, text, vector });
 }
 
-function fail(request: WorkerRequest, error: unknown): void {
-  console.error(error);
+function fail(request: AnsweredRequest, error: unknown): void {
+  // В тексте ошибки может оказаться реплика, поэтому во время звонка пишется только вид ошибки
+  console.error(request.type === "load" ? error : `Сбой распознавания: ${error instanceof Error ? error.name : "неизвестный"}`);
   const callId = request.type === "load" ? null : request.callId;
-  if (request.type === "load") models = null; // следующая попытка загрузит заново
   const reason = error instanceof CallFailure ? error.reason : callId === null ? "load" : "recognition";
   send({ type: "failed", callId, reason });
 }
@@ -82,5 +148,10 @@ function fail(request: WorkerRequest, error: unknown): void {
 // Реплики обрабатываются строго по очереди: порядок важен для стадий
 let queue: Promise<void> = Promise.resolve();
 self.onmessage = ({ data }: MessageEvent<WorkerRequest>) => {
-  queue = queue.then(() => handle(data)).catch((error: unknown) => fail(data, error));
+  if (data.type === "forget") {
+    conversation += 1;
+    return;
+  }
+  const askedIn = conversation;
+  queue = queue.then(() => handle(data, askedIn)).catch((error: unknown) => fail(data, error));
 };

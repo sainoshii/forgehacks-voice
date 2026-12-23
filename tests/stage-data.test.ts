@@ -25,10 +25,22 @@ const segments = readLines<LabelledSegment>("data/stages.jsonl");
 const byCall = Map.groupBy(segments, (s) => s.callId);
 
 describe("размеченные разговоры", () => {
+  it("услышанные реплики относятся к известным казахским, по две на каждую: помехи слабее и сильнее", () => {
+    const heard = readLines<{ callId: string; index: number; noise: string; text: string }>("data/stages-heard.jsonl");
+    const known = new Set(segments.filter((s) => s.callId.startsWith("kk")).map((s) => `${s.callId}/${s.index}`));
+    expect(new Set(heard.map((h) => `${h.callId}/${h.index}/${h.noise}`)).size).toBe(heard.length);
+    expect(heard).toHaveLength(2 * known.size);
+    for (const h of heard) {
+      expect(known.has(`${h.callId}/${h.index}`), h.callId).toBe(true);
+      expect(h.text.trim()).not.toBe("");
+      expect(["moderate", "strong"]).toContain(h.noise);
+    }
+  });
+
   it("числа совпадают с data/README.md", () => {
     const count = (lang: string, label: string) => calls.filter((c) => c.lang === lang && c.label === label).length;
-    expect(["ru", "kk", "en"].map((lang) => [count(lang, "scam"), count(lang, "legit")])).toEqual([[35, 55], [51, 44], [28, 28]]);
-    expect(segments).toHaveLength(957);
+    expect(["ru", "kk", "en"].map((lang) => [count(lang, "scam"), count(lang, "legit")])).toEqual([[35, 64], [51, 69], [28, 34]]);
+    expect(segments).toHaveLength(1084);
     expect(segments.filter((s) => s.disputed)).toHaveLength(13);
   });
 

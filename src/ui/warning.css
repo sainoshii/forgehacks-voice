@@ -1,0 +1,69 @@
+body:has(dialog[open]) { overflow: hidden; }
+dialog[role="alertdialog"] {
+  --hand: var(--red);
+  position: fixed;
+  inset: 0;
+  background: var(--red);
+  color: white;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: var(--red); }
+dialog[open], dialog[open]::backdrop { animation: appear .7s ease-out; }
+dialog[open] .warning { animation: rise .7s ease-out; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(2.5rem); } }
+.warning {
+  width: min(89%, 72rem);
+  margin-inline: auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: clamp(1.2rem, 3.2vh, 2.6rem);
+  padding-block: clamp(1.5rem, 5vh, 4rem);
+  font-size: clamp(1.2rem, 1.8vw, 1.7rem);
+}
+.warning-title { display: flex; align-items: center; gap: 1.1em; }
+.warning-title .sign { width: clamp(4.5rem, 8.5vw, 9rem); flex: none; }
+.warning-title h2 { font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1.04; margin-bottom: .15em; }
+.warning ol {
+  list-style: decimal;
+  font-size: clamp(1.4rem, 2.45vw, 2.4rem);
+  font-weight: 650;
+  line-height: 1.25;
+  padding-left: 1.55em;
+}
+.warning li { padding-left: .25em; }
+.warning li + li { margin-top: .5em; }
+.warning figure {
+  background: white;
+  color: #851421;
+  padding: .8em 1.1em;
+  width: 100%;
+  border-radius: 1rem;
+}
+.warning figcaption { font-weight: 650; font-size: .85em; }
+.warning blockquote {
+  margin-top: .25em;
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.warning button { color: #851421; border-color: white; font-size: 1.3rem; }
+.warning button:hover { background: #ffe3e6; border-color: white; }
+.warning :focus-visible { outline-color: white; }
+@media (max-width: 38rem) {
+  .warning-title { display: block; }
+  .warning-title .sign { width: 3.5rem; }
+  .warning-title h2 { font-size: 2.1rem; margin-block: .25rem .6rem; }
+  .warning button { width: 100%; }
+}

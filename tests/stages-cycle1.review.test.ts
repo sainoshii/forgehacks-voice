@@ -49,9 +49,9 @@ describe("численная устойчивость", () => {
     const sum = intimidation.weights.map((w, i) => w + demand_money.weights[i]);
     const norm = Math.hypot(...sum);
     const signal = sum.map((w) => w / norm);
-    expect(assessCall(weights, [signal]).level).toBe("stop");
+    expect(assessCall(weights, [signal], "ru").level).toBe("stop");
     const invalid = signal.with(0, NaN);
-    expect(() => assessCall(weights, [signal, invalid])).toThrow();
+    expect(() => assessCall(weights, [signal, invalid], "ru")).toThrow();
   });
 
   it("не обучается на векторах разной размерности", () => {
