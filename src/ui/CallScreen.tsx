@@ -5,7 +5,7 @@ import { Conversation } from "./Conversation";
 import { Icon } from "./Icon";
 import { Setup } from "./Setup";
 
-const appName = "ForgeHacks Voice";
+const appName = "Sixth Digit";
 
 export interface ScreenProps {
   state: CallState;
