@@ -27,7 +27,7 @@ In the browser (Chromium 156, WebGPU), large-v3-turbo, 4 clips per language:
 
 ## Kazakh with noise
 
-Our 1084 utterances (`data/stages.jsonl`) were read by a synthetic voice, then background noise and echo were added.
+Our 1084 utterances (`data/stages.jsonl` before the last 50 English calls were added) were read by a synthetic voice, then background noise and echo were added.
 Both models heard exactly the same audio. Word error rate:
 
 | Language | Noise | Whisper large-v3-turbo | GigaAM |

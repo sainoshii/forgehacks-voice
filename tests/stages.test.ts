@@ -118,6 +118,17 @@ describe("оценка звонка", () => {
     expect(assessCall(model, stopped, "ru").level).toBe("stop");
   });
 
+  it("давление и требование складываются, только если между ними не больше восьми реплик", () => {
+    const withGap = (calmLines: number) => [vectorOf("intimidation"), ...Array.from({ length: calmLines }, () => vectorOf()), vectorOf("demand_code")];
+    expect(assessCall(model, withGap(6), "ru").level).toBe("stop");
+    expect(assessCall(model, withGap(7), "ru").level).toBe("warning");
+  });
+
+  it("«Стоп» остаётся, даже когда давление и требование давно позади", () => {
+    const stopped = [vectorOf("intimidation"), vectorOf("demand_code"), ...Array.from({ length: 30 }, () => vectorOf())];
+    expect(assessCall(model, stopped, "ru").level).toBe("stop");
+  });
+
   it("вероятности следующих ходов в сумме дают единицу, в том числе для незнакомого состояния", () => {
     for (const labels of [["contact", "intimidation"], ["isolation"]] as StageLabel[][]) {
       const moves = assessCall(model, labels.map((l) => vectorOf(l)), "ru").nextMoves;

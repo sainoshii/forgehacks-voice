@@ -27,21 +27,21 @@ use in this project, including fine-tuning on an external service. Texts were dr
 
 ## `calls-forgehacks.jsonl`
 
-132 more synthetic calls written **during the hackathon** by an AI assistant (Claude Code), same fields,
+182 more synthetic calls written **during the hackathon** by an AI assistant (Claude Code), same fields,
 `source` is `forgehacks`. Names, numbers and codes are made up.
 
 | | Scam | Ordinary |
 |---|---|---|
 | Russian | 0 | 45 |
 | Kazakh | 0 | 25 |
-| English | 28 | 34 |
+| English | 48 | 64 |
 
 Ordinary calls include hard cases: a courier asking for a delivery code, a real bank, relatives asking for
 money, someone retelling a scam call.
 
 ## `stages.jsonl`
 
-Every call from both files split into 1084 utterances with a stage label. Labelled during the hackathon by the
+Every call from both files split into 1545 utterances with a stage label. Labelled during the hackathon by the
 AI assistant; 13 debatable labels are marked `disputed` and listed in [docs/disputed-labels.md](../docs/disputed-labels.md).
 
 | Field | Meaning |

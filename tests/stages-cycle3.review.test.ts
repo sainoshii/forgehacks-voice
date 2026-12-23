@@ -48,11 +48,11 @@ describe("данные для docs/stage-model.md", () => {
   it("воспроизводит знаменатели прогнозов и единственный звонок без требования", () => {
     const scams = calls.filter(([s]) => s.callId.includes("-scam-"));
     const prefixes = scams.flatMap(demandPrefixes);
-    expect(scams).toHaveLength(114);
-    expect(scams.flatMap(nextSteps)).toHaveLength(359);
-    expect(prefixes).toHaveLength(218);
+    expect(scams).toHaveLength(134);
+    expect(scams.flatMap(nextSteps)).toHaveLength(543);
+    expect(prefixes).toHaveLength(327);
     const money = prefixes.filter((p) => p.demands.includes("demand_money")).length;
-    expect(Math.round(100 * money / prefixes.length)).toBe(58);
+    expect(Math.round(100 * money / prefixes.length)).toBe(52);
     expect(scams.filter((call) => !call.some((s) => s.stages.some(isDemand)))
       .map(([s]) => s.callId)).toEqual(["ru-scam-017"]);
   });
@@ -60,7 +60,7 @@ describe("данные для docs/stage-model.md", () => {
   it("делит сценарии в порядке обучающего скрипта, оставляя оба класса для каждой модели", () => {
     const ids = calls.map(([s]) => s.callId);
     const folds = assignFolds(ids, families);
-    expect(families).toHaveLength(54);
+    expect(families).toHaveLength(63);
     expect(new Set(folds.keys())).toEqual(new Set(ids));
     for (const family of families) expect(new Set(family.map((id) => folds.get(id))).size).toBe(1);
     for (let fold = 0; fold < FOLDS; fold++) {

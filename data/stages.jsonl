@@ -1082,3 +1082,464 @@
 {"callId": "en-legit-808", "index": 0, "text": "Tax office, returning your call. There's a typo in your address on the form.", "stages": ["contact"]}
 {"callId": "en-legit-808", "index": 1, "text": "Will I be fined?", "stages": []}
 {"callId": "en-legit-808", "index": 2, "text": "No, just correct it online before the end of the month.", "stages": []}
+{"callId": "en-scam-901", "index": 0, "text": "This is an automated notice from the Social Security office.", "stages": ["contact"]}
+{"callId": "en-scam-901", "index": 1, "text": "Your number has been linked to a crime in another state and will be blocked today.", "stages": ["intimidation"]}
+{"callId": "en-scam-901", "index": 2, "text": "To speak with an officer about your case, press one now.", "stages": []}
+{"callId": "en-scam-901", "index": 3, "text": "Hello? I pressed one. What is this about?", "stages": []}
+{"callId": "en-scam-901", "index": 4, "text": "You're through to Officer Mark Ellis, legal department.", "stages": ["contact"]}
+{"callId": "en-scam-901", "index": 5, "text": "We found a rented house, two cars and a bank loan opened with your number.", "stages": ["intimidation"]}
+{"callId": "en-scam-901", "index": 6, "text": "I never did any of that!", "stages": []}
+{"callId": "en-scam-901", "index": 7, "text": "Then you must prove it before the end of the day, or a warrant goes out.", "stages": ["intimidation"]}
+{"callId": "en-scam-901", "index": 8, "text": "Start by telling me your full social security number and date of birth.", "stages": ["demand_code"]}
+{"callId": "en-scam-901", "index": 9, "text": "Isn't that private?", "stages": []}
+{"callId": "en-scam-901", "index": 10, "text": "This line is recorded, so don't hang up and don't speak to anyone near you.", "stages": ["isolation"]}
+{"callId": "en-scam-901", "index": 11, "text": "Next you will move your savings to a protected government account while we investigate.", "stages": ["demand_money"]}
+{"callId": "en-scam-902", "index": 0, "text": "Hello, this is a call about your online shopping account.", "stages": ["contact"]}
+{"callId": "en-scam-902", "index": 1, "text": "A laptop for nine hundred dollars was ordered in your name and will ship tonight.", "stages": ["intimidation"]}
+{"callId": "en-scam-902", "index": 2, "text": "If you did not place this order, press one to talk to an agent.", "stages": []}
+{"callId": "en-scam-902", "index": 3, "text": "Hi, I didn't order any laptop.", "stages": []}
+{"callId": "en-scam-902", "index": 4, "text": "Okay ma'am, this is the cancellation team, I can help you.", "stages": ["contact"]}
+{"callId": "en-scam-902", "index": 5, "text": "I see a stranger from Ohio is using your account and your saved card.", "stages": ["intimidation"]}
+{"callId": "en-scam-902", "index": 6, "text": "Can you just cancel it?", "stages": []}
+{"callId": "en-scam-902", "index": 7, "text": "Sit down at your computer and open the browser for me.", "stages": ["demand_access"]}
+{"callId": "en-scam-902", "index": 8, "text": "All right, it's open.", "stages": []}
+{"callId": "en-scam-902", "index": 9, "text": "Now type the address I spell for you and click the download button.", "stages": ["demand_access"]}
+{"callId": "en-scam-902", "index": 10, "text": "It's asking if I want to let the program make changes.", "stages": []}
+{"callId": "en-scam-902", "index": 11, "text": "Click yes, then read me the numbers in the little window so I can connect.", "stages": ["demand_access"]}
+{"callId": "en-scam-903", "index": 0, "text": "Thank you for calling the billing department, this is Kevin.", "stages": ["contact"]}
+{"callId": "en-scam-903", "index": 1, "text": "I got an email that you charged me four hundred dollars for antivirus.", "stages": []}
+{"callId": "en-scam-903", "index": 2, "text": "Yes sir, your plan was renewed automatically this morning.", "stages": ["contact"]}
+{"callId": "en-scam-903", "index": 3, "text": "I don't want it. I want my money back.", "stages": []}
+{"callId": "en-scam-903", "index": 4, "text": "No problem at all, I will cancel it and give you a full refund.", "stages": []}
+{"callId": "en-scam-903", "index": 5, "text": "For the refund form I have to connect to your computer, so go and turn it on.", "stages": ["demand_access"]}
+{"callId": "en-scam-903", "index": 6, "text": "Can't you send it back to my card?", "stages": []}
+{"callId": "en-scam-903", "index": 7, "text": "Our system only pays refunds online, sir.", "stages": []}
+{"callId": "en-scam-903", "index": 8, "text": "Press the Windows key and the letter R, and type what I tell you.", "stages": ["demand_access"]}
+{"callId": "en-scam-903", "index": 9, "text": "Okay, a window opened.", "stages": []}
+{"callId": "en-scam-903", "index": 10, "text": "Good, now allow the connection and log in to your online bank so you can see the money arrive.", "stages": ["demand_access"]}
+{"callId": "en-scam-903", "index": 11, "text": "Hurry please, the refund server closes in fifteen minutes and then the charge is final.", "stages": ["intimidation"]}
+{"callId": "en-scam-904", "index": 0, "text": "Technical support, how can I help?", "stages": ["contact"]}
+{"callId": "en-scam-904", "index": 1, "text": "A red message came up on my screen and it's beeping.", "stages": []}
+{"callId": "en-scam-904", "index": 2, "text": "Don't switch it off! That means hackers are inside your computer right now.", "stages": ["intimidation"]}
+{"callId": "en-scam-904", "index": 3, "text": "Oh no. What are they doing?", "stages": []}
+{"callId": "en-scam-904", "index": 4, "text": "They can see your photos, your passwords and your bank accounts.", "stages": ["intimidation"]}
+{"callId": "en-scam-904", "index": 5, "text": "I need to get in and remove them. Open your browser and search for the remote support program I name.", "stages": ["demand_access"]}
+{"callId": "en-scam-904", "index": 6, "text": "I found it. It says free download.", "stages": []}
+{"callId": "en-scam-904", "index": 7, "text": "Click on it, install it, and tell me the nine digit ID you see.", "stages": ["demand_access"]}
+{"callId": "en-scam-904", "index": 8, "text": "Do you need the password under it too?", "stages": []}
+{"callId": "en-scam-904", "index": 9, "text": "Yes, both the ID and the password.", "stages": ["demand_access"]}
+{"callId": "en-scam-904", "index": 10, "text": "Okay, my mouse is moving by itself now.", "stages": []}
+{"callId": "en-scam-904", "index": 11, "text": "That's me working. The cleaning costs three hundred dollars, and you can pay with store gift cards.", "stages": ["demand_money"]}
+{"callId": "en-scam-904", "index": 12, "text": "If the cashier asks, say the cards are a present for your nephew.", "stages": ["isolation"]}
+{"callId": "en-scam-905", "index": 0, "text": "Good morning, sweepstakes claims office, Michael speaking.", "stages": ["contact"]}
+{"callId": "en-scam-905", "index": 1, "text": "Hi, somebody left me a message that I won something.", "stages": []}
+{"callId": "en-scam-905", "index": 2, "text": "Congratulations! You are our second place winner, two million dollars and a new car.", "stages": ["contact"]}
+{"callId": "en-scam-905", "index": 3, "text": "My goodness, are you serious?", "stages": []}
+{"callId": "en-scam-905", "index": 4, "text": "Very serious. Take a pen and write down my name and your winning number.", "stages": []}
+{"callId": "en-scam-905", "index": 5, "text": "Okay, I have it all written down.", "stages": []}
+{"callId": "en-scam-905", "index": 6, "text": "Are you at home today to meet the delivery team?", "stages": []}
+{"callId": "en-scam-905", "index": 7, "text": "Yes, I'm retired, I'm always home.", "stages": []}
+{"callId": "en-scam-905", "index": 8, "text": "Before the truck leaves you have to buy a registration card for five hundred dollars.", "stages": ["demand_money"]}
+{"callId": "en-scam-905", "index": 9, "text": "Why do I have to pay if I won?", "stages": []}
+{"callId": "en-scam-905", "index": 10, "text": "It covers the state tax on the prize. Go to the store, buy it and call me with the numbers on the back.", "stages": ["demand_money"]}
+{"callId": "en-scam-905", "index": 11, "text": "Stay on the phone with me while you drive, and don't tell the store what it's for.", "stages": ["isolation"]}
+{"callId": "en-scam-905", "index": 12, "text": "The truck can't wait, if you aren't back in an hour the prize goes to somebody else.", "stages": ["intimidation"]}
+{"callId": "en-scam-906", "index": 0, "text": "Hello, I'm calling again about your prize check.", "stages": ["contact"]}
+{"callId": "en-scam-906", "index": 1, "text": "Yes, I was waiting for you. Is it coming on Monday?", "stages": []}
+{"callId": "en-scam-906", "index": 2, "text": "It is, my friend, everything is ready on our side.", "stages": []}
+{"callId": "en-scam-906", "index": 3, "text": "Today you just need to get a cashier's check from your bank and mail it to our accountant.", "stages": ["demand_money"]}
+{"callId": "en-scam-906", "index": 4, "text": "How much should it be for?", "stages": []}
+{"callId": "en-scam-906", "index": 5, "text": "Six thousand dollars, and you'll get it back together with the winnings.", "stages": ["demand_money"]}
+{"callId": "en-scam-906", "index": 6, "text": "My daughter says I should be careful.", "stages": []}
+{"callId": "en-scam-906", "index": 7, "text": "Let this be a surprise for her. If you talk about it now, the prize is cancelled.", "stages": ["intimidation", "isolation"]}
+{"callId": "en-scam-906", "index": 8, "text": "All right. What do I tell the bank?", "stages": []}
+{"callId": "en-scam-906", "index": 9, "text": "Tell them it's for a used car, they ask everybody.", "stages": ["isolation"]}
+{"callId": "en-scam-907", "index": 0, "text": "This is your power company. Your electricity will be switched off in thirty minutes because of an unpaid bill.", "stages": ["contact", "intimidation"]}
+{"callId": "en-scam-907", "index": 1, "text": "To avoid this, press one and talk to the billing department.", "stages": []}
+{"callId": "en-scam-907", "index": 2, "text": "Hello, I pay my bill every month.", "stages": []}
+{"callId": "en-scam-907", "index": 3, "text": "Billing department. Let me look at your address, one moment.", "stages": ["contact"]}
+{"callId": "en-scam-907", "index": 4, "text": "The payment was returned and the technician is already on your street.", "stages": ["intimidation"]}
+{"callId": "en-scam-907", "index": 5, "text": "I have a baby here, you can't cut the power!", "stages": []}
+{"callId": "en-scam-907", "index": 6, "text": "Then make a quick payment now. Go to the nearest store and put cash into the payment machine.", "stages": ["demand_money"]}
+{"callId": "en-scam-907", "index": 7, "text": "Can't I pay on your website?", "stages": []}
+{"callId": "en-scam-907", "index": 8, "text": "The website takes two days, and by then you will be in the dark.", "stages": ["intimidation"]}
+{"callId": "en-scam-907", "index": 9, "text": "I'll text you a barcode, show it to the cashier and pay four hundred dollars.", "stages": ["demand_money"]}
+{"callId": "en-scam-908", "index": 0, "text": "This is the security team for your cloud account.", "stages": ["contact"]}
+{"callId": "en-scam-908", "index": 1, "text": "Someone broke into your account and is copying your photos and cards.", "stages": ["intimidation"]}
+{"callId": "en-scam-908", "index": 2, "text": "Please do not use your phone until you speak with an advisor. Press one to be connected.", "stages": []}
+{"callId": "en-scam-908", "index": 3, "text": "Yes, hello, what happened to my account?", "stages": []}
+{"callId": "en-scam-908", "index": 4, "text": "We see three logins from abroad in the last hour.", "stages": ["intimidation"]}
+{"callId": "en-scam-908", "index": 5, "text": "That isn't me. Should I change my password?", "stages": []}
+{"callId": "en-scam-908", "index": 6, "text": "I'll do it for you. Tell me your current password and the code that appears on your phone.", "stages": ["demand_code"]}
+{"callId": "en-scam-908", "index": 7, "text": "Is it safe to tell you?", "stages": []}
+{"callId": "en-scam-908", "index": 8, "text": "Every second you wait they download more of your data.", "stages": ["intimidation"]}
+{"callId": "en-scam-909", "index": 0, "text": "Hello, this is an automated message from your bank.", "stages": ["contact"]}
+{"callId": "en-scam-909", "index": 1, "text": "We detected a transfer of one thousand two hundred dollars that looks suspicious.", "stages": ["intimidation"]}
+{"callId": "en-scam-909", "index": 2, "text": "If you did not make it, press one to stop the transfer.", "stages": []}
+{"callId": "en-scam-909", "index": 3, "text": "I pressed one because I didn't send any money.", "stages": []}
+{"callId": "en-scam-909", "index": 4, "text": "Thank you for calling the fraud line. I can still catch the payment.", "stages": ["contact"]}
+{"callId": "en-scam-909", "index": 5, "text": "I have sent you a number by text. What does it say?", "stages": ["demand_code"]}
+{"callId": "en-scam-909", "index": 6, "text": "It says it's for approving a transfer.", "stages": []}
+{"callId": "en-scam-909", "index": 7, "text": "That is how the system words it. If we don't cancel now, the money is lost.", "stages": ["intimidation"]}
+{"callId": "en-scam-909", "index": 8, "text": "Just give me the digits and I'll reverse it.", "stages": ["demand_code"]}
+{"callId": "en-scam-910", "index": 0, "text": "This is the international delivery service. There is a parcel in your name.", "stages": ["contact"]}
+{"callId": "en-scam-910", "index": 1, "text": "It was opened at the border, and the police found drugs and fake passports in it.", "stages": ["intimidation"]}
+{"callId": "en-scam-910", "index": 2, "text": "Press two for more information.", "stages": []}
+{"callId": "en-scam-910", "index": 3, "text": "There must be some mistake, I didn't send anything.", "stages": []}
+{"callId": "en-scam-910", "index": 4, "text": "I'm connecting you to the detective in charge of the case.", "stages": ["contact"]}
+{"callId": "en-scam-910", "index": 5, "text": "Your identity is being used by a criminal group, and you are now a suspect.", "stages": ["intimidation"]}
+{"callId": "en-scam-910", "index": 6, "text": "What should I do?", "stages": []}
+{"callId": "en-scam-910", "index": 7, "text": "How many bank accounts do you have, and how much is in each?", "stages": []}
+{"callId": "en-scam-910", "index": 8, "text": "Two. About ten thousand altogether.", "stages": []}
+{"callId": "en-scam-910", "index": 9, "text": "The money has to be checked. Transfer all of it to the state account and we return it in two days.", "stages": ["demand_money"]}
+{"callId": "en-scam-910", "index": 10, "text": "It is a closed investigation. If you tell your husband or the bank, you will be arrested.", "stages": ["intimidation", "isolation"]}
+{"callId": "en-scam-911", "index": 0, "text": "Social Security, investigations unit. How may I direct your call?", "stages": ["contact"]}
+{"callId": "en-scam-911", "index": 1, "text": "You left me a voicemail about a problem with my number.", "stages": []}
+{"callId": "en-scam-911", "index": 2, "text": "I see. Give me your name and I'll open the file.", "stages": []}
+{"callId": "en-scam-911", "index": 3, "text": "It's Linda Parker.", "stages": []}
+{"callId": "en-scam-911", "index": 4, "text": "And your social security number, please, all nine digits.", "stages": ["demand_code"]}
+{"callId": "en-scam-911", "index": 5, "text": "I was told only to share the last four.", "stages": []}
+{"callId": "en-scam-911", "index": 6, "text": "Without the full number I can't help you, and the suspension goes ahead.", "stages": ["intimidation"]}
+{"callId": "en-scam-911", "index": 7, "text": "Miss Parker, there are eleven bank accounts under your name used for money laundering.", "stages": ["intimidation"]}
+{"callId": "en-scam-911", "index": 8, "text": "Eleven? I have one!", "stages": []}
+{"callId": "en-scam-911", "index": 9, "text": "I believe you, but the judge will want proof.", "stages": []}
+{"callId": "en-scam-911", "index": 10, "text": "We are about to freeze everything you own, including your real account.", "stages": ["intimidation"]}
+{"callId": "en-scam-911", "index": 11, "text": "To save your money, take it out today and turn it into bitcoin at the machine I'll send you to.", "stages": ["demand_money"]}
+{"callId": "en-scam-911", "index": 12, "text": "Keep the call open in your pocket and don't talk to the bank staff.", "stages": ["isolation"]}
+{"callId": "en-scam-912", "index": 0, "text": "Hi, I'm calling from the student loan help center.", "stages": ["contact"]}
+{"callId": "en-scam-912", "index": 1, "text": "You qualify for the new forgiveness program, up to twenty thousand dollars.", "stages": ["contact"]}
+{"callId": "en-scam-912", "index": 2, "text": "Really? I still owe about fifteen.", "stages": []}
+{"callId": "en-scam-912", "index": 3, "text": "Your file closes today, and after that the payments start again.", "stages": ["intimidation"]}
+{"callId": "en-scam-912", "index": 4, "text": "To lock in your place I need your loan account login and password.", "stages": ["demand_code"]}
+{"callId": "en-scam-912", "index": 5, "text": "Can I do it on the official site?", "stages": []}
+{"callId": "en-scam-912", "index": 6, "text": "The site is overloaded, we do it for you.", "stages": []}
+{"callId": "en-scam-912", "index": 7, "text": "There is a one time processing fee of six hundred dollars, which card would you like to use?", "stages": ["demand_money"]}
+{"callId": "en-scam-913", "index": 0, "text": "This is card services with an important message about your interest rate.", "stages": ["contact"]}
+{"callId": "en-scam-913", "index": 1, "text": "This is your final chance to lower it to zero, the offer expires today.", "stages": ["intimidation"]}
+{"callId": "en-scam-913", "index": 2, "text": "Press one to speak to a specialist.", "stages": []}
+{"callId": "en-scam-913", "index": 3, "text": "Hello, which bank are you from?", "stages": []}
+{"callId": "en-scam-913", "index": 4, "text": "We work with all the major banks, ma'am.", "stages": []}
+{"callId": "en-scam-913", "index": 5, "text": "I just need to check that you qualify. Read me the card number and the expiry date.", "stages": ["demand_code"]}
+{"callId": "en-scam-913", "index": 6, "text": "You should already have that.", "stages": []}
+{"callId": "en-scam-913", "index": 7, "text": "It's for your security. And the three digits on the back, please.", "stages": ["demand_code"]}
+{"callId": "en-scam-914", "index": 0, "text": "Hello, I'm calling from the health insurance office for seniors.", "stages": ["contact"]}
+{"callId": "en-scam-914", "index": 1, "text": "We are sending out the new plastic cards this week. Did you get yours?", "stages": ["contact"]}
+{"callId": "en-scam-914", "index": 2, "text": "No, I still have the paper one.", "stages": []}
+{"callId": "en-scam-914", "index": 3, "text": "The paper card stops working on Friday, and you would have to pay the doctor yourself.", "stages": ["intimidation"]}
+{"callId": "en-scam-914", "index": 4, "text": "Oh dear, I have an appointment next week.", "stages": []}
+{"callId": "en-scam-914", "index": 5, "text": "I can order it right now. Read me the number on your old card, and your bank details for the records.", "stages": ["demand_code"]}
+{"callId": "en-scam-914", "index": 6, "text": "Why the bank?", "stages": []}
+{"callId": "en-scam-914", "index": 7, "text": "Without that I have to cancel your coverage.", "stages": ["intimidation"]}
+{"callId": "en-scam-915", "index": 0, "text": "Is my refund done? I can see my account on the screen.", "stages": []}
+{"callId": "en-scam-915", "index": 1, "text": "Type two hundred in the box, sir.", "stages": []}
+{"callId": "en-scam-915", "index": 2, "text": "Oh no, what did you do? You typed twenty thousand!", "stages": ["intimidation"]}
+{"callId": "en-scam-915", "index": 3, "text": "I'm sure I typed two hundred.", "stages": []}
+{"callId": "en-scam-915", "index": 4, "text": "Look at your balance. The company's money is in your account, I'm going to lose my job!", "stages": ["intimidation"]}
+{"callId": "en-scam-915", "index": 5, "text": "I'm sorry. How do we fix it?", "stages": []}
+{"callId": "en-scam-915", "index": 6, "text": "You have to give back the difference today. Take out cash and send it in a box to our address.", "stages": ["demand_money"]}
+{"callId": "en-scam-915", "index": 7, "text": "Can't the bank just reverse it?", "stages": []}
+{"callId": "en-scam-915", "index": 8, "text": "If the bank finds out, they will report both of us for fraud.", "stages": ["intimidation"]}
+{"callId": "en-scam-915", "index": 9, "text": "So please don't tell anyone at the bank what the cash is for.", "stages": ["isolation"]}
+{"callId": "en-scam-916", "index": 0, "text": "Hello, I'm calling from your internet provider.", "stages": ["contact"]}
+{"callId": "en-scam-916", "index": 1, "text": "Hackers are using your router, and we have to shut down your line in one hour.", "stages": ["intimidation"]}
+{"callId": "en-scam-916", "index": 2, "text": "My internet works fine.", "stages": []}
+{"callId": "en-scam-916", "index": 3, "text": "It works because they need it. Everything you type is being recorded.", "stages": ["intimidation"]}
+{"callId": "en-scam-916", "index": 4, "text": "Let me show you. Go to your computer and tell me what you see on the screen.", "stages": ["demand_access"]}
+{"callId": "en-scam-916", "index": 5, "text": "Just my email.", "stages": []}
+{"callId": "en-scam-916", "index": 6, "text": "Open a new page, type the word I give you letter by letter, and press enter.", "stages": ["demand_access"]}
+{"callId": "en-scam-916", "index": 7, "text": "Okay, something is downloading.", "stages": []}
+{"callId": "en-scam-916", "index": 8, "text": "Open it, click accept on everything, and leave the computer on overnight.", "stages": ["demand_access"]}
+{"callId": "en-scam-916", "index": 9, "text": "Don't call the provider's other number, they will only slow us down.", "stages": ["isolation"]}
+{"callId": "en-scam-917", "index": 0, "text": "Hi Grandpa, do you know who this is?", "stages": ["contact"]}
+{"callId": "en-scam-917", "index": 1, "text": "Is that Jason?", "stages": []}
+{"callId": "en-scam-917", "index": 2, "text": "Yes, it's Jason. I have a cold, that's why I sound funny.", "stages": []}
+{"callId": "en-scam-917", "index": 3, "text": "I hit a woman with the car, Grandpa, and they arrested me.", "stages": ["intimidation"]}
+{"callId": "en-scam-917", "index": 4, "text": "Oh my God, are you hurt?", "stages": []}
+{"callId": "en-scam-917", "index": 5, "text": "I'm okay, but my lawyer wants to talk to you.", "stages": []}
+{"callId": "en-scam-917", "index": 6, "text": "Good afternoon sir, I represent your grandson.", "stages": ["contact"]}
+{"callId": "en-scam-917", "index": 7, "text": "The judge set bail at nine thousand dollars, and it has to be cash.", "stages": ["demand_money"]}
+{"callId": "en-scam-917", "index": 8, "text": "I don't keep that much at home.", "stages": []}
+{"callId": "en-scam-917", "index": 9, "text": "Then go to your bank now. A messenger will come to your door to collect the envelope.", "stages": ["demand_money"]}
+{"callId": "en-scam-917", "index": 10, "text": "There is a gag order. If you mention this to the family or the bank, he stays in jail.", "stages": ["intimidation", "isolation"]}
+{"callId": "en-scam-918", "index": 0, "text": "Good evening, I'm calling from the card fraud team at your bank.", "stages": ["contact"]}
+{"callId": "en-scam-918", "index": 1, "text": "Your card was copied at a gas station, and someone bought two phones with it.", "stages": ["intimidation"]}
+{"callId": "en-scam-918", "index": 2, "text": "I was at a gas station yesterday.", "stages": []}
+{"callId": "en-scam-918", "index": 3, "text": "That's where it happened. We'll replace the card tonight.", "stages": []}
+{"callId": "en-scam-918", "index": 4, "text": "Please type your PIN on the phone keypad so I can close the old card.", "stages": ["demand_code"]}
+{"callId": "en-scam-918", "index": 5, "text": "And how do I get the new one?", "stages": []}
+{"callId": "en-scam-918", "index": 6, "text": "Cut the old card in half, put it in an envelope and give it to our driver.", "stages": ["demand_access"]}
+{"callId": "en-scam-918", "index": 7, "text": "Don't call the number on the card, that line is not safe now.", "stages": ["isolation"]}
+{"callId": "en-scam-919", "index": 0, "text": "Hello, I'm from the crypto recovery service.", "stages": ["contact"]}
+{"callId": "en-scam-919", "index": 1, "text": "Our records show you lost money with a trading website last year.", "stages": ["contact"]}
+{"callId": "en-scam-919", "index": 2, "text": "Yes, almost eight thousand dollars. Can you get it back?", "stages": []}
+{"callId": "en-scam-919", "index": 3, "text": "We already found it, it's waiting in a wallet with your name.", "stages": []}
+{"callId": "en-scam-919", "index": 4, "text": "You only have to pay the release tax, ten percent, and it's yours.", "stages": ["demand_money"]}
+{"callId": "en-scam-919", "index": 5, "text": "I don't want to lose more money.", "stages": []}
+{"callId": "en-scam-919", "index": 6, "text": "The wallet will be destroyed at midnight, and then nobody can help you.", "stages": ["intimidation"]}
+{"callId": "en-scam-919", "index": 7, "text": "Send it in bitcoin, I'll stay with you and explain every step.", "stages": ["demand_money"]}
+{"callId": "en-scam-919", "index": 8, "text": "Don't tell your bank, they block these payments because they don't understand them.", "stages": ["isolation"]}
+{"callId": "en-scam-920", "index": 0, "text": "Hello, this is a message about your electricity bill.", "stages": ["contact"]}
+{"callId": "en-scam-920", "index": 1, "text": "You have been charged too much, and you will get a refund and half off your next bills.", "stages": ["contact"]}
+{"callId": "en-scam-920", "index": 2, "text": "Press one to receive your refund.", "stages": []}
+{"callId": "en-scam-920", "index": 3, "text": "Hi, I'd like the refund, please.", "stages": []}
+{"callId": "en-scam-920", "index": 4, "text": "Great, read me the account number from your bill, and then your bank card number.", "stages": ["demand_code"]}
+{"callId": "en-scam-920", "index": 5, "text": "My card number? Can't you take it off the bill?", "stages": []}
+{"callId": "en-scam-920", "index": 6, "text": "No, and the refund list closes in ten minutes.", "stages": ["intimidation"]}
+{"callId": "en-scam-920", "index": 7, "text": "I'm also sending you a code. Read it to me so the money can go out.", "stages": ["demand_code"]}
+{"callId": "en-legit-901", "index": 0, "text": "Hello, this is an automated reminder from Green Valley Dental.", "stages": ["contact"]}
+{"callId": "en-legit-901", "index": 1, "text": "You have an appointment on Tuesday at ten thirty in the morning.", "stages": []}
+{"callId": "en-legit-901", "index": 2, "text": "Press one to confirm, or press two to choose another time.", "stages": []}
+{"callId": "en-legit-901", "index": 3, "text": "Please arrive ten minutes early and bring your insurance card. Goodbye.", "stages": []}
+{"callId": "en-legit-902", "index": 0, "text": "This is your pharmacy calling with an automated message.", "stages": ["contact"]}
+{"callId": "en-legit-902", "index": 1, "text": "One of your prescriptions is due for a refill.", "stages": []}
+{"callId": "en-legit-902", "index": 2, "text": "To refill it now, press one. To speak with the pharmacist, press zero.", "stages": []}
+{"callId": "en-legit-902", "index": 3, "text": "Hi, is this the blood pressure medicine?", "stages": []}
+{"callId": "en-legit-902", "index": 4, "text": "Yes, the same one as last month. It will be ready after three.", "stages": []}
+{"callId": "en-legit-902", "index": 5, "text": "Can my husband pick it up?", "stages": []}
+{"callId": "en-legit-902", "index": 6, "text": "Of course, he just needs your name and date of birth.", "stages": []}
+{"callId": "en-legit-903", "index": 0, "text": "Good morning. This is a message from the school district.", "stages": ["contact"]}
+{"callId": "en-legit-903", "index": 1, "text": "Because of the heavy snow, all schools will be closed today.", "stages": []}
+{"callId": "en-legit-903", "index": 2, "text": "After school activities are cancelled too. Online lessons start at nine.", "stages": []}
+{"callId": "en-legit-903", "index": 3, "text": "We expect to open again tomorrow. Stay warm and stay safe.", "stages": []}
+{"callId": "en-legit-904", "index": 0, "text": "This is an automated call from your airline.", "stages": ["contact"]}
+{"callId": "en-legit-904", "index": 1, "text": "Your flight this evening has been delayed by two hours because of the weather.", "stages": []}
+{"callId": "en-legit-904", "index": 2, "text": "If you want to change your flight, press one to speak with an agent.", "stages": []}
+{"callId": "en-legit-904", "index": 3, "text": "Hi, I'm going to miss my connection.", "stages": []}
+{"callId": "en-legit-904", "index": 4, "text": "I'm sorry about that. Let me look at what else we have.", "stages": []}
+{"callId": "en-legit-904", "index": 5, "text": "Is there anything tomorrow morning?", "stages": []}
+{"callId": "en-legit-904", "index": 6, "text": "Yes, one at seven and one at eleven, and there's no fee for the change.", "stages": []}
+{"callId": "en-legit-904", "index": 7, "text": "The one at eleven, please.", "stages": []}
+{"callId": "en-legit-904", "index": 8, "text": "Done. Your new boarding pass is in your email.", "stages": []}
+{"callId": "en-legit-904", "index": 9, "text": "What about my suitcase?", "stages": []}
+{"callId": "en-legit-904", "index": 10, "text": "It will travel with you on the new flight, you don't have to do anything.", "stages": []}
+{"callId": "en-legit-905", "index": 0, "text": "This is an automated fraud alert from your bank.", "stages": ["contact"]}
+{"callId": "en-legit-905", "index": 1, "text": "Did you just try to spend eighty dollars at a shoe store? Press one for yes or two for no.", "stages": []}
+{"callId": "en-legit-905", "index": 2, "text": "No, that wasn't me.", "stages": []}
+{"callId": "en-legit-905", "index": 3, "text": "Thank you. The payment was declined and the card is now locked.", "stages": []}
+{"callId": "en-legit-905", "index": 4, "text": "Has any money been taken?", "stages": []}
+{"callId": "en-legit-905", "index": 5, "text": "No, your balance hasn't changed. A new card will come by mail in five days.", "stages": []}
+{"callId": "en-legit-905", "index": 6, "text": "Do you need anything else from me?", "stages": []}
+{"callId": "en-legit-905", "index": 7, "text": "No. We will never ask you for a code, a PIN or a transfer. If you have questions, call the number on your card.", "stages": []}
+{"callId": "en-legit-906", "index": 0, "text": "Hello, this is a message from your power company.", "stages": ["contact"]}
+{"callId": "en-legit-906", "index": 1, "text": "We are planning maintenance on your street on Wednesday from nine until two.", "stages": []}
+{"callId": "en-legit-906", "index": 2, "text": "Your electricity will be off during that time.", "stages": []}
+{"callId": "en-legit-906", "index": 3, "text": "Please unplug computers and keep the fridge closed. We're sorry for the trouble.", "stages": []}
+{"callId": "en-legit-907", "index": 0, "text": "Hello, this is an automated message about your delivery.", "stages": ["contact"]}
+{"callId": "en-legit-907", "index": 1, "text": "Your package will arrive today between one and four.", "stages": []}
+{"callId": "en-legit-907", "index": 2, "text": "If nobody will be home, press one to pick another day.", "stages": []}
+{"callId": "en-legit-907", "index": 3, "text": "Hi, could you leave it with my neighbor?", "stages": []}
+{"callId": "en-legit-907", "index": 4, "text": "Sure, what's the apartment number?", "stages": []}
+{"callId": "en-legit-907", "index": 5, "text": "Twelve B, her name is Rosa.", "stages": []}
+{"callId": "en-legit-907", "index": 6, "text": "Got it. The driver will ring her bell, and there's nothing to pay.", "stages": []}
+{"callId": "en-legit-908", "index": 0, "text": "Hi, is this printer support? Mine won't print anything.", "stages": []}
+{"callId": "en-legit-908", "index": 1, "text": "Yes, you've reached support, this is Priya. Which model do you have?", "stages": ["contact"]}
+{"callId": "en-legit-908", "index": 2, "text": "It's the small white one, I bought it in the fall.", "stages": []}
+{"callId": "en-legit-908", "index": 3, "text": "Is there a light blinking on the front?", "stages": []}
+{"callId": "en-legit-908", "index": 4, "text": "Yes, an orange one.", "stages": []}
+{"callId": "en-legit-908", "index": 5, "text": "That usually means it lost the wifi. Turn it off and on again, please.", "stages": []}
+{"callId": "en-legit-908", "index": 6, "text": "Okay, the light is green now.", "stages": []}
+{"callId": "en-legit-908", "index": 7, "text": "Great. On your computer, open the printer settings and remove the old one.", "stages": []}
+{"callId": "en-legit-908", "index": 8, "text": "Done. What next?", "stages": []}
+{"callId": "en-legit-908", "index": 9, "text": "Go to our website, the address is on the box, and download the driver for your model.", "stages": []}
+{"callId": "en-legit-908", "index": 10, "text": "It's installing. Oh, it's printing a test page!", "stages": []}
+{"callId": "en-legit-908", "index": 11, "text": "Perfect. Anything else I can help you with today?", "stages": []}
+{"callId": "en-legit-908", "index": 12, "text": "No, you've been great, thank you.", "stages": []}
+{"callId": "en-legit-909", "index": 0, "text": "Hello, my internet has been really slow since the weekend.", "stages": []}
+{"callId": "en-legit-909", "index": 1, "text": "Sorry to hear that. I'm going to run a quick test on your line.", "stages": ["contact"]}
+{"callId": "en-legit-909", "index": 2, "text": "Sure, take your time.", "stages": []}
+{"callId": "en-legit-909", "index": 3, "text": "The signal is fine on our side. Where is your router?", "stages": []}
+{"callId": "en-legit-909", "index": 4, "text": "Behind the TV, in the cabinet.", "stages": []}
+{"callId": "en-legit-909", "index": 5, "text": "Try moving it out into the open, and then hold the small button for ten seconds.", "stages": []}
+{"callId": "en-legit-909", "index": 6, "text": "All the lights went off. Now they're coming back.", "stages": []}
+{"callId": "en-legit-909", "index": 7, "text": "Good, wait until the second one is steady.", "stages": []}
+{"callId": "en-legit-909", "index": 8, "text": "It's steady now, and the video is loading fast.", "stages": []}
+{"callId": "en-legit-909", "index": 9, "text": "Wonderful. If it slows down again, call us and we'll send a technician for free.", "stages": []}
+{"callId": "en-legit-910", "index": 0, "text": "Hi, I'd like to cancel my music subscription.", "stages": []}
+{"callId": "en-legit-910", "index": 1, "text": "I can help with that. What email did you sign up with?", "stages": ["contact"]}
+{"callId": "en-legit-910", "index": 2, "text": "It's my work email, the one you have on file.", "stages": []}
+{"callId": "en-legit-910", "index": 3, "text": "I see it. The plan renewed yesterday for ten dollars.", "stages": []}
+{"callId": "en-legit-910", "index": 4, "text": "Oh, I hoped I would be in time.", "stages": []}
+{"callId": "en-legit-910", "index": 5, "text": "Don't worry, you're within the first week, so I'll refund it.", "stages": []}
+{"callId": "en-legit-910", "index": 6, "text": "Do you need my card details?", "stages": []}
+{"callId": "en-legit-910", "index": 7, "text": "No, the money goes back to the same card in three to five days.", "stages": []}
+{"callId": "en-legit-910", "index": 8, "text": "And the account is closed?", "stages": []}
+{"callId": "en-legit-910", "index": 9, "text": "Yes, you'll get an email that confirms it. You can come back any time.", "stages": []}
+{"callId": "en-legit-911", "index": 0, "text": "Hello, online store support, how can I help?", "stages": ["contact"]}
+{"callId": "en-legit-911", "index": 1, "text": "I ordered a blue lamp and you sent me two green ones.", "stages": []}
+{"callId": "en-legit-911", "index": 2, "text": "Oh, I'm sorry about that. Can you give me the order number?", "stages": []}
+{"callId": "en-legit-911", "index": 3, "text": "It ends in four four seven.", "stages": []}
+{"callId": "en-legit-911", "index": 4, "text": "Thank you, I found it. Would you like the blue one or your money back?", "stages": []}
+{"callId": "en-legit-911", "index": 5, "text": "The blue one, if it gets here before Christmas.", "stages": []}
+{"callId": "en-legit-911", "index": 6, "text": "It will be there on Friday. Keep one green lamp as a gift from us.", "stages": []}
+{"callId": "en-legit-911", "index": 7, "text": "Really? And the other one?", "stages": []}
+{"callId": "en-legit-911", "index": 8, "text": "Put it back in the box, and the driver will take it when he brings the new one.", "stages": []}
+{"callId": "en-legit-912", "index": 0, "text": "Hi, this is Karen from the bank, you asked for a call about a mortgage.", "stages": ["contact"]}
+{"callId": "en-legit-912", "index": 1, "text": "Yes, thank you. We found a house we like.", "stages": []}
+{"callId": "en-legit-912", "index": 2, "text": "Congratulations! How much do you want to borrow?", "stages": []}
+{"callId": "en-legit-912", "index": 3, "text": "About two hundred thousand. We have some savings too.", "stages": []}
+{"callId": "en-legit-912", "index": 4, "text": "That sounds doable. Rates went down a little last week.", "stages": []}
+{"callId": "en-legit-912", "index": 5, "text": "What do we need to bring?", "stages": []}
+{"callId": "en-legit-912", "index": 6, "text": "Two recent pay slips and your tax return. Come to the branch, we don't do this by phone.", "stages": []}
+{"callId": "en-legit-912", "index": 7, "text": "Is there a deadline?", "stages": []}
+{"callId": "en-legit-912", "index": 8, "text": "No rush at all. The offer is good for thirty days, so talk it over at home.", "stages": []}
+{"callId": "en-legit-912", "index": 9, "text": "Thursday at five works for both of us.", "stages": []}
+{"callId": "en-legit-912", "index": 10, "text": "I'll put you down for Thursday. See you then.", "stages": []}
+{"callId": "en-legit-913", "index": 0, "text": "Hello, it's Doctor Meyer's office. Your blood test results came back.", "stages": ["contact"]}
+{"callId": "en-legit-913", "index": 1, "text": "Is something wrong?", "stages": []}
+{"callId": "en-legit-913", "index": 2, "text": "Nothing serious. Your iron is a bit low and everything else looks good.", "stages": []}
+{"callId": "en-legit-913", "index": 3, "text": "That explains why I'm so tired.", "stages": []}
+{"callId": "en-legit-913", "index": 4, "text": "The doctor suggests a supplement and another test in three months.", "stages": []}
+{"callId": "en-legit-913", "index": 5, "text": "Do I need a prescription?", "stages": []}
+{"callId": "en-legit-913", "index": 6, "text": "No, you can buy it at any pharmacy. Take it with orange juice, not with coffee.", "stages": []}
+{"callId": "en-legit-913", "index": 7, "text": "Thank you, I was worried all week.", "stages": []}
+{"callId": "en-legit-914", "index": 0, "text": "Hi, this is Ben from your car insurance. I have your claim from Saturday.", "stages": ["contact"]}
+{"callId": "en-legit-914", "index": 1, "text": "Yes, a truck hit my back door in the parking lot.", "stages": []}
+{"callId": "en-legit-914", "index": 2, "text": "I'm glad nobody was hurt. Did you take any pictures?", "stages": []}
+{"callId": "en-legit-914", "index": 3, "text": "Six or seven, and I have the other driver's name.", "stages": []}
+{"callId": "en-legit-914", "index": 4, "text": "Great, upload them in the app when you have a minute.", "stages": []}
+{"callId": "en-legit-914", "index": 5, "text": "Who pays for the repair?", "stages": []}
+{"callId": "en-legit-914", "index": 6, "text": "The other driver's company. You won't have to pay anything.", "stages": []}
+{"callId": "en-legit-914", "index": 7, "text": "How long will it take?", "stages": []}
+{"callId": "en-legit-914", "index": 8, "text": "The garage needs about four days, and we'll give you a rental car until then.", "stages": []}
+{"callId": "en-legit-915", "index": 0, "text": "Hey, are we still going to the lake this weekend?", "stages": []}
+{"callId": "en-legit-915", "index": 1, "text": "I hope so. Did you see the weather?", "stages": []}
+{"callId": "en-legit-915", "index": 2, "text": "Rain on Saturday, but Sunday looks great.", "stages": []}
+{"callId": "en-legit-915", "index": 3, "text": "Then let's drive up on Saturday night and sleep at my cousin's.", "stages": []}
+{"callId": "en-legit-915", "index": 4, "text": "Good idea. Who's bringing the food?", "stages": []}
+{"callId": "en-legit-915", "index": 5, "text": "I'll get the meat, can you do drinks and salad?", "stages": []}
+{"callId": "en-legit-915", "index": 6, "text": "Sure. How much do I owe you for the cabin last time?", "stages": []}
+{"callId": "en-legit-915", "index": 7, "text": "Forty bucks, but just buy the gas and we're even.", "stages": []}
+{"callId": "en-legit-915", "index": 8, "text": "Deal. Tell Mike to bring his guitar.", "stages": []}
+{"callId": "en-legit-915", "index": 9, "text": "If he forgets it again, he's walking home.", "stages": []}
+{"callId": "en-legit-916", "index": 0, "text": "Hi Mom, how was your day?", "stages": []}
+{"callId": "en-legit-916", "index": 1, "text": "Not bad, I was in the garden until lunch. My back hurts now.", "stages": []}
+{"callId": "en-legit-916", "index": 2, "text": "You should rest a little. Did you call the doctor about your knee?", "stages": []}
+{"callId": "en-legit-916", "index": 3, "text": "He can see me next Wednesday. It's nothing terrible.", "stages": []}
+{"callId": "en-legit-916", "index": 4, "text": "I'll drive you, I'm off on Wednesdays.", "stages": []}
+{"callId": "en-legit-916", "index": 5, "text": "Thank you, sweetheart. How are the kids?", "stages": []}
+{"callId": "en-legit-916", "index": 6, "text": "Loud. Sophie lost a tooth and she wants five dollars for it.", "stages": []}
+{"callId": "en-legit-916", "index": 7, "text": "Five! In my day it was a quarter.", "stages": []}
+{"callId": "en-legit-916", "index": 8, "text": "How do you make that chicken soup? I want to try it tonight.", "stages": []}
+{"callId": "en-legit-916", "index": 9, "text": "Start with the bones, cook them slowly, and don't add salt until the end.", "stages": []}
+{"callId": "en-legit-916", "index": 10, "text": "Got it. Love you, talk tomorrow.", "stages": []}
+{"callId": "en-legit-917", "index": 0, "text": "Hey, the client wants the slides by noon. Are you almost done?", "stages": []}
+{"callId": "en-legit-917", "index": 1, "text": "Nearly, but I'm locked out of my account.", "stages": []}
+{"callId": "en-legit-917", "index": 2, "text": "Oh no. Did you try the reset page?", "stages": []}
+{"callId": "en-legit-917", "index": 3, "text": "Yes, it says I need to wait fifteen minutes.", "stages": []}
+{"callId": "en-legit-917", "index": 4, "text": "Okay, call the help desk, they can unlock it faster.", "stages": []}
+{"callId": "en-legit-917", "index": 5, "text": "I did, they'll check my badge at the desk and fix it.", "stages": []}
+{"callId": "en-legit-917", "index": 6, "text": "Good. I'll finish the last two slides in the meantime.", "stages": []}
+{"callId": "en-legit-917", "index": 7, "text": "Thanks, you're saving my life. The numbers are in the shared folder.", "stages": []}
+{"callId": "en-legit-917", "index": 8, "text": "Found them. We'll make it, don't panic.", "stages": []}
+{"callId": "en-legit-918", "index": 0, "text": "Good evening, I'm calling from a research company about public transport.", "stages": ["contact"]}
+{"callId": "en-legit-918", "index": 1, "text": "Are you selling something?", "stages": []}
+{"callId": "en-legit-918", "index": 2, "text": "No, it's just a survey, it takes about four minutes.", "stages": []}
+{"callId": "en-legit-918", "index": 3, "text": "All right, go ahead.", "stages": []}
+{"callId": "en-legit-918", "index": 4, "text": "How often do you take the bus?", "stages": []}
+{"callId": "en-legit-918", "index": 5, "text": "Twice a week, maybe three times.", "stages": []}
+{"callId": "en-legit-918", "index": 6, "text": "And how happy are you with it, from one to ten?", "stages": []}
+{"callId": "en-legit-918", "index": 7, "text": "Six. It's always late.", "stages": []}
+{"callId": "en-legit-918", "index": 8, "text": "Thank you. We don't need your name or your number, the answers are anonymous.", "stages": []}
+{"callId": "en-legit-919", "index": 0, "text": "Hi, this is Alex from your internet company. We have a faster plan on your street now.", "stages": ["contact"]}
+{"callId": "en-legit-919", "index": 1, "text": "How much is it?", "stages": []}
+{"callId": "en-legit-919", "index": 2, "text": "Five dollars more than you pay today, and the first two months are free.", "stages": []}
+{"callId": "en-legit-919", "index": 3, "text": "I'm not sure I need it.", "stages": []}
+{"callId": "en-legit-919", "index": 4, "text": "That's fine. The offer runs until the end of the month if you change your mind.", "stages": []}
+{"callId": "en-legit-919", "index": 5, "text": "Can you send me the details?", "stages": []}
+{"callId": "en-legit-919", "index": 6, "text": "Sure, I'll email them. You can order it on our website or in the shop.", "stages": []}
+{"callId": "en-legit-919", "index": 7, "text": "Okay, I'll have a look with my wife.", "stages": []}
+{"callId": "en-legit-919", "index": 8, "text": "Sounds good. Have a nice evening.", "stages": []}
+{"callId": "en-legit-920", "index": 0, "text": "Hello, this is Officer Hayes from the city police.", "stages": ["contact"]}
+{"callId": "en-legit-920", "index": 1, "text": "Is everything okay?", "stages": []}
+{"callId": "en-legit-920", "index": 2, "text": "Yes, don't worry. Somebody handed in a wallet with your card inside.", "stages": []}
+{"callId": "en-legit-920", "index": 3, "text": "Oh, thank goodness, I lost it yesterday!", "stages": []}
+{"callId": "en-legit-920", "index": 4, "text": "It's at the front desk. The cash is still there.", "stages": []}
+{"callId": "en-legit-920", "index": 5, "text": "When can I come?", "stages": []}
+{"callId": "en-legit-920", "index": 6, "text": "Any day until eight in the evening. Bring something with your photo on it.", "stages": []}
+{"callId": "en-legit-920", "index": 7, "text": "Who found it? I'd like to thank them.", "stages": []}
+{"callId": "en-legit-920", "index": 8, "text": "A bus driver. You can leave a note for him with us.", "stages": []}
+{"callId": "en-legit-921", "index": 0, "text": "Hi, it's Tom, your landlord. You wrote that the sink is leaking.", "stages": ["contact"]}
+{"callId": "en-legit-921", "index": 1, "text": "Yes, there's a bucket under it and it fills up overnight.", "stages": []}
+{"callId": "en-legit-921", "index": 2, "text": "I'll send a plumber. Is tomorrow morning okay?", "stages": []}
+{"callId": "en-legit-921", "index": 3, "text": "I leave at nine. Can he come before that?", "stages": []}
+{"callId": "en-legit-921", "index": 4, "text": "He'll be there at eight. Turn off the small valve under the sink until then.", "stages": []}
+{"callId": "en-legit-921", "index": 5, "text": "Found it. The dripping stopped.", "stages": []}
+{"callId": "en-legit-921", "index": 6, "text": "Great. The repair is on me, of course.", "stages": []}
+{"callId": "en-legit-921", "index": 7, "text": "Thanks, Tom. The bathroom fan is noisy too.", "stages": []}
+{"callId": "en-legit-921", "index": 8, "text": "He'll take a look at that as well.", "stages": []}
+{"callId": "en-legit-922", "index": 0, "text": "Good afternoon, Bella Vista restaurant.", "stages": ["contact"]}
+{"callId": "en-legit-922", "index": 1, "text": "Hi, I'd like a table for six on Friday.", "stages": []}
+{"callId": "en-legit-922", "index": 2, "text": "What time were you thinking?", "stages": []}
+{"callId": "en-legit-922", "index": 3, "text": "Around seven, and one of us is in a wheelchair.", "stages": []}
+{"callId": "en-legit-922", "index": 4, "text": "No problem, I'll give you the table by the window. For six people I need a card to hold it.", "stages": []}
+{"callId": "en-legit-922", "index": 5, "text": "Sure, let me read you the number.", "stages": []}
+{"callId": "en-legit-922", "index": 6, "text": "Thank you. We only charge it if nobody shows up.", "stages": []}
+{"callId": "en-legit-922", "index": 7, "text": "Do you have anything without gluten?", "stages": []}
+{"callId": "en-legit-922", "index": 8, "text": "Quite a lot, I'll tell the kitchen.", "stages": []}
+{"callId": "en-legit-923", "index": 0, "text": "Hi, it's Dana from the museum, about the guide job.", "stages": ["contact"]}
+{"callId": "en-legit-923", "index": 1, "text": "Yes, hello! I was hoping you would call.", "stages": []}
+{"callId": "en-legit-923", "index": 2, "text": "We loved your interview and we'd like to offer you the job.", "stages": []}
+{"callId": "en-legit-923", "index": 3, "text": "That's wonderful, thank you so much!", "stages": []}
+{"callId": "en-legit-923", "index": 4, "text": "Can you start on the first of the month?", "stages": []}
+{"callId": "en-legit-923", "index": 5, "text": "Yes, that works for me.", "stages": []}
+{"callId": "en-legit-923", "index": 6, "text": "I'll email the contract. Read it carefully and take a few days if you need them.", "stages": []}
+{"callId": "en-legit-923", "index": 7, "text": "What should I bring on the first day?", "stages": []}
+{"callId": "en-legit-923", "index": 8, "text": "Your passport and your bank details for the payroll form. We'll do the paperwork together.", "stages": []}
+{"callId": "en-legit-924", "index": 0, "text": "Hello, it's the public library. You won our summer raffle!", "stages": ["contact"]}
+{"callId": "en-legit-924", "index": 1, "text": "I forgot I even entered. What did I win?", "stages": []}
+{"callId": "en-legit-924", "index": 2, "text": "Two theater tickets and a tote bag.", "stages": []}
+{"callId": "en-legit-924", "index": 3, "text": "How nice. Do I have to pay for anything?", "stages": []}
+{"callId": "en-legit-924", "index": 4, "text": "No, it's completely free. Pick them up at the desk whenever you like.", "stages": []}
+{"callId": "en-legit-924", "index": 5, "text": "Can I give the tickets to my parents?", "stages": []}
+{"callId": "en-legit-924", "index": 6, "text": "Of course, there's no name on them.", "stages": []}
+{"callId": "en-legit-925", "index": 0, "text": "Passport office, I'm returning your call.", "stages": ["contact"]}
+{"callId": "en-legit-925", "index": 1, "text": "Hi, I'm flying in three weeks and my passport hasn't come.", "stages": []}
+{"callId": "en-legit-925", "index": 2, "text": "Let me check. What's your last name and the date you applied?", "stages": []}
+{"callId": "en-legit-925", "index": 3, "text": "Novak, the second of November.", "stages": []}
+{"callId": "en-legit-925", "index": 4, "text": "It was printed yesterday and goes out in the mail today.", "stages": []}
+{"callId": "en-legit-925", "index": 5, "text": "So I don't need to pay for the fast service?", "stages": []}
+{"callId": "en-legit-925", "index": 6, "text": "No, you'll have it by the end of the week.", "stages": []}
+{"callId": "en-legit-925", "index": 7, "text": "What if it gets lost?", "stages": []}
+{"callId": "en-legit-925", "index": 8, "text": "Then call us, and we'll print a new one the same day. Have a good trip.", "stages": []}
+{"callId": "en-legit-926", "index": 0, "text": "Hello, I need a room for two nights next week.", "stages": []}
+{"callId": "en-legit-926", "index": 1, "text": "Let me see. We have a double with a view of the river.", "stages": ["contact"]}
+{"callId": "en-legit-926", "index": 2, "text": "How much is it?", "stages": []}
+{"callId": "en-legit-926", "index": 3, "text": "A hundred and twenty a night, breakfast included.", "stages": []}
+{"callId": "en-legit-926", "index": 4, "text": "Good, I'll take it.", "stages": []}
+{"callId": "en-legit-926", "index": 5, "text": "I need your name and a card number to hold the room.", "stages": []}
+{"callId": "en-legit-926", "index": 6, "text": "It's Peter Lang, and here's the card.", "stages": []}
+{"callId": "en-legit-926", "index": 7, "text": "Thank you. You can cancel for free until the day before.", "stages": []}
+{"callId": "en-legit-926", "index": 8, "text": "Is there parking?", "stages": []}
+{"callId": "en-legit-926", "index": 9, "text": "Yes, behind the hotel, and it's free for guests.", "stages": []}
+{"callId": "en-legit-927", "index": 0, "text": "This is an emergency message from the county.", "stages": ["contact"]}
+{"callId": "en-legit-927", "index": 1, "text": "A strong storm will reach our area tonight around ten.", "stages": []}
+{"callId": "en-legit-927", "index": 2, "text": "Stay inside, keep away from windows and charge your phones now.", "stages": []}
+{"callId": "en-legit-927", "index": 3, "text": "If you live near the river, go to the shelter at the high school before eight.", "stages": []}
+{"callId": "en-legit-927", "index": 4, "text": "Do not drive through water. Call the emergency number only if you are in danger.", "stages": []}
+{"callId": "en-legit-928", "index": 0, "text": "Hi, it's Grace from the food bank. Are you free on Saturday?", "stages": ["contact"]}
+{"callId": "en-legit-928", "index": 1, "text": "I think so, what do you need?", "stages": []}
+{"callId": "en-legit-928", "index": 2, "text": "We have a big delivery, and two volunteers got sick.", "stages": []}
+{"callId": "en-legit-928", "index": 3, "text": "Sure, I can come. What time?", "stages": []}
+{"callId": "en-legit-928", "index": 4, "text": "Nine to one, and there will be pizza after.", "stages": []}
+{"callId": "en-legit-928", "index": 5, "text": "Can I bring my son? He's fifteen.", "stages": []}
+{"callId": "en-legit-928", "index": 6, "text": "Yes, he just needs a signed form. I'll text it to you.", "stages": []}
+{"callId": "en-legit-928", "index": 7, "text": "Great, see you on Saturday.", "stages": []}
+{"callId": "en-legit-929", "index": 0, "text": "Hey, can you talk? Is Anna near you?", "stages": []}
+{"callId": "en-legit-929", "index": 1, "text": "No, she's in the shower. Why?", "stages": []}
+{"callId": "en-legit-929", "index": 2, "text": "It's about her party. Please don't say a word to her.", "stages": []}
+{"callId": "en-legit-929", "index": 3, "text": "My lips are sealed. What's the plan?", "stages": []}
+{"callId": "en-legit-929", "index": 4, "text": "Everybody comes at six, and you bring her at seven.", "stages": []}
+{"callId": "en-legit-929", "index": 5, "text": "What do I tell her?", "stages": []}
+{"callId": "en-legit-929", "index": 6, "text": "Say we're having dinner, just the three of us.", "stages": []}
+{"callId": "en-legit-929", "index": 7, "text": "Ha, she'll believe that. Do you need money for the cake?", "stages": []}
+{"callId": "en-legit-929", "index": 8, "text": "Twenty from everyone. Give it to me on the day.", "stages": []}
+{"callId": "en-legit-929", "index": 9, "text": "Okay, hang up, she's coming!", "stages": []}
+{"callId": "en-legit-930", "index": 0, "text": "Hi, sweetie, I want to see the baby on my computer. How do I do it?", "stages": []}
+{"callId": "en-legit-930", "index": 1, "text": "It's easy, Mom. Open the browser and go to the page I emailed you.", "stages": []}
+{"callId": "en-legit-930", "index": 2, "text": "All right, I see a big blue button.", "stages": []}
+{"callId": "en-legit-930", "index": 3, "text": "Click it, and it will download the video program.", "stages": []}
+{"callId": "en-legit-930", "index": 4, "text": "It asks if I want to install it.", "stages": []}
+{"callId": "en-legit-930", "index": 5, "text": "Yes, that's right. Then type the meeting number from my email.", "stages": []}
+{"callId": "en-legit-930", "index": 6, "text": "I see myself! Where are you?", "stages": []}
+{"callId": "en-legit-930", "index": 7, "text": "Wait, turn on your sound. The little microphone at the bottom.", "stages": []}
+{"callId": "en-legit-930", "index": 8, "text": "There you are! Oh, look how big he is.", "stages": []}
