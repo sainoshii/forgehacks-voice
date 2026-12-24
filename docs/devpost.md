@@ -88,6 +88,17 @@ https://sainoshii.github.io/forgehacks-voice/
 https://github.com/sainoshii/forgehacks-voice
 ```
 
+## Thumbnail and image gallery
+
+`npx tsx video/gallery.ts` makes the images and saves them to `notes/gallery`. The thumbnail is `cover.png`, the rest go to the gallery in this order:
+
+| File | Caption |
+|---|---|
+| `1-stop.png` | The caller asks for a code and the whole screen says stop. It quotes the sentence that triggered the warning. |
+| `2-be-careful.png` | Shortly before that: the stages reached so far, what often comes next, and the sentence where suspicion started. |
+| `3-start.png` | The start screen. One click plays a sample call, without a microphone or an account. |
+| `4-how-it-decides.png` | Speech becomes text, then meaning. Six classifiers trained for this project look for contact, pressure and a demand. |
+
 ## Which track are you submitting to?
 
 AI + Cybersecurity

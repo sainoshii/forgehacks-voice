@@ -10,7 +10,7 @@ All calls and names in the video are fictional. Voice-over lines are quoted.
 **Screen:** dark card with six empty boxes. Digits fill five of them one by one, the sixth stays empty.
 Then the name: **Sixth Digit**.
 
-> A scammer can fake a name, a bank and a calm voice. But they still need six digits from you. Sixth Digit is built to warn you before the last one.
+> A scammer can fake a name, a bank and a friendly voice. But they still need six digits from you. Sixth Digit is built to warn you before the last one.
 
 ### 2. Problem, 0:15–0:31
 
@@ -36,7 +36,7 @@ Caption all the time: "Sample call, fed in as text".
 | 0:58 | 16 s | "Be careful", Fear is ticked | "Now, fear: someone else has signed in as you. The app says, be careful." |
 | 1:06 | 24 s | Isolation is ticked | "Then, isolation: don't tell anyone, not even your family." |
 | 1:14 | 32 s | red "Stop", Demand is ticked | "And the demand: six digits." |
-| 1:16 | 34 s | full screen "Stop. Hang up now." | "Stop. It tells you to hang up, and shows the exact sentence that triggered it." |
+| 1:16 | 34 s | full screen "Stop. Hang up now." | "Stop. It tells you to hang up, and shows the sentence that triggered it." |
 
 ### 5. Ordinary call, 1:26–1:36
 
@@ -53,26 +53,27 @@ and the lines appear in the transcript until the full-screen "Stop". Caption: "L
 
 ### 7. Other languages, 1:52–2:03
 
-**Screen:** switch the language to Қазақша and show the end of the Kazakh sample, the "Stop" screen.
+**Screen:** switch the language to Русский, then to Қазақша, press the scam sample and cut to its last seconds, the "Stop" screen.
+Caption: "Sample call, fed in as text".
 
 > It works in Russian and Kazakh too. Kazakh needed a different speech model: the first one got half the words wrong in noise.
 
 ### 8. How it works, 2:03–2:29
 
-**Screen:** the diagram from the README. Highlight each block as it is named.
+**Screen:** a card with a short version of the README diagram. Each block lights up as it is named.
 
 > How does it decide? One model turns speech into text. Another turns each sentence into its meaning. Six small classifiers, trained for this project, look for contact, fear, isolation, and a demand for a code, money or access. Money alone means caution. Add pressure, or a clear request for a code, and it says stop.
 
 ### 9. Results, 2:29–2:46
 
-**Screen:** card with three lines: "Stop in 46 of 48 scam calls", "false Stop in 10 of 64 ordinary calls",
+**Screen:** card with three lines that appear one by one: "Stop in 46 of 48 scam calls", "false Stop in 10 of 64 ordinary calls",
 "YouTube scam calls: 7 of 10". Small text: "First two: English, synthetic calls, cross-validation. Third: transcripts, not used in training".
 
-> On synthetic English calls, it said stop in 46 of 48 scams, and wrongly in 10 of 64 ordinary ones. In ten scam calls from YouTube, it caught seven. It can be wrong.
+> On synthetic English calls, it said stop in 46 of 48 scams, and wrongly in 10 of 64 ordinary ones. Out of ten scam calls from YouTube, it caught seven. It can be wrong.
 
 ### 10. End, 2:46–2:55
 
-**Screen:** the "Stop" screen, then the name and the repository link.
+**Screen:** the "Stop" screen, then the name and the site address.
 Small text: "Built during ForgeHacks December 2026. Part of the training calls comes from Qalqan, an earlier project".
 
 > Sixth Digit was built during ForgeHacks. If someone asks for your code, hang up before the sixth digit.
