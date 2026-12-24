@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- Карточки для видео, 1920×1080. Какую показать, говорит адрес: cards.html#hook-3. Картинки и ролик делает render.sh. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sixth Digit video cards</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: system-ui, Arial, sans-serif;
+        color: #102444;
+        background: linear-gradient(120deg, #fff, #f6f9ff 64%, #edf4ff);
+        --small: #495d78;
+      }
+      body.dark { color: #fff; background: #0a1730; --small: #b4c3dd; }
+      section { position: absolute; inset: 0; padding: 0 150px; display: none; }
+      section.shown { display: block; }
+      h1 { font-weight: 750; letter-spacing: -.025em; line-height: 1; }
+      .small { font-size: 34px; line-height: 1.45; color: var(--small); }
+      .bottom { position: absolute; left: 150px; right: 150px; bottom: 110px; }
+
+      /* 1. Начало */
+      .code { position: absolute; top: 330px; left: 0; right: 0; display: flex; justify-content: center; gap: 28px; }
+      .box {
+        width: 200px;
+        height: 250px;
+        border: 5px solid #3f5988;
+        border-radius: 32px;
+        display: grid;
+        place-items: center;
+        font-size: 150px;
+        font-weight: 700;
+      }
+      .box.filled { border-color: #8ea6d2; }
+      .box.last { border-color: #ff6b78; }
+      .caret { width: 7px; height: 120px; border-radius: 4px; background: currentColor; }
+      .box.last .caret { background: #ff6b78; }
+      .box img { width: 128px; }
+      .box.logo { border-color: #fff; background: #fff; }
+      #hook h1 { position: absolute; top: 690px; left: 0; right: 0; text-align: center; font-size: 170px; }
+
+      /* 2. Проблема */
+      #problem .lost { position: absolute; top: 185px; font-size: 330px; }
+      #problem .complaints { position: absolute; top: 590px; font-size: 130px; }
+      #problem span { font-weight: 600; letter-spacing: -.02em; }
+      #problem .lost span { font-size: 130px; }
+
+      /* 3. Результаты: одна точка — один звонок */
+      .result { position: absolute; left: 150px; right: 150px; display: grid; grid-template-columns: 760px 1fr; align-items: center; }
+      .result p { font-size: 46px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
+      .result strong { display: block; font-size: 108px; line-height: 1.05; font-weight: 750; letter-spacing: -.025em; }
+      .dots { display: flex; flex-wrap: wrap; gap: 10px; width: 850px; }
+      .dots i { width: 25px; height: 25px; border-radius: 50%; border: 3px solid #9fb0c9; }
+      .dots .yes { background: #1955db; border-color: #1955db; }
+      .dots .wrong { background: #af1828; border-color: #af1828; }
+
+      /* 4. Конец */
+      #end img { position: absolute; top: 240px; left: 150px; width: 190px; }
+      #end h1 { position: absolute; top: 262px; left: 390px; font-size: 180px; }
+      #end .link { position: absolute; top: 560px; left: 150px; font-size: 62px; font-weight: 650; letter-spacing: -.02em; color: #1955db; }
+    </style>
+  </head>
+  <body>
+    <section id="hook">
+      <div class="code"></div>
+      <h1>Sixth Digit</h1>
+    </section>
+
+    <section id="problem">
+      <h1 class="lost">$262M+ <span>lost</span></h1>
+      <h1 class="complaints">5,100+ <span>complaints</span></h1>
+      <p class="small bottom">
+        Account takeover fraud, January to November 2025.<br />Source: FBI, ic3.gov, PSA251125
+      </p>
+    </section>
+
+    <section id="results">
+      <div class="result" style="top: 110px" data-total="48" data-marked="46" data-mark="yes">
+        <p><strong>46 of 48</strong>“Stop” in scam calls</p>
+      </div>
+      <div class="result" style="top: 390px" data-total="64" data-marked="10" data-mark="wrong">
+        <p><strong>10 of 64</strong>false “Stop” in ordinary calls</p>
+      </div>
+      <div class="result" style="top: 670px" data-total="10" data-marked="7" data-mark="yes">
+        <p><strong>7 of 10</strong>“Stop” in YouTube scam calls</p>
+      </div>
+      <p class="small bottom" style="bottom: 70px">
+        One dot is one call. First two: English, synthetic calls, cross-validation.<br />Third: transcripts, not used in training.
+      </p>
+    </section>
+
+    <section id="end">
+      <img src="../public/voice.svg" alt="" />
+      <h1>Sixth Digit</h1>
+      <p class="link">github.com/sainoshii/forgehacks-voice</p>
+      <p class="small bottom">
+        Built during ForgeHacks December 2026.<br />Part of the training calls comes from Qalqan, an earlier project.
+      </p>
+    </section>
+
+    <script>
+      const DIGITS = ["4", "8", "2", "0", "7"];
+      const BOXES = DIGITS.length + 1;
+      // hook-0 … hook-5 — сколько цифр уже введено, «off» — курсор погас, hook-name — появилось название
+      const [card, step = "", caret] = location.hash.slice(1).split("-");
+
+      const element = (tag, className, text = "") =>
+        Object.assign(document.createElement(tag), { className, textContent: text });
+
+      function codeBox(index) {
+        const isLast = index === BOXES - 1;
+        if (step === "name" && isLast) {
+          const box = element("div", "box logo");
+          box.append(Object.assign(new Image(), { src: "../public/voice.svg", alt: "" }));
+          return box;
+        }
+        const typed = step === "name" ? DIGITS.length : Number(step);
+        const isCurrent = index === typed;
+        const box = element("div", `box${index < typed ? " filled" : ""}${isLast && isCurrent ? " last" : ""}`, index < typed ? DIGITS[index] : "");
+        if (isCurrent && caret !== "off") box.append(element("div", "caret"));
+        return box;
+      }
+
+      document.getElementById(card).classList.add("shown");
+      document.body.classList.toggle("dark", card === "hook" || card === "problem");
+      if (card === "hook") {
+        document.querySelector(".code").append(...Array.from({ length: BOXES }, (_, i) => codeBox(i)));
+        document.querySelector("#hook h1").hidden = step !== "name";
+      }
+      for (const row of document.querySelectorAll(".result")) {
+        const { total, marked, mark } = row.dataset;
+        const dots = element("div", "dots");
+        dots.append(...Array.from({ length: Number(total) }, (_, i) => element("i", i < Number(marked) ? mark : "")));
+        row.append(dots);
+      }
+    </script>
+  </body>
+</html>
