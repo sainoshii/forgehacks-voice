@@ -53,8 +53,8 @@ flowchart TD
 
 **Why demand *and* pressure.** Honest callers also talk about payments. What gives a scam away is a demand combined with
 fear ("someone is in your account") or isolation ("don't tell anyone"). A demand for money or access alone only gives
-"Be careful". A clear request to read out a code is different: many scammers ask politely, and a code cannot be taken back,
-so it gives "Stop" by itself. The price is that a real courier asking for a delivery code can trigger "Stop" too.
+"Be careful". A clear request for a code, a password or card details is different: many scammers ask politely, and what you said cannot
+be taken back, so it gives "Stop" by itself. The price is that a real courier asking for a delivery code can trigger "Stop" too.
 
 **What we trained.** The big models are ready-made and open: Whisper large-v3-turbo for English and Russian speech,
 GigaAM for Kazakh speech, multilingual-e5-small for meaning. The stage classifiers are ours: six logistic regressions
@@ -72,11 +72,11 @@ model is not checked on a rewording of a call it was trained on. The list is mad
 | Calls | "Stop" shown in scams | Shown by the first demand | False "Stop" in ordinary calls |
 |---|---|---|---|
 | **English** | 46 of 48 (96%) | 30 of 48 (63%) | 10 of 64 (16%) |
-| Russian | 55 of 65 (85%) | 46 of 65 (71%) | 12 of 94 (13%) |
-| Kazakh | 46 of 51 (90%) | 36 of 51 (71%) | 8 of 83 (10%) |
+| Russian | 55 of 65 (85%) | 48 of 65 (74%) | 13 of 94 (14%) |
+| Kazakh | 46 of 51 (90%) | 36 of 51 (71%) | 7 of 83 (8%) |
 
 This is one way to split the calls, and another split moves the numbers by several points. On average over eight splits, "Stop"
-is shown in 92% of English, 82% of Russian and 82% of Kazakh scams, and wrongly in 9%, 11% and 10% of ordinary calls.
+is shown in 92% of English, 81% of Russian and 81% of Kazakh scams, and wrongly in 9%, 12% and 10% of ordinary calls.
 
 "By the first demand" means the model decided on "Stop" at the sentence with the first demand, or earlier. In the other calls
 it came later or not at all. This is measured on text: the time to recognize speech and show the warning is not included.
@@ -84,8 +84,8 @@ it came later or not at all. This is measured on text: the time to recognize spe
 These calls are synthetic, and the rule and thresholds were chosen on the same set, so expect real calls to be harder.
 
 **On calls we did not write**, as text and kept out of training: "Stop" in 7 of 10 conversations with phone scammers
-from YouTube, but only in 13 of 49 recorded robocalls. Retraining after reading other calls from the same two sets did not
-clearly improve these numbers.
+from YouTube, but only in 11 of 49 recorded robocalls. Retraining after reading other calls from the same two sets did not
+improve these numbers.
 
 Details:
 [stage model](docs/stage-model.md), [speech recognition](docs/asr-check.md).

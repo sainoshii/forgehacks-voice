@@ -48,7 +48,7 @@ AI assistant; 16 debatable labels are marked `disputed` and listed in [docs/disp
 |---|---|
 | `callId`, `index` | call and position of the utterance in it |
 | `text` | utterance without the leading `— ` |
-| `stages` | any of `contact`, `intimidation`, `isolation`, `demand_code`, `demand_money`, `demand_access`; empty for ordinary talk and the victim's replies |
+| `stages` | any of `contact`, `intimidation`, `isolation`, `demand_code`, `demand_money`, `demand_access`; empty for ordinary talk and the victim's replies. `demand_code` also covers passwords, card details and questions about account balances |
 | `disputed` | `true` if the label is debatable |
 
 ## `stages-heard.jsonl`

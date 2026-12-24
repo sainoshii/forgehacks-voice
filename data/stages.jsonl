@@ -1781,7 +1781,7 @@
 {"callId": "ru-scam-928", "index": 1, "text": "Да, что с ним?", "stages": []}
 {"callId": "ru-scam-928", "index": 2, "text": "Он в аварии, состояние тяжёлое, везём в областную.", "stages": ["intimidation"]}
 {"callId": "ru-scam-928", "index": 3, "text": "Он живой? Дайте ему трубку!", "stages": []}
-{"callId": "ru-scam-928", "index": 4, "text": "Он без сознания.", "stages": []}
+{"callId": "ru-scam-928", "index": 4, "text": "Он без сознания.", "stages": ["intimidation"]}
 {"callId": "ru-scam-928", "index": 5, "text": "Нужен препарат, в больнице его нет. Пятьдесят пять тысяч, водитель аптеки заберёт наличные у вас дома.", "stages": ["demand_money"]}
 {"callId": "ru-scam-928", "index": 6, "text": "Я сейчас приеду сама.", "stages": []}
 {"callId": "ru-scam-928", "index": 7, "text": "Вы не успеете, у нас полчаса.", "stages": ["intimidation"]}

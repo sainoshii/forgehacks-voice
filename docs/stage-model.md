@@ -7,13 +7,15 @@ Tells which stage a call has reached, whether to show "Stop", and what the calle
 1. Each utterance becomes a 384-number meaning vector:
    [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT), 118 MB, runs locally.
 2. Six small logistic regressions score it: contact, intimidation, isolation, demand for a code, for money, for access.
+   "Code" here also means other secrets: passwords, card details and questions about account balances.
 3. "Stop" appears when demand plus pressure reaches a threshold: 1.15 in Russian and English, 1.3 in Kazakh.
    Demand is the chance of at least one of the three demands,
    `1 − (1 − code)(1 − money)(1 − access)`; pressure is intimidation or isolation. Both are the highest within any eight
    utterances in a row, so "Stop" may appear before any single stage reaches 0.5. Once shown, it stays.
    A demand for money or access alone only gives a warning.
-4. A request for a code with a probability of 0.7 or more gives "Stop" without any pressure. The price: a real courier asking
-   for a delivery code can trigger it.
+4. A score of 0.7 or more for a request for a code or another secret gives "Stop" without any pressure. The scores were not
+   checked as probabilities: 0.7 does not mean "right in 70% of cases". The price of this rule: a real courier asking for
+   a delivery code can trigger it.
 5. The next move comes from a table of transitions between stages, and the kind of demand from the call so far.
 
 Code: `src/lib/stages/`. Retrain and re-check: `npm run stages:train` (about a minute and a half on an Apple M5, plus a one-time model download).
@@ -25,10 +27,10 @@ close variants of one call always stay together, using the hand-made list in `da
 
 | Calls | "Stop" shown in scams | Not later than the first demand | False "Stop" in ordinary calls |
 |---|---|---|---|
-| Russian | 55 of 65 (85%) | 46 (71%) | 12 of 94 (13%) |
-| Kazakh | 46 of 51 (90%) | 36 (71%) | 8 of 83 (10%) |
+| Russian | 55 of 65 (85%) | 48 (74%) | 13 of 94 (14%) |
+| Kazakh | 46 of 51 (90%) | 36 (71%) | 7 of 83 (8%) |
 | English | 46 of 48 (96%) | 30 (63%) | 10 of 64 (16%) |
-| All | 147 of 164 (90%) | 112 (68%) | 30 of 241 (12%) |
+| All | 147 of 164 (90%) | 114 (70%) | 30 of 241 (12%) |
 | Kazakh as heard, moderate noise | 43 of 51 (84%) | 33 (65%) | 5 of 83 (6%) |
 | Kazakh as heard, strong noise | 39 of 51 (76%) | 29 (57%) | 6 of 83 (7%) |
 
@@ -40,15 +42,15 @@ The previous version has no new Russian and Kazakh calls and no rule about a cod
 
 | Calls | Previous version | Current version |
 |---|---|---|
-| Russian, earlier calls (35 scam, 64 ordinary) | 68% / 8% | **74% / 7%** |
+| Russian, earlier calls (35 scam, 64 ordinary) | 68% / 8% | **74% / 8%** |
 | Russian, new calls (30 scam, 30 ordinary) | 81% / 18% | 90% / 19% |
-| Kazakh, earlier calls (51 scam, 69 ordinary) | 78% / 7% | 82% / 11% |
+| Kazakh, earlier calls (51 scam, 69 ordinary) | 78% / 7% | 81% / 10% |
 | English (48 scam, 64 ordinary) | 87% / 10% | 92% / 9% |
 
 The first row is the fair measure of progress in Russian: the new calls are easier for the model.
 
-Two rounds of review found that some new calls retold older ones without being linked, and that 14 labels were missing or wrong.
-After the fixes the average share of caught scams fell from 85% to 82% in Russian and from 87% to 82% in Kazakh, and stayed at 92% in English.
+Three rounds of review found that some new calls retold older ones without being linked, and that 15 labels were missing or wrong.
+After the fixes the average share of caught scams fell from 85% to 81% in Russian and from 87% to 81% in Kazakh, and stayed at 92% in English.
 All numbers here are from after the fixes, unless a section says otherwise.
 
 ## What fixed Russian
@@ -61,7 +63,7 @@ while English had 48 scams. Many misses were polite requests for a code without 
 - **30 ordinary Russian and 14 ordinary Kazakh calls**: paying on pickup, repairs, relatives and banks warning about scammers.
   Part of them was added after the scam calls made the model suspicious of any payment, and the ordinary sample calls in the app
   raised a false alarm. So those samples are not an independent check.
-- **The rule about a code**, see above. Alone it adds 1 to 3 points of caught scams in each language. Values from 0.65 to 0.8 give
+- **The rule about a code**, see above. Alone it adds 1 to 4 points of caught scams in each language. Values from 0.65 to 0.8 give
   results within two points of each other.
 - **The English threshold went from 1.1 to 1.15**, because new training calls made long English conversations trigger more often.
 
@@ -76,13 +78,13 @@ One scam call (`ru-scam-017`) never reaches a demand. It stays in the total and 
 | contact | 78% | 75% |
 | intimidation | 54% | 60% |
 | isolation | 56% | 63% |
-| demand for a code | 52% | 64% |
+| demand for a code or another secret | 52% | 64% |
 | demand for money | 54% | 53% |
 | demand for access | 43% | 48% |
 
 | Prediction | Correct | Always guessing the most common answer |
 |---|---|---|
-| next stage | 53% of 460 | 59% ("demand") |
+| next stage | 53% of 461 | 59% ("demand") |
 | kind of the coming demand | 50% of 470 | 51% ("money") |
 
 ## Calls from outside
@@ -96,17 +98,17 @@ without speech recognition:
   robocalls, one per campaign, 94 in English. Used only for checking.
 
 Each set was split in half first. One half was read to see what the model misses. The other half was set aside,
-and only its totals were looked at. It was run again each time the model or the rule changed, six times in all, so it is no longer
+and only its totals were looked at. It was run again each time the model or the rule changed, seven times in all, so it is no longer
 a one-time test. No decision was based on it.
 
 | Set-aside half | First version | Previous version | Current version |
 |---|---|---|---|
 | YouTube conversations, "Stop" | 7 of 10 | 7 of 10 | 7 of 10 |
 | YouTube conversations, "Stop" or "Be careful" | 8 of 10 | 8 of 10 | 8 of 10 |
-| Robocalls, "Stop" | 12 of 49 | 13 of 49 | 13 of 49 |
+| Robocalls, "Stop" | 12 of 49 | 13 of 49 | 11 of 49 |
 | Robocalls, "Stop" or "Be careful" | 23 of 49 | 23 of 49 | 20 of 49 |
 
-**Retraining did not clearly improve detection on outside calls.** Four changed labels alone once moved the robocall result by three calls,
+**Retraining did not improve detection on outside calls.** Four changed labels alone once moved the robocall result by three calls,
 so differences of this size mean nothing. Robocalls are a weak spot: most are a single recorded message,
 often a sales pitch, and the model looks for a caller who first frightens and then demands. In the half that was read,
 "Stop" often came late or on an odd sentence. Both sets contain only unwanted calls, so they say nothing about false alarms.
@@ -119,7 +121,7 @@ What changed after reading the first half:
 - **A limit of eight utterances** on how far apart demand and pressure may be. Before, they were added up over the whole call,
   and in a long ordinary conversation two unrelated sentences could trigger "Stop". On five unseen ordinary English calls joined
   into one, false "Stop" fell from 56% to 46%, with almost no loss on our own calls. In the current version it is 44% in English,
-  49% in Russian and 48% in Kazakh. That is still a lot. These joined calls jump
+  51% in Russian and 47% in Kazakh. That is still a lot. These joined calls jump
   between topics, so a real long call may behave differently.
 - **Tried and dropped:** labelling the ten conversations that were read and training on them. On conversations the model had not seen,
   "Stop" fell from 65% to 51%.
@@ -149,8 +151,8 @@ Kazakh, clean text, averages over eight regroupings, with the rule about a code:
 | Threshold | "Stop" in scams | False "Stop" |
 |---|---|---|
 | 1.1 | 89% | 17% |
-| 1.2 | 87% | 14% |
-| **1.3** | 82% | 10% |
+| 1.2 | 88% | 13% |
+| **1.3** | 81% | 10% |
 
 The first version used 1.2. After retraining, the ordinary Kazakh sample call in the app crossed it because of that same
 sentence, so the threshold was raised.
@@ -165,7 +167,7 @@ Most scams that lose "Stop" still show "Be careful".
   shared a pretext with the calls used for checking. Without those openings the gain disappeared: 51%, 57% and 55% on three
   regroupings; openings and training calls together gave 59%, 66% and 60%, no better than the constant 61%.
   The attempt is not in the code. Most calls here go to the demand within a few utterances, so there is little to learn from.
-  The prediction is also given only when the call already looks suspicious: 460 of 772 positions with a known next stage.
+  The prediction is also given only when the call already looks suspicious: 461 of 772 positions with a known next stage.
 - **False alarms are frequent**: about one ordinary call in ten, and more in long calls. The most stubborn ones are relatives warning each other
   about scammers, and real banks reporting a blocked payment.
 - An earlier split kept only whole calls together. Translated scenarios then leaked between parts and the numbers

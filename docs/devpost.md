@@ -32,7 +32,7 @@ You put the call on speaker next to your computer. Sixth Digit:
 - writes a live transcript with the numbers hidden, so a code is less likely to be seen on the screen;
 - shows the stage of the scam: contact, fear, isolation, demand;
 - says "Be careful" when it sees signs of pressure or a demand;
-- fills the screen with **"Stop. Hang up now."** when a demand for money or access comes together with pressure, or when the caller clearly asks for a code, and quotes the sentence that triggered it.
+- fills the screen with **"Stop. Hang up now."** when a demand for money or access comes together with pressure, or when the caller clearly asks for a code, a password or card details, and quotes the sentence that triggered it.
 
 It is made for people who get these calls and for families who worry about them. Some phones already have built-in scam detection for calls. Sixth Digit is a web page that sits next to the phone, so it does not depend on the phone model, and it shows why it raised the alarm.
 
@@ -44,7 +44,7 @@ Sound and text never leave the browser. There is no server and no account.
 2. A speech model turns each utterance into text: Whisper large-v3-turbo on the GPU for English and Russian, GigaAM on the CPU for Kazakh.
 3. multilingual-e5-small turns the text into a vector of its meaning.
 4. Six small classifiers that I trained for this project score it: contact, fear, isolation, and a demand for a code, money or access.
-5. A rule looks at sentences that are close together. A demand for money or access alone gives only "Be careful", because honest callers talk about payments too. Together with fear or isolation it gives "Stop". A clear request for a code gives "Stop" by itself, because a code cannot be taken back.
+5. A rule looks at sentences that are close together. A demand for money or access alone gives only "Be careful", because honest callers talk about payments too. Together with fear or isolation it gives "Stop". A clear request for a code, a password or card details gives "Stop" by itself, because what you said cannot be taken back.
 
 The classifiers are logistic regressions trained on 2,038 labelled utterances from 405 synthetic calls. The app is written in TypeScript and React and runs the models with Transformers.js and ONNX Runtime Web.
 
@@ -52,7 +52,7 @@ The classifiers are logistic regressions trained on 2,038 labelled utterances fr
 
 In five-fold cross-validation on synthetic English calls, "Stop" appeared in 46 of 48 scams and, wrongly, in 10 of 64 ordinary calls. On average over eight ways to split the calls, that is 92% and 9%. In 30 of the 48 the model decided on "Stop" no later than the first demand. This is measured on text, without the time for speech recognition. Russian and Kazakh results are in the README.
 
-I also tested it on transcripts I did not write and kept out of training. "Stop" appeared in 7 of 10 conversations with phone scammers from YouTube, but only in 13 of 49 recorded robocalls. Retraining after reading other calls from the same sets did not clearly improve this.
+I also tested it on transcripts I did not write and kept out of training. "Stop" appeared in 7 of 10 conversations with phone scammers from YouTube, but only in 11 of 49 recorded robocalls. Retraining after reading other calls from the same sets did not improve this.
 
 ## Challenges
 
