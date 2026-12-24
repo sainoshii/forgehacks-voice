@@ -68,7 +68,7 @@ How you split the data can matter more than the model. I also learned to give a 
 
 ## Limits
 
-All training calls are synthetic, and all the English ones were written by an AI assistant. Outside calls were tested only as text, not as live sound. In long ordinary calls false alarms are more frequent. It can miss a scam and it can raise a false alarm, and the screen says so. It needs a computer with a recent Chrome or Edge, and the first start downloads about 680 MB of models.
+All training calls are synthetic, and all the English ones were written by an AI assistant. Outside calls were tested only as text, not as live sound. In long ordinary calls false alarms are more frequent. It can miss a scam and it can raise a false alarm, and the screen says so. Sample calls need a download of about 140 MB. Listening to a real call needs a computer with a recent Chrome or Edge and about 700 MB, or 360 MB for Kazakh. English and Russian also need WebGPU.
 
 ## What's next
 

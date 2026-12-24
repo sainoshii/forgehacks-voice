@@ -10,8 +10,8 @@ export const SPEECH_MODELS: Record<CallLanguage, SpeechModel> = { ru: "whisper",
 
 /** Всё, на что поток обязан ответить. */
 export type AnsweredRequest =
-  /** Загрузить модели, нужные для этого языка. */
-  | { type: "load"; language: CallLanguage }
+  /** Загрузить модели для микрофона на этом языке; `null` — только то, что нужно примеру, без распознавания речи. */
+  | { type: "load"; language: CallLanguage | null }
   /** Реплика с микрофона, 16 кГц моно. */
   | { type: "audio"; callId: number; language: CallLanguage; samples: Float32Array }
   /** Готовый текст: пример звонка без микрофона. */
@@ -26,8 +26,10 @@ export type WorkerResponse =
   /** Доля скачанного, от 0 до 1. */
   | { type: "progress"; loaded: number }
   | { type: "ready" }
-  /** Поток заменён новым, загруженных моделей в нём нет. */
+  /** Поток заменён новым, загруженных моделей в нём нет. Приходит раньше сообщения о самом сбое. */
   | { type: "lost" }
+  /** Модели сами загрузились заново после сбоя: для микрофона на этом языке или, если `null`, только для примера. */
+  | { type: "restored"; language: CallLanguage | null }
   /** Ответ на каждую реплику; `text: null` — речи в ней не оказалось или разговор уже стёрт. */
   | { type: "utterance"; callId: number; text: string | null; vector: number[] }
   | { type: "failed"; callId: number | null; reason: FailureReason };

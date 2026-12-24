@@ -5,7 +5,7 @@ Tells which stage a call has reached, whether to show "Stop", and what the calle
 ## How it works
 
 1. Each utterance becomes a 384-number meaning vector:
-   [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT), 118 MB, runs locally.
+   [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT), 135 MB with its tokenizer, runs locally.
 2. Six small logistic regressions score it: contact, intimidation, isolation, demand for a code, for money, for access.
    "Code" here also means other secrets: passwords, card details and questions about account balances.
 3. "Stop" appears when demand plus pressure reaches a threshold: 1.15 in Russian and English, 1.3 in Kazakh.

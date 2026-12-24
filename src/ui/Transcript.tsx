@@ -57,7 +57,7 @@ export function Transcript({ view, copy, pending, stopRef }: TranscriptProps) {
       <div className="transcript-header">
         <h2>{copy.transcript}</h2>
         <span role="status">
-          {pending && <><span className="spinner" aria-hidden="true" />{copy.recognizing}</>}
+          {pending && <><span className="spinner" aria-hidden="true" />{copy.processing}</>}
         </span>
       </div>
       <div className="scroll" ref={box} tabIndex={0} role="region" aria-label={copy.transcript}

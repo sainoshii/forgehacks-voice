@@ -85,12 +85,13 @@ it("контроль: обычные слова и порядковые оста
   expect(hideNumbers(text, "kk")).toBe(text);
 });
 
-it("C22: после гибели потока можно заново подготовить и первую модель", () => {
+// Без WebGPU поток цел, после сбоя самой загрузки он заменяется новым: проверяются оба случая
+it.each(["no-webgpu", "load"] as const)("C22: после гибели потока можно заново подготовить и первую модель — %s", (reason) => {
   const { engine, threads } = setup();
   engine.load("kk");
   threads[0].reply({ type: "ready" });
   engine.load("ru");
-  threads[0].reply({ type: "failed", callId: null, reason: "no-webgpu" });
+  threads[0].reply({ type: "failed", callId: null, reason });
   // Допустимо и сохранить уже загруженную модель в живом потоке.
   if (!threads[0].terminate.mock.calls.length) {
     expect(statusFor(engine.getState(), "kk")).toBe("ready");
@@ -331,7 +332,7 @@ it("C31: фоновая загрузка после сбоя не заполня
   engine.reset();
   engine.load("en");
   const active = threads.at(-1)!;
-  if (active.sent[0].type === "load" && active.sent[0].language === "kk") {
+  if (active.sent[0].type === "load" && active.sent[0].language !== "en") {
     active.reply({ type: "progress", loaded: 1 });
     active.reply({ type: "ready" });
   }

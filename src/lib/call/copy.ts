@@ -10,6 +10,8 @@ export interface Copy {
   tagline: string;
   howTo: string;
   privacy: string;
+  /** Заголовок над подготовкой к настоящему звонку, пока модель речи не загружена. */
+  listenLive: string;
   loadModels: string;
   downloadNote: string;
   status: Record<CallStatus, string>;
@@ -19,7 +21,11 @@ export interface Copy {
   trySample: string;
   sampleScam: string;
   sampleOrdinary: string;
-  recognizing: string;
+  /** Пока пример не готов: сколько скачается после нажатия. */
+  sampleNote: string;
+  /** Пока загружается то, что нужно примеру. */
+  loadingSample: { title: string; hint: string };
+  processing: string;
   transcript: string;
   transcriptEmpty: string;
   numbersHidden: string;
@@ -46,16 +52,19 @@ export const COPY: Record<CallLanguage, Copy> = {
     tagline: "Listens to a phone call and warns you before you give away a code or money.",
     howTo: "Put the call on speaker and place the phone next to this computer.",
     privacy: "Sound and text stay in this browser. Nothing is recorded or sent.",
+    listenLive: "Listen to a real call",
     loadModels: "Prepare",
-    downloadNote: "The first time, about 680 MB is downloaded. Later it opens from the browser's memory.",
+    downloadNote: "The first time, about 700 MB is downloaded. Later it opens from the browser's memory.",
     status: { idle: "Not ready yet", loading: "Preparing", ready: "Ready to listen", listening: "Listening", finished: "Call ended" },
     listen: "Start listening",
     stopListening: "End call",
     newCall: "New call",
-    trySample: "No phone nearby? Try a sample call",
+    trySample: "Try a sample call",
     sampleScam: "Scam call",
     sampleOrdinary: "Ordinary call",
-    recognizing: "Recognizing speech",
+    sampleNote: "The first time, about 140 MB is downloaded. The microphone isn't used.",
+    loadingSample: { title: "Preparing the sample call", hint: "It will start by itself." },
+    processing: "Processing",
     transcript: "What was said",
     transcriptEmpty: "Words will appear here once someone speaks.",
     numbersHidden: "Numbers are hidden on purpose",
@@ -89,11 +98,11 @@ export const COPY: Record<CallLanguage, Copy> = {
     errors: {
       "no-webgpu": "This browser can't run speech recognition. Open the page in a recent Chrome or Edge on a computer.",
       load: "Couldn't prepare. Check the internet connection and try again.",
-      recognition: "Part of the speech wasn't recognized. Still listening.",
+      recognition: "Part of the call couldn't be processed. Still listening.",
       microphone: "No access to the microphone. Allow it in the browser settings and try again.",
       "microphone-lost": "The microphone turned off, so the app no longer hears the call. Check it and start again.",
     },
-    recognitionFinished: "Part of the speech wasn't recognized.",
+    recognitionFinished: "Part of the call couldn't be processed.",
   },
   ru: {
     languageName: "Русский",
@@ -101,16 +110,19 @@ export const COPY: Record<CallLanguage, Copy> = {
     tagline: "Слушает телефонный разговор и предупреждает, пока вы не отдали код или деньги.",
     howTo: "Включите громкую связь и положите телефон рядом с компьютером.",
     privacy: "Звук и текст остаются в этом браузере. Ничего не записывается и не отправляется.",
+    listenLive: "Слушать настоящий звонок",
     loadModels: "Подготовить",
-    downloadNote: "В первый раз скачается около 680 МБ. Потом всё откроется из памяти браузера.",
+    downloadNote: "В первый раз скачается около 700 МБ. Потом всё откроется из памяти браузера.",
     status: { idle: "Ещё не готово", loading: "Подготовка", ready: "Можно слушать", listening: "Слушаю", finished: "Звонок окончен" },
     listen: "Начать слушать",
     stopListening: "Завершить",
     newCall: "Новый звонок",
-    trySample: "Нет телефона под рукой? Посмотрите пример",
+    trySample: "Посмотрите пример звонка",
     sampleScam: "Звонок мошенника",
     sampleOrdinary: "Обычный звонок",
-    recognizing: "Распознаю речь",
+    sampleNote: "В первый раз скачается около 140 МБ. Микрофон не нужен.",
+    loadingSample: { title: "Готовлю пример звонка", hint: "Он начнётся сам." },
+    processing: "Разбираю",
     transcript: "Что было сказано",
     transcriptEmpty: "Здесь появятся слова, когда кто-нибудь заговорит.",
     numbersHidden: "Числа скрыты намеренно",
@@ -144,11 +156,11 @@ export const COPY: Record<CallLanguage, Copy> = {
     errors: {
       "no-webgpu": "Этот браузер не умеет распознавать речь. Откройте страницу в свежем Chrome или Edge на компьютере.",
       load: "Не получилось подготовиться. Проверьте интернет и попробуйте ещё раз.",
-      recognition: "Часть речи не распозналась. Продолжаю слушать.",
+      recognition: "Часть разговора не удалось обработать. Продолжаю слушать.",
       microphone: "Нет доступа к микрофону. Разрешите его в настройках браузера и попробуйте снова.",
       "microphone-lost": "Микрофон отключился, приложение больше не слышит разговор. Проверьте его и начните заново.",
     },
-    recognitionFinished: "Часть речи не распозналась.",
+    recognitionFinished: "Часть разговора не удалось обработать.",
   },
   kk: {
     languageName: "Қазақша",
@@ -156,16 +168,19 @@ export const COPY: Record<CallLanguage, Copy> = {
     tagline: "Телефон әңгімесін тыңдап, кодты не ақшаны бермей тұрғанда ескертеді.",
     howTo: "Дауыс зорайтқышты қосып, телефонды компьютердің жанына қойыңыз.",
     privacy: "Дыбыс пен мәтін осы браузерде қалады. Ештеңе жазылмайды және жіберілмейді.",
+    listenLive: "Нағыз қоңырауды тыңдау",
     loadModels: "Дайындау",
-    downloadNote: "Алғаш рет шамамен 340 МБ жүктеледі. Кейін браузер жадынан ашылады.",
+    downloadNote: "Алғаш рет шамамен 360 МБ жүктеледі. Кейін браузер жадынан ашылады.",
     status: { idle: "Әлі дайын емес", loading: "Дайындалып жатыр", ready: "Тыңдауға дайын", listening: "Тыңдап тұр", finished: "Қоңырау аяқталды" },
     listen: "Тыңдауды бастау",
     stopListening: "Аяқтау",
     newCall: "Жаңа қоңырау",
-    trySample: "Қасыңызда телефон жоқ па? Мысалды көріңіз",
+    trySample: "Қоңыраудың мысалын көріңіз",
     sampleScam: "Алаяқтың қоңырауы",
     sampleOrdinary: "Кәдімгі қоңырау",
-    recognizing: "Сөз танылып жатыр",
+    sampleNote: "Алғаш рет шамамен 140 МБ жүктеледі. Микрофон қажет емес.",
+    loadingSample: { title: "Мысал дайындалып жатыр", hint: "Ол өзі басталады." },
+    processing: "Өңделіп жатыр",
     transcript: "Не айтылды",
     transcriptEmpty: "Біреу сөйлегенде, сөздер осында шығады.",
     numbersHidden: "Сандар әдейі жасырылған",
@@ -199,10 +214,10 @@ export const COPY: Record<CallLanguage, Copy> = {
     errors: {
       "no-webgpu": "Бұл браузер сөзді тани алмайды. Бетті компьютердегі жаңа Chrome немесе Edge арқылы ашыңыз.",
       load: "Дайындау мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.",
-      recognition: "Сөздің бір бөлігі танылмады. Тыңдау жалғасып жатыр.",
+      recognition: "Әңгіменің бір бөлігін өңдеу мүмкін болмады. Тыңдау жалғасып жатыр.",
       microphone: "Микрофонға рұқсат жоқ. Браузер баптауларында рұқсат беріп, қайталап көріңіз.",
       "microphone-lost": "Микрофон өшіп қалды, қосымша әңгімені енді естімейді. Микрофонды тексеріп, қайта бастаңыз.",
     },
-    recognitionFinished: "Сөздің бір бөлігі танылмады.",
+    recognitionFinished: "Әңгіменің бір бөлігін өңдеу мүмкін болмады.",
   },
 };

@@ -140,7 +140,8 @@ it("C40: при отказе восстановления модели пере�
   engine.startSample("kk", ["А"]);
   engine.stop();
   first.reply({ type: "failed", reason: "recognition", callId: 1 });
-  expect(threads[1].sent[0]).toEqual({ type: "load", language: "kk" });
+  // После сбоя в примере возвращается только то, что нужно примеру
+  expect(threads[1].sent[0]).toEqual({ type: "load", language: null });
   threads[1].reply({ type: "failed", reason: "load", callId: null });
   engine.reset();
   expect.soft(statusFor(engine.getState(), "kk")).toBe("idle");

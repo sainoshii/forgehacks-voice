@@ -1,56 +1,96 @@
 import { COPY } from "@/lib/call/copy";
-import { errorFor, isLoadingFor, statusFor } from "@/lib/call/engine";
+import { errorFor, isLoadingFor, isLoadingSample, statusFor } from "@/lib/call/engine";
 import { SAMPLE_CALLS } from "@/lib/call/samples";
 import type { ScreenProps } from "./CallScreen";
 import { CallError, Icon } from "./Icon";
 
-export function Setup({ state, engine, language }: ScreenProps) {
+const devices = <img className="devices" src="./speakerphone.svg" width="640" height="540" alt="" />;
+
+function Loading({ state, language }: ScreenProps) {
   const copy = COPY[language];
-  const samples = SAMPLE_CALLS[language];
-  const { progress } = state;
-  const error = errorFor(state, language);
-  const status = statusFor(state, language);
+  const sample = isLoadingSample(state);
+  const title = sample ? copy.loadingSample.title : copy.status.loading;
+  const showSize = sample || isLoadingFor(state, language);
 
   return (
-    <div className="setup">
+    <div className={sample ? "setup preparing-sample" : "setup"}>
       <div>
-        <h1>{status === "idle" ? copy.tagline : copy.status[status]}</h1>
-        <p className="instruction">{copy.howTo}</p>
-        {error && <CallError message={copy.errors[error]} />}
-        {status === "ready" ? (
-          <>
-            <button className="primary" onClick={() => void engine.startMicrophone(language)}>
-              <Icon name="mic" />{copy.listen}
-            </button>
-            <div className="samples">
-              <h2>{copy.trySample}</h2>
-              <div>
-                <button onClick={() => engine.startSample(language, samples.scam)}>
-                  <Icon name="play" />{copy.sampleScam}
-                </button>
-                <button onClick={() => engine.startSample(language, samples.ordinary)}>
-                  <Icon name="play" />{copy.sampleOrdinary}
-                </button>
-              </div>
-            </div>
-          </>
-        ) : (
-          <>
-            {status === "loading" ? (
-              <div className="loading" aria-busy="true">
-                <progress max={1} value={progress} aria-label={copy.status.loading} />
-                <span className="spinner" aria-hidden="true" />
-              </div>
-            ) : (
-              <button className="primary" onClick={() => engine.load(language)} aria-describedby="download">
-                <Icon name="download" />{copy.loadModels}
-              </button>
-            )}
-            {(status !== "loading" || isLoadingFor(state, language)) && <p id="download">{copy.downloadNote}</p>}
-          </>
-        )}
+        <h1>{title}</h1>
+        <p className="instruction">{sample ? copy.loadingSample.hint : copy.howTo}</p>
+        <div className="loading" aria-busy="true">
+          <progress max={1} value={state.progress} aria-label={title} />
+          <span className="spinner" aria-hidden="true" />
+        </div>
+        {showSize && <p className="download-note">{sample ? copy.sampleNote : copy.downloadNote}</p>}
       </div>
-      <img className="devices" src="./speakerphone.svg" width="640" height="540" alt="" />
+      {!sample && devices}
+    </div>
+  );
+}
+
+export function Setup(props: ScreenProps) {
+  const { state, engine, language } = props;
+  const copy = COPY[language];
+  const error = errorFor(state, language);
+  const status = statusFor(state, language);
+  if (status === "loading") return <Loading {...props} />;
+
+  const sampleError = error === "load" && state.loadedFor === null;
+  const alert = error && <CallError message={copy.errors[error]} />;
+  const calls = SAMPLE_CALLS[language];
+  const noteId = state.isSampleReady ? undefined : "sample-download";
+  const samples = (
+    <section className="samples" aria-labelledby="sample-title">
+      <h2 id="sample-title">{copy.trySample}</h2>
+      {sampleError && alert}
+      <div>
+        <button className={status === "idle" ? "primary" : undefined} aria-describedby={noteId}
+          onClick={() => engine.startSample(language, calls.scam)}>
+          <Icon name="play" />{copy.sampleScam}
+        </button>
+        <button aria-describedby={noteId} onClick={() => engine.startSample(language, calls.ordinary)}>
+          <Icon name="play" />{copy.sampleOrdinary}
+        </button>
+      </div>
+      {noteId && <p className="download-note" id={noteId}>{copy.sampleNote}</p>}
+    </section>
+  );
+
+  if (status === "ready") {
+    return (
+      <div className="setup">
+        <div>
+          <h1>{copy.status.ready}</h1>
+          <p className="instruction">{copy.howTo}</p>
+          {alert}
+          <button className="primary listen" onClick={() => void engine.startMicrophone(language)}>
+            <Icon name="mic" />{copy.listen}
+          </button>
+          {samples}
+        </div>
+        {devices}
+      </div>
+    );
+  }
+
+  return (
+    <div className="setup idle">
+      <div>
+        <h1>{copy.tagline}</h1>
+        {samples}
+        <section className="live" aria-labelledby="live-title">
+          <h2 id="live-title">{copy.listenLive}</h2>
+          <p className="instruction">{copy.howTo}</p>
+          {!sampleError && alert}
+          <div>
+            <button onClick={() => engine.load(language)} aria-describedby="download">
+              <Icon name="download" />{copy.loadModels}
+            </button>
+            <p className="download-note" id="download">{copy.downloadNote}</p>
+          </div>
+        </section>
+      </div>
+      {devices}
     </div>
   );
 }

@@ -3,7 +3,7 @@
  *
  * Transformers.js ставит запуски модели в одну цепочку промисов: после первой ошибки все следующие отклоняются
  * с той же ошибкой, и новая модель в том же потоке не помогает. Приложение молча перестало бы слышать звонок.
- * Поэтому после любого сбоя поток заменяется новым, а реплики без ответа отправляются в него заново.
+ * Поэтому после любого сбоя модели поток заменяется новым, а реплики без ответа отправляются в него заново.
  * Зависший поток считается упавшим: молчать дольше отведённого времени он не может.
  */
 import type { AnsweredRequest, WorkerRequest, WorkerResponse } from "./messages";
@@ -26,7 +26,7 @@ export const ANSWER_SILENCE_MS = 60_000;
 
 interface Sent {
   request: AnsweredRequest;
-  /** Ответ экрану не нужен: загрузка про запас после сбоя или реплика из стёртого разговора. */
+  /** Экран этого не просил или уже не ждёт: загрузка про запас после сбоя или реплика из стёртого разговора. */
   isSilent: boolean;
   /** Поток на ней уже падал, третьей попытки не будет. */
   isRetry: boolean;
@@ -93,6 +93,7 @@ export function createRestartingWorker(createThread: () => WorkerThread): CallWo
       clearTimeout(watchdog);
       thread?.terminate();
       thread = null;
+      forward({ type: "lost" });
       if (!sent.isRetry) return post({ ...sent, isRetry: true });
     }
     if (!sent.isSilent) forward(failureOf(sent.request));
@@ -113,17 +114,21 @@ export function createRestartingWorker(createThread: () => WorkerThread): CallWo
   }
 
   function receive(data: WorkerResponse): void {
-    if (data.type === "failed") return replace(data);
+    // Наличие WebGPU проверяется до моделей: без него поток цел, и загруженное раньше в нём осталось
+    if (data.type === "failed" && data.reason !== "no-webgpu") return replace(data);
     if (data.type === "progress") {
       watch();
       // Загрузка про запас экрану не видна
       return unanswered[0]?.isSilent ? undefined : forward(data);
     }
-    isWarm = true;
+    if (data.type !== "failed") isWarm = true;
     const [answered, ...rest] = unanswered;
     unanswered = rest;
     watch();
-    if (answered && !answered.isSilent) forward(data);
+    if (!answered) return;
+    const { request, isSilent } = answered;
+    if (!isSilent) return forward(data);
+    if (data.type === "ready" && request.type === "load") forward({ type: "restored", language: request.language });
   }
 
   /** `failure: null` — поток упал или завис, не ответив. */
@@ -133,23 +138,24 @@ export function createRestartingWorker(createThread: () => WorkerThread): CallWo
     thread = null;
     const [failed, ...rest] = unanswered;
     unanswered = [];
-    if (!failed) return forward({ type: "lost" });
+    forward({ type: "lost" });
+    if (!failed) return;
 
     const { request, isSilent, isRetry } = failed;
     const wanted = rest.filter((sent) => !sent.isSilent);
     const isLoad = request.type === "load";
     if (!failure && !isLoad && !isSilent && !isRetry) {
       // Поток мог упасть не из-за этой реплики, а в ней может быть «Стоп»
-      forward({ type: "lost" });
       return [{ ...failed, isRetry: true }, ...wanted].forEach(post);
     }
     wanted.forEach(post);
-    // Модели загружаются заранее, чтобы следующая реплика не ждала; неудачная такая загрузка не повторяется сама
+    // Модели загружаются заранее, чтобы следующая реплика не ждала; неудачная такая загрузка не повторяется сама.
+    // После сбоя в примере модель речи не возвращается: это сотни мегабайт, а примеру она не нужна
     if (!isLoad && wanted.length === 0) {
-      post({ request: { type: "load", language: request.language }, isSilent: true, isRetry: false });
+      const language = request.type === "audio" ? request.language : null;
+      post({ request: { type: "load", language }, isSilent: true, isRetry: false });
     }
-    if (isSilent) return isLoad ? forward({ type: "lost" }) : undefined;
-    forward(failure ?? failureOf(request));
+    if (!isSilent) forward(failure ?? failureOf(request));
   }
 
   return worker;

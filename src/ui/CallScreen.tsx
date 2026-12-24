@@ -1,5 +1,5 @@
 import { COPY } from "@/lib/call/copy";
-import { statusFor, type CallEngine, type CallState } from "@/lib/call/engine";
+import { isLoadingSample, statusFor, type CallEngine, type CallState } from "@/lib/call/engine";
 import { CALL_LANGUAGES, type CallLanguage } from "@/lib/call/messages";
 import { Conversation } from "./Conversation";
 import { Icon } from "./Icon";
@@ -17,6 +17,7 @@ export interface ScreenProps {
 export function CallScreen({ state, engine, language, onLanguageChange }: ScreenProps) {
   const copy = COPY[language];
   const inCall = state.status === "listening" || state.status === "finished";
+  const loadingSample = isLoadingSample(state);
 
   return (
     <div className="screen" lang={language}>
@@ -31,7 +32,7 @@ export function CallScreen({ state, engine, language, onLanguageChange }: Screen
           <select
             aria-label={copy.languageLabel}
             value={language}
-            disabled={state.status === "listening" || !onLanguageChange}
+            disabled={state.status === "listening" || loadingSample || !onLanguageChange}
             onChange={(event) => onLanguageChange?.(event.target.value as CallLanguage)}
           >
             {CALL_LANGUAGES.map((code) => (
@@ -41,7 +42,9 @@ export function CallScreen({ state, engine, language, onLanguageChange }: Screen
           <Icon name="down" />
         </div>
       </header>
-      <div className="sr-only" role="status" aria-atomic="true">{copy.status[statusFor(state, language)]}</div>
+      <div className="sr-only" role="status" aria-atomic="true">
+        {loadingSample ? copy.loadingSample.title : copy.status[statusFor(state, language)]}
+      </div>
       <main>
         {inCall ? (
           <Conversation state={state} engine={engine} copy={copy} />

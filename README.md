@@ -10,7 +10,8 @@ Built for ForgeHacks December 2026, track **AI + Cybersecurity**.
 
 ## Try it
 
-You need Node.js 22.12+, 24 or 26+, and a recent Chrome or Edge on a computer with WebGPU.
+You need Node.js 22.12+, 24 or 26+, and a recent Chrome or Edge on a computer. Listening to English or Russian calls
+also needs WebGPU; the sample calls do not.
 
 ```bash
 npm install
@@ -18,12 +19,14 @@ npm run dev
 ```
 
 1. Open <http://localhost:5180> and choose **English**.
-2. Press **Prepare**. The first time it downloads about 680 MB of models; the browser keeps them for later.
-3. Press **Scam call**. "Be careful" appears after about 16 seconds and "Stop" after about 32.
-4. Press **Show the call**, then **New call** and **Ordinary call** to see a call that should not raise an alarm.
+2. Press **Scam call**. The first time it downloads about 140 MB; the browser keeps it for later. Then the call starts
+   by itself: "Be careful" appears after about 16 seconds and "Stop" after about 32.
+3. Press **Show the call**. The call ends after about 40 seconds. Then press **New call** and **Ordinary call** to see
+   a call that should not raise an alarm.
 
-Sample calls are fed in as text, so they show everything except speech recognition. To test that too, press **Start
-listening** and talk, or play a call from a phone on speaker.
+Sample calls are fed in as text, so they show everything except speech recognition. To test that too, wait for the call
+to end, press **New call** and **Prepare**, which downloads about 570 MB more, then **Start listening**. Talk, or play a
+call from a phone on speaker.
 
 ## What you see
 
@@ -134,7 +137,7 @@ screen. Qalqan's trained weights and its held-out test sets are not included.
 ```bash
 npm run check          # lint, types and tests
 npm run build          # static site in dist/
-npm run stages:train   # retrain and re-check the stage model, downloads 118 MB once
+npm run stages:train   # retrain and re-check the stage model, downloads 135 MB once
 ```
 
 | Path | Contents |

@@ -31,9 +31,9 @@ const WHISPER = "onnx-community/whisper-large-v3-turbo";
 const WHISPER_LANGUAGES: Partial<Record<CallLanguage, string>> = { ru: "russian", en: "english" };
 /** Реплика не длиннее 10 секунд; предел обрывает зацикливание распознавания на шуме. */
 const MAX_TOKENS = 160;
-/** Размеры моделей для полосы загрузки. */
-const SPEECH_BYTES: Record<SpeechModel, number> = { whisper: 563e6, gigaam: GIGAAM_BYTES };
-const EMBEDDER_BYTES = 118e6;
+/** Размеры моделей вместе со словарями, для полосы загрузки. */
+const SPEECH_BYTES: Record<SpeechModel, number> = { whisper: 566e6, gigaam: GIGAAM_BYTES };
+const EMBEDDER_BYTES = 135e6;
 
 type Recognize = (samples: Float32Array, language: CallLanguage) => Promise<string>;
 /** Пока байты идут, поток не должен казаться зависшим, даже если целый процент набирается минутами. */
@@ -100,18 +100,33 @@ const SPEECH_LOADERS: Record<SpeechModel, (onBytes: OnBytes) => Promise<Recogniz
 let embedder: Embed | null = null;
 const recognizers = new Map<SpeechModel, Recognize>();
 
-/** Каждая модель загружается один раз. Запросы идут по очереди, поэтому двух загрузок сразу не бывает. */
-async function loadModels(language: CallLanguage): Promise<{ recognize: Recognize; embed: Embed }> {
+// Каждая модель загружается один раз. Запросы идут по очереди, поэтому двух загрузок сразу не бывает
+
+/** Модель смысла: примеру хватает её одной. */
+async function loadMeaning(onBytes = progressReporter(EMBEDDER_BYTES)): Promise<Embed> {
+  embedder ??= await loadEmbedder("wasm", fromLibrary(onBytes));
+  return embedder;
+}
+
+/** Всё, что нужно микрофону: модель смысла и распознавание речи. */
+async function loadSpeech(language: CallLanguage): Promise<Recognize> {
   const name = SPEECH_MODELS[language];
   const loaded = recognizers.get(name);
-  if (loaded && embedder) return { recognize: loaded, embed: embedder };
+  if (loaded && embedder) return loaded;
 
   if (name === "whisper") await requireGpu();
   const onBytes = progressReporter((loaded ? 0 : SPEECH_BYTES[name]) + (embedder ? 0 : EMBEDDER_BYTES));
-  embedder ??= await loadEmbedder("wasm", fromLibrary(onBytes));
+  await loadMeaning(onBytes);
   const recognize = loaded ?? (await SPEECH_LOADERS[name](onBytes));
   recognizers.set(name, recognize);
-  return { recognize, embed: embedder };
+  return recognize;
+}
+
+/** Готовит модели и возвращает способ получить текст реплики: пример приходит текстом, звук нужно распознать. */
+async function readerOf(request: Exclude<AnsweredRequest, { type: "load" }>): Promise<() => string | Promise<string>> {
+  if (request.type === "text") return () => request.text;
+  const recognize = await loadSpeech(request.language);
+  return () => recognize(request.samples, request.language);
 }
 
 /** Растёт с каждым стёртым разговором: реплики, пришедшие раньше, уже не распознаются. */
@@ -119,7 +134,7 @@ let conversation = 0;
 
 async function handle(request: AnsweredRequest, askedIn: number): Promise<void> {
   if (request.type === "load") {
-    await loadModels(request.language);
+    await (request.language === null ? loadMeaning() : loadSpeech(request.language));
     return send({ type: "ready" });
   }
   const { callId } = request;
@@ -128,9 +143,10 @@ async function handle(request: AnsweredRequest, askedIn: number): Promise<void> 
   await new Promise((resolve) => setTimeout(resolve));
   const isForgotten = () => askedIn !== conversation;
   if (isForgotten()) return skip();
-  const { recognize, embed } = await loadModels(request.language);
+  const read = await readerOf(request);
+  const embed = await loadMeaning();
   if (isForgotten()) return skip();
-  const text = request.type === "text" ? request.text : await recognize(request.samples, request.language);
+  const text = await read();
   if (isForgotten() || isNoisePhrase(text)) return skip();
   const vector = await embed(text);
   if (isForgotten()) return skip();

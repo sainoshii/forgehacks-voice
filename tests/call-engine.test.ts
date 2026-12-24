@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { SAMPLE_LINE_MS, createCallEngine, statusFor, type EngineParts } from "@/lib/call/engine";
+import { SAMPLE_LINE_MS, createCallEngine, errorFor, isLoadingFor, isLoadingSample, statusFor, type EngineParts } from "@/lib/call/engine";
 import type { WorkerRequest, WorkerResponse } from "@/lib/call/messages";
 import { isNoisePhrase } from "@/lib/call/noise-phrases";
 import type { StageModel } from "@/lib/stages/model";
@@ -55,8 +55,9 @@ describe("ход звонка", () => {
     expect(sent).toHaveLength(1);
     engine.load("kk");
     expect(sent.at(-1)).toEqual({ type: "load", language: "kk" });
-    answer({ type: "failed", callId: null, reason: "load" });
     // Поток после сбоя новый, прежней модели в нём нет
+    answer({ type: "lost" });
+    answer({ type: "failed", callId: null, reason: "load" });
     expect(engine.getState()).toMatchObject({ status: "idle", readyFor: [], error: "load" });
     engine.load("kk");
     answer({ type: "ready" });
@@ -148,6 +149,118 @@ describe("ход звонка", () => {
     slow.engine.stop();
     await opening;
     expect(close).toHaveBeenCalledOnce();
+  });
+});
+
+describe("пример без модели речи", () => {
+  it("загружает только модель смысла и потом начинается сам", () => {
+    const { engine, sent, answer } = setup();
+    engine.startSample("en", ["Hello", "Yes"]);
+    expect(sent).toEqual([{ type: "load", language: null }]);
+    expect(engine.getState()).toMatchObject({ status: "loading", isSampleReady: false });
+    expect(isLoadingSample(engine.getState())).toBe(true);
+    expect(isLoadingFor(engine.getState(), "en")).toBe(false);
+    answer({ type: "ready" });
+    expect(engine.getState()).toMatchObject({ status: "listening", isSampleReady: true });
+    expect(sent.at(-1)).toMatchObject({ type: "text", language: "en", text: "Hello" });
+  });
+
+  it("повторное нажатие во время загрузки ничего не меняет", () => {
+    const { engine, sent, answer } = setup();
+    engine.startSample("en", ["Hello"]);
+    engine.startSample("en", ["Another"]);
+    expect(sent).toHaveLength(1);
+    answer({ type: "ready" });
+    expect(sent.at(-1)).toMatchObject({ type: "text", text: "Hello" });
+  });
+
+  it("следующий пример на любом языке начинается без загрузки", () => {
+    const { engine, sent, answer } = setup();
+    engine.startSample("en", ["Hello"]);
+    answer({ type: "ready" });
+    engine.reset();
+    engine.startSample("kk", ["Алло"]);
+    expect(sent.at(-1)).toMatchObject({ type: "text", language: "kk", text: "Алло" });
+    expect(sent.filter(({ type }) => type === "load")).toHaveLength(1);
+  });
+
+  it("микрофону после примера всё ещё нужна подготовка", () => {
+    const { engine, sent, answer } = setup();
+    engine.startSample("en", ["Hello"]);
+    answer({ type: "ready" });
+    answer({ type: "utterance", callId: 1, text: "Hello", vector: VECTOR });
+    engine.reset();
+    expect(statusFor(engine.getState(), "en")).toBe("idle");
+    engine.load("en");
+    expect(sent.at(-1)).toEqual({ type: "load", language: "en" });
+    answer({ type: "ready" });
+    expect(["ru", "en", "kk"].map((l) => statusFor(engine.getState(), l as "ru"))).toEqual(["ready", "ready", "idle"]);
+  });
+
+  it("не загрузилось: ошибка видна на любом языке, а пример не начинается сам после другой загрузки", () => {
+    const { engine, sent, answer } = setup();
+    engine.startSample("en", ["Hello"]);
+    answer({ type: "failed", callId: null, reason: "load" });
+    expect(engine.getState()).toMatchObject({ status: "idle", isSampleReady: false });
+    expect(errorFor(engine.getState(), "kk")).toBe("load");
+    engine.load("en");
+    answer({ type: "ready" });
+    expect(engine.getState()).toMatchObject({ status: "ready", isSampleReady: true });
+    expect(sent.at(-1)).toEqual({ type: "load", language: "en" });
+  });
+
+  it("поток заменён без моделей: пример снова начинается с загрузки", () => {
+    const { engine, sent, answer, ready } = setup();
+    ready();
+    answer({ type: "lost" });
+    engine.startSample("en", ["Hello"]);
+    expect(sent.at(-1)).toEqual({ type: "load", language: null });
+  });
+
+  it("после замены потока готово только то, что снова загрузилось", () => {
+    const { engine, answer, ready } = setup();
+    ready();
+    engine.startSample("en", ["Hello"]);
+    answer({ type: "lost" });
+    answer({ type: "failed", callId: 1, reason: "recognition" });
+    engine.reset();
+    expect(engine.getState()).toMatchObject({ readyFor: [], isSampleReady: false });
+    answer({ type: "restored", language: null });
+    expect(engine.getState()).toMatchObject({ readyFor: [], isSampleReady: true });
+    answer({ type: "restored", language: "en" });
+    expect(["ru", "en", "kk"].map((l) => statusFor(engine.getState(), l as "ru"))).toEqual(["ready", "ready", "idle"]);
+  });
+
+  it("микрофон после примера: поток заменён, и даже реплика без речи возвращает готовность", async () => {
+    const { engine, sent, answer, ready } = setup(async (onAudio) => {
+      onAudio(new Float32Array(16_000).fill(0.2));
+      return () => {};
+    });
+    engine.startSample("en", ["Hello"]);
+    answer({ type: "ready" });
+    engine.reset();
+    ready();
+    await engine.startMicrophone("en");
+    engine.stop();
+    expect(sent.at(-1)).toMatchObject({ type: "audio", callId: 3 });
+    answer({ type: "lost" });
+    answer({ type: "utterance", callId: 3, text: null, vector: [] });
+    engine.reset();
+    expect(statusFor(engine.getState(), "en")).toBe("ready");
+  });
+
+  it("пример, выбранный во время восстановления, ждёт своей загрузки и начинается один раз", () => {
+    const { engine, sent, answer, ready } = setup();
+    ready();
+    engine.startSample("en", ["Hello"]);
+    answer({ type: "lost" });
+    answer({ type: "failed", callId: 1, reason: "recognition" });
+    engine.reset();
+    engine.startSample("en", ["Again"]);
+    answer({ type: "restored", language: null });
+    expect(isLoadingSample(engine.getState())).toBe(true);
+    answer({ type: "ready" });
+    expect(sent.filter(({ type }) => type === "text").map((m) => "text" in m && m.text)).toEqual(["Hello", "Again"]);
   });
 });
 

@@ -20,10 +20,15 @@ export type CallError = FailureReason | "microphone" | "microphone-lost";
 
 export interface CallState {
   status: CallStatus;
-  /** Языки, для которых модели уже загружены: казахскому нужна своя. */
+  /** Языки, на которых можно слушать микрофон: казахскому нужна своя модель речи. */
   readyFor: readonly CallLanguage[];
-  /** Для какого языка модель загружалась последней: к нему относятся полоса загрузки и ошибка загрузки. */
-  loadedFor: CallLanguage;
+  /** Пример начнётся сразу. Иначе `startSample` сначала загрузит то, что нужно примеру, а это впятеро меньше. */
+  isSampleReady: boolean;
+  /**
+   * Что загружалось последним: модели для микрофона на этом языке или, если `null`, только то, что нужно примеру.
+   * К этому относятся полоса загрузки и ошибка загрузки.
+   */
+  loadedFor: CallLanguage | null;
   /** Доля загруженного, от 0 до 1. */
   progress: number;
   /** Сколько реплик ещё распознаётся. */
@@ -37,6 +42,7 @@ export interface CallEngine {
   subscribe(listener: () => void): () => void;
   load(language: CallLanguage): void;
   startMicrophone(language: CallLanguage): Promise<void>;
+  /** Если пример ещё не готов, загрузит нужное и начнёт его сам. */
   startSample(language: CallLanguage, lines: readonly string[]): void;
   stop(): void;
   /** Стереть разговор из памяти и вернуться к началу. */
@@ -67,11 +73,21 @@ const isSameModel = (a: CallLanguage, b: CallLanguage) => SPEECH_MODELS[a] === S
 
 /** Идёт загрузка модели для этого языка, а не другой. */
 export const isLoadingFor = ({ status, loadedFor }: CallState, language: CallLanguage) =>
-  status === "loading" && isSameModel(loadedFor, language);
+  status === "loading" && loadedFor !== null && isSameModel(loadedFor, language);
 
-/** Whisper без WebGPU не работает, а казахскому WebGPU не нужен: чужая ошибка загрузки не показывается. */
-export const errorFor = ({ error, loadedFor }: CallState, language: CallLanguage): CallError | null =>
-  (error === "load" || error === "no-webgpu") && !isSameModel(loadedFor, language) ? null : error;
+/** Идёт загрузка для примера: он уже выбран и начнётся сам, поэтому язык менять поздно. */
+export const isLoadingSample = ({ status, loadedFor }: CallState) => status === "loading" && loadedFor === null;
+
+/**
+ * Ошибка загрузки видна, пока она касается этого языка и нужное так и не загрузилось.
+ * Whisper без WebGPU не работает, а казахскому WebGPU не нужен, поэтому чужая ошибка не показывается.
+ */
+export const errorFor = (state: CallState, language: CallLanguage): CallError | null => {
+  const { error, loadedFor, readyFor, isSampleReady } = state;
+  if (error !== "load" && error !== "no-webgpu") return error;
+  const isOutdated = loadedFor === null ? isSampleReady : !isSameModel(loadedFor, language) || readyFor.includes(language);
+  return isOutdated ? null : error;
+};
 
 /** Пауза между репликами примера, чтобы его можно было читать. */
 export const SAMPLE_LINE_MS = 4000;
@@ -79,8 +95,14 @@ export const SAMPLE_LINE_MS = 4000;
 export function createCallEngine({ model, worker, openMicrophone }: EngineParts): CallEngine {
   let call: Call = newCall("en");
   let callId = 0;
+  /** Реплики примера приходят текстом: по ответу на них нельзя судить, загружена ли модель речи. */
+  let isSample = false;
+  /** Пример, который начнётся, как только загрузится нужное ему. */
+  let playSample: (() => void) | null = null;
   let source = NO_SOURCE;
-  let state: CallState = { status: "idle", readyFor: [], loadedFor: "en", progress: 0, pending: 0, view: viewCall(model, call), error: null };
+  let state: CallState = {
+    status: "idle", readyFor: [], isSampleReady: false, loadedFor: "en", progress: 0, pending: 0, view: viewCall(model, call), error: null,
+  };
   const listeners = new Set<() => void>();
 
   function update(change: Partial<CallState>): void {
@@ -89,12 +111,23 @@ export function createCallEngine({ model, worker, openMicrophone }: EngineParts)
   }
 
   const isListening = () => state.status === "listening";
+  /** Поток подтвердил, что загружено всё для микрофона на этом языке или, если `null`, только для примера. */
+  const loadedWith = (language: CallLanguage | null) => ({
+    readyFor: CALL_LANGUAGES.filter((l) => state.readyFor.includes(l) || (language !== null && isSameModel(l, language))),
+    isSampleReady: true,
+  });
+
+  function startLoading(language: CallLanguage | null): void {
+    update({ status: "loading", loadedFor: language, progress: 0, error: null });
+    worker.postMessage({ type: "load", language });
+  }
 
   function beginCall(language: CallLanguage): number {
     source.close();
     source = NO_SOURCE;
     if (state.pending > 0) worker.postMessage({ type: "forget" });
     call = newCall(language);
+    isSample = false;
     callId += 1;
     update({ status: "listening", pending: 0, view: viewCall(model, call), error: null });
     return callId;
@@ -108,34 +141,39 @@ export function createCallEngine({ model, worker, openMicrophone }: EngineParts)
   worker.onmessage = ({ data }) => {
     if (data.type === "progress") return update({ progress: Math.max(state.progress, data.loaded) });
     if (data.type === "ready") {
-      const isReady = (l: CallLanguage) => state.readyFor.includes(l) || isSameModel(l, state.loadedFor);
-      return update({ status: "ready", readyFor: CALL_LANGUAGES.filter(isReady), progress: 1, error: null });
+      const play = playSample;
+      playSample = null;
+      // Выбранный пример начинается сразу, поэтому «готово» перед ним не появляется
+      update({ ...loadedWith(state.loadedFor), status: play ? "loading" : "ready", progress: 1, error: null });
+      return play?.();
     }
-    if (data.type === "lost") return update({ readyFor: [] });
+    // Прежние модели пропали вместе с потоком: из памяти браузера они загрузятся за секунды
+    if (data.type === "lost") return update({ readyFor: [], isSampleReady: false });
+    if (data.type === "restored") {
+      return update({ ...loadedWith(data.language), status: state.status === "idle" ? "ready" : state.status });
+    }
     if (data.type === "failed" && data.callId === null) {
-      // После сбоя поток заменён, и прежних моделей в нём нет: из памяти браузера они загрузятся за секунды
-      return update({ status: "idle", readyFor: [], progress: 0, error: data.reason });
+      playSample = null;
+      // Если поток уцелел, загруженное раньше в нём осталось
+      return update({ status: state.isSampleReady ? "ready" : "idle", progress: 0, error: data.reason });
     }
     if (data.callId !== callId) return; // ответ по уже стёртому разговору
 
     const pending = Math.max(0, state.pending - 1);
     // Об отключённом микрофоне нужно знать, даже если последние реплики распознались
     const withError = (error: CallError | null) => (state.error === "microphone-lost" ? state.error : error);
-    if (data.type === "failed") {
-      const readyFor = state.readyFor.filter((l) => isSameModel(l, call.language)); // остальное пропало вместе с потоком
-      return update({ pending, readyFor, error: withError(data.reason) });
-    }
-    // Раз поток ответил на реплику, модели её языка в нём загружены
-    const readyFor = CALL_LANGUAGES.filter((l) => state.readyFor.includes(l) || isSameModel(l, call.language));
-    if (data.text === null) return update({ pending, readyFor });
+    if (data.type === "failed") return update({ pending, error: withError(data.reason) });
+    // Раз поток ответил на реплику, нужные ей модели в нём загружены
+    const loaded = loadedWith(isSample ? null : call.language);
+    if (data.text === null) return update({ ...loaded, pending });
     try {
       const next = addUtterance(call, data.text, data.vector);
       const view = viewCall(model, next);
       call = next; // только после оценки: негодная реплика не должна испортить весь разговор
-      update({ pending, readyFor, view, error: withError(null) });
+      update({ ...loaded, pending, view, error: withError(null) });
     } catch (error) {
       console.error(error);
-      update({ pending, error: withError("recognition") }); // прежний уровень тревоги остаётся на экране
+      update({ ...loaded, pending, error: withError("recognition") }); // прежний уровень тревоги остаётся на экране
     }
   };
 
@@ -146,9 +184,7 @@ export function createCallEngine({ model, worker, openMicrophone }: EngineParts)
       return () => listeners.delete(listener);
     },
     load(language) {
-      if (statusFor(state, language) !== "idle") return;
-      update({ status: "loading", loadedFor: language, progress: 0, error: null });
-      worker.postMessage({ type: "load", language });
+      if (statusFor(state, language) === "idle") startLoading(language);
     },
     async startMicrophone(language) {
       if (state.status !== "ready" && state.status !== "finished") return;
@@ -181,16 +217,22 @@ export function createCallEngine({ model, worker, openMicrophone }: EngineParts)
       }
     },
     startSample(language, lines) {
-      if (state.status !== "ready" && state.status !== "finished") return;
-      const id = beginCall(language);
-      let next = 0;
-      const step = () => {
-        if (next < lines.length) submit({ type: "text", callId: id, language, text: lines[next++] });
-        else finish();
+      if (state.status === "loading" || state.status === "listening") return;
+      const play = () => {
+        const id = beginCall(language);
+        isSample = true;
+        let next = 0;
+        const step = () => {
+          if (next < lines.length) submit({ type: "text", callId: id, language, text: lines[next++] });
+          else finish();
+        };
+        const timer = setInterval(step, SAMPLE_LINE_MS);
+        source = { close: () => clearInterval(timer), flush: () => {} };
+        step();
       };
-      const timer = setInterval(step, SAMPLE_LINE_MS);
-      source = { close: () => clearInterval(timer), flush: () => {} };
-      step();
+      if (state.isSampleReady) return play();
+      playSample = play;
+      startLoading(null);
     },
     stop() {
       if (state.status === "listening") finish();

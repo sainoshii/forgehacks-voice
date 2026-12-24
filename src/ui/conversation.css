@@ -91,7 +91,7 @@ button.reopen:hover { background: #81111c; }
 .next li::marker { color: var(--signal); }
 .transcript-header { flex-wrap: wrap; justify-content: space-between; margin-bottom: 1.2rem; }
 .transcript-header span { color: var(--blue); font-weight: 600; }
-.transcript-header span:empty { display: none; }
+.transcript-header [role="status"]:empty { display: none; }
 .scroll {
   background: white;
   border: 1px solid var(--line);
