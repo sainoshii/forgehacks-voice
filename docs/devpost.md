@@ -84,6 +84,7 @@ typescript, react, vite, webgpu, webassembly, web-audio-api, transformers.js, on
 ## Try it out links
 
 ```text
+https://sainoshii.github.io/forgehacks-voice/
 https://github.com/sainoshii/forgehacks-voice
 ```
 
@@ -106,11 +107,3 @@ Taken from Qalqan: 149 synthetic Russian and Kazakh call transcripts, used for t
 
 Added during the hackathon: live microphone audio, speech recognition in the browser, the scam stage model with its labels and evaluation, 256 more synthetic calls including all the English ones, hiding of spoken numbers, the "Stop" logic and the whole call screen.
 ```
-
-## Still needed
-
-- Video link (YouTube or Vimeo, public, up to 3 minutes)
-- Thumbnail and gallery images, 3:2, up to 5 MB each: "Stop" screen, "Be careful" with the transcript, start screen, architecture diagram
-- Repository public or shared with team@forgehacks.dev
-- Confirmation that the author is a student aged 13 or over, with a guardian's permission if under 18
-- **Submit project** pressed before 27 December 2026, 12:00 ET

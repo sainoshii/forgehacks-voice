@@ -171,3 +171,6 @@ vite.config.ts.timestamp-*
 *.onnx
 *.onnx_data
 *.safetensors
+
+# Рабочие заметки автора остаются на его компьютере
+/notes/
