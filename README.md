@@ -1,8 +1,8 @@
 # Sixth Digit
 
 **A second pair of ears for phone scams.** Put a call on speaker next to your computer. Sixth Digit listens, shows
-which stage of a scam the call has reached, and puts up a full-screen **Stop** when the caller starts demanding a
-code, money or access.
+which stage of a scam the call has reached, and puts up a full-screen **Stop** when the caller clearly asks for a code,
+or uses fear or secrecy to get money or access.
 
 One-time codes usually have six digits. The goal is to stop you before you read out the sixth.
 
@@ -45,18 +45,20 @@ flowchart TD
     asr --> hide["Hide all numbers"]
     hide --> transcript["Transcript on screen"]
     embed --> stages["Six small classifiers<br/>contact, fear, isolation,<br/>code, money, access"]
-    stages --> rule{{"Demand and pressure<br/>close together"}}
-    rule -- "neither" --> calm["No warning signs"]
-    rule -- "one of them" --> warning["Be careful"]
-    rule -- "both, strong" --> stop["STOP: hang up now"]
+    stages --> rule{{"Demand and pressure<br/>close together,<br/>or a clear request for a code"}}
+    rule -- "no signs" --> calm["No warning signs"]
+    rule -- "some signs" --> warning["Be careful"]
+    rule -- "strong signs" --> stop["STOP: hang up now"]
 ```
 
-**Why demand *and* pressure.** A real courier also asks for a code. What gives a scam away is a demand combined with
-fear ("someone is in your account") or isolation ("don't tell anyone"). A demand alone only gives "Be careful".
+**Why demand *and* pressure.** Honest callers also talk about payments. What gives a scam away is a demand combined with
+fear ("someone is in your account") or isolation ("don't tell anyone"). A demand for money or access alone only gives
+"Be careful". A clear request to read out a code is different: many scammers ask politely, and a code cannot be taken back,
+so it gives "Stop" by itself. The price is that a real courier asking for a delivery code can trigger "Stop" too.
 
 **What we trained.** The big models are ready-made and open: Whisper large-v3-turbo for English and Russian speech,
 GigaAM for Kazakh speech, multilingual-e5-small for meaning. The stage classifiers are ours: six logistic regressions
-trained on 1545 labelled utterances from 331 synthetic calls. They are small enough to retrain in about 30 seconds.
+trained on 2038 labelled utterances from 405 synthetic calls. They are small enough to retrain and check on a laptop in about a minute and a half.
 "Stop" thresholds are set per language.
 
 **Speed.** An utterance ends after a 0.7-second pause. Recognizing it takes about 1.1 seconds in English on an Apple
@@ -64,19 +66,22 @@ M5.
 
 ## Results
 
-Five-fold cross-validation. Known translations and close variants of a call are kept in the same fold, so the model is
-not checked on a rewording of a call it was trained on.
+Five-fold cross-validation. Known translations and close variants of a call are kept in the same fold, so that the
+model is not checked on a rewording of a call it was trained on. The list is made by hand and may miss some.
 
 | Calls | "Stop" shown in scams | Shown by the first demand | False "Stop" in ordinary calls |
 |---|---|---|---|
-| **English** | 40 of 48 (83%) | 29 of 48 (60%) | 5 of 64 (8%) |
-| Russian | 22 of 35 (63%) | 18 of 35 (51%) | 5 of 64 (8%) |
-| Kazakh | 42 of 51 (82%) | 31 of 51 (61%) | 5 of 69 (7%) |
+| **English** | 46 of 48 (96%) | 30 of 48 (63%) | 10 of 64 (16%) |
+| Russian | 55 of 65 (85%) | 46 of 65 (71%) | 12 of 94 (13%) |
+| Kazakh | 46 of 51 (90%) | 36 of 51 (71%) | 8 of 83 (10%) |
+
+This is one way to split the calls, and another split moves the numbers by several points. On average over eight splits, "Stop"
+is shown in 92% of English, 82% of Russian and 82% of Kazakh scams, and wrongly in 9%, 11% and 10% of ordinary calls.
 
 "By the first demand" means the model decided on "Stop" at the sentence with the first demand, or earlier. In the other calls
 it came later or not at all. This is measured on text: the time to recognize speech and show the warning is not included.
 
-These calls are synthetic, and the thresholds were chosen on the same set, so expect real calls to be harder.
+These calls are synthetic, and the rule and thresholds were chosen on the same set, so expect real calls to be harder.
 
 **On calls we did not write**, as text and kept out of training: "Stop" in 7 of 10 conversations with phone scammers
 from YouTube, but only in 13 of 49 recorded robocalls. Retraining after reading other calls from the same two sets did not
@@ -121,7 +126,7 @@ messages. It had no audio, no speech recognition and no call stages.
 | Text normalisation, scam signal rules, number masking, shared types, with their tests (`src/lib/detector/`, `src/lib/privacy.ts`, `src/lib/domain.ts`) | kept and tested, but not used by the live call screen |
 
 Everything else was made during the hackathon (from 20 December 2026): live audio, speech recognition in the browser,
-the stage model and its labels, 182 more calls including all the English ones, number hiding for speech, and the call
+the stage model and its labels, 256 more calls including all the English ones, number hiding for speech, and the call
 screen. Qalqan's trained weights and its held-out test sets are not included.
 
 ## Development

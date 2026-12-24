@@ -48,11 +48,11 @@ describe("данные для docs/stage-model.md", () => {
   it("воспроизводит знаменатели прогнозов и единственный звонок без требования", () => {
     const scams = calls.filter(([s]) => s.callId.includes("-scam-"));
     const prefixes = scams.flatMap(demandPrefixes);
-    expect(scams).toHaveLength(134);
-    expect(scams.flatMap(nextSteps)).toHaveLength(543);
-    expect(prefixes).toHaveLength(327);
+    expect(scams).toHaveLength(164);
+    expect(scams.flatMap(nextSteps)).toHaveLength(772);
+    expect(prefixes).toHaveLength(470);
     const money = prefixes.filter((p) => p.demands.includes("demand_money")).length;
-    expect(Math.round(100 * money / prefixes.length)).toBe(52);
+    expect(Math.round(100 * money / prefixes.length)).toBe(51);
     expect(scams.filter((call) => !call.some((s) => s.stages.some(isDemand)))
       .map(([s]) => s.callId)).toEqual(["ru-scam-017"]);
   });

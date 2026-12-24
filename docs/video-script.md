@@ -61,14 +61,14 @@ and the lines appear in the transcript. Caption: "Live microphone, fictional cal
 
 **Screen:** the diagram from the README. Highlight each block as it is named.
 
-> How does it decide? One model turns speech into text. Another turns each sentence into its meaning. Six small classifiers, trained for this project, look for contact, fear, isolation, and a demand for a code, money or access. A demand alone is only a warning: couriers ask for codes too. Demand plus pressure means stop.
+> How does it decide? One model turns speech into text. Another turns each sentence into its meaning. Six small classifiers, trained for this project, look for contact, fear, isolation, and a demand for a code, money or access. Money alone means caution. Add pressure, or a clear request for a code, and it says stop.
 
 ### 9. Results, 2:26–2:43
 
-**Screen:** card with three lines: "Stop in 40 of 48 scam calls", "false Stop in 5 of 64 ordinary calls",
+**Screen:** card with three lines: "Stop in 46 of 48 scam calls", "false Stop in 10 of 64 ordinary calls",
 "YouTube scam calls: 7 of 10". Small text: "First two: English, synthetic calls, cross-validation. Third: transcripts, not used in training".
 
-> On synthetic English calls, it said stop in 40 of 48 scams, and wrongly in 5 of 64 ordinary ones. In ten scam calls from YouTube, it caught seven. It can be wrong.
+> On synthetic English calls, it said stop in 46 of 48 scams, and wrongly in 10 of 64 ordinary ones. In ten scam calls from YouTube, it caught seven. It can be wrong.
 
 ### 10. End, 2:43–2:52
 

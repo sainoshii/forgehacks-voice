@@ -27,13 +27,13 @@ use in this project, including fine-tuning on an external service. Texts were dr
 
 ## `calls-forgehacks.jsonl`
 
-182 more synthetic calls written **during the hackathon** by an AI assistant (Claude Code), same fields,
+256 more synthetic calls written **during the hackathon** by an AI assistant (Claude Code), same fields,
 `source` is `forgehacks`. Names, numbers and codes are made up.
 
 | | Scam | Ordinary |
 |---|---|---|
-| Russian | 0 | 45 |
-| Kazakh | 0 | 25 |
+| Russian | 30 | 75 |
+| Kazakh | 0 | 39 |
 | English | 48 | 64 |
 
 Ordinary calls include hard cases: a courier asking for a delivery code, a real bank, relatives asking for
@@ -41,8 +41,8 @@ money, someone retelling a scam call.
 
 ## `stages.jsonl`
 
-Every call from both files split into 1545 utterances with a stage label. Labelled during the hackathon by the
-AI assistant; 13 debatable labels are marked `disputed` and listed in [docs/disputed-labels.md](../docs/disputed-labels.md).
+Every call from both files split into 2038 utterances with a stage label. Labelled during the hackathon by the
+AI assistant; 16 debatable labels are marked `disputed` and listed in [docs/disputed-labels.md](../docs/disputed-labels.md).
 
 | Field | Meaning |
 |---|---|
@@ -53,11 +53,11 @@ AI assistant; 13 debatable labels are marked `disputed` and listed in [docs/disp
 
 ## `stages-heard.jsonl`
 
-The 489 Kazakh utterances as speech recognition (GigaAM) heard them, 978 lines: each was read by a synthetic voice and
+The 547 Kazakh utterances as speech recognition (GigaAM) heard them, 1094 lines: each was read by a synthetic voice and
 recognised twice, with `moderate` and `strong` artificial noise. Used only to train and check the stage model.
 Fields: `callId` and `index` as in `stages.jsonl`, `noise`, `text`.
 
-`scenario-families.json` lists calls that are translations or close variants of each other. They are never split
+`scenario-families.json` lists calls known to be translations or close variants of each other. They are never split
 between training and checking.
 
 In ordinary calls only `contact` is used, even where someone asks for a code or money: the labels mark

@@ -6,12 +6,18 @@ import { DEMANDS, STAGES, STAGE_LABELS, stageOf, type CallLanguage, type Demand,
 const REACHED = 0.5;
 
 /**
- * «Стоп», когда вероятности требования и давления в сумме не меньше порога. Само по себе требование
- * бывает и в обычном звонке (код для курьера), а с запугиванием или изоляцией — уже нет.
+ * «Стоп», когда вероятности требования и давления в сумме не меньше порога. Само по себе требование денег или доступа
+ * бывает и в обычном звонке, а с запугиванием или изоляцией — уже нет.
  * Пороги выбраны перекрёстной проверкой, см. docs/stage-model.md: ложных «Стоп» в обычных звонках около
  * одного из десяти. При одном пороге на все языки в казахских их было бы заметно больше, чем в английских.
  */
-const STOP_THRESHOLD: Record<CallLanguage, number> = { ru: 1.15, kk: 1.3, en: 1.1 };
+const STOP_THRESHOLD: Record<CallLanguage, number> = { ru: 1.15, kk: 1.3, en: 1.15 };
+
+/**
+ * Просьба назвать код с такой вероятностью — «Стоп» и без давления: многие мошенники просят код вежливо,
+ * а сказанный код уже не вернуть. Цена: иногда «Стоп» появится и на настоящем курьере.
+ */
+const CODE_ALONE = 0.7;
 
 /**
  * Давление и требование складываются только в пределах стольких реплик подряд. Иначе в длинном обычном разговоре
@@ -44,6 +50,7 @@ function isStopWithin(scores: readonly StageScores[], language: CallLanguage): b
 
 /** Проверяется каждый отрезок звонка, а не только последний: однажды сработав, «Стоп» не снимается. */
 const isStop = (scores: readonly StageScores[], language: CallLanguage) =>
+  scores.some((s) => s.demand_code >= CODE_ALONE) ||
   scores.some((_, last) => isStopWithin(scores.slice(Math.max(0, last + 1 - RELATED_UTTERANCES), last + 1), language));
 
 export function assessCall(

@@ -9,13 +9,13 @@ import { createSegmenter } from "@/lib/call/segmenter";
 import type { StageModel } from "@/lib/stages/model";
 import { CallScreen } from "@/ui/CallScreen";
 
-// Единственная координата задаёт логит давления. Вероятность требования равна 0,9.
+// Единственная координата задаёт логит давления. Вероятность требования денег равна 0,9: для кода есть отдельное правило.
 const off = { weights: [0], bias: -100 };
 const model: StageModel = {
   stages: {
-    contact: off, isolation: off, demand_access: off, demand_money: off,
+    contact: off, isolation: off, demand_access: off, demand_code: off,
     intimidation: { weights: [1], bias: 0 },
-    demand_code: { weights: [0], bias: Math.log(9) },
+    demand_money: { weights: [0], bias: Math.log(9) },
   },
   upcomingDemand: { demand_access: off, demand_money: off, demand_code: off },
   transitions: { "*": { intimidation: 0.2, isolation: 0.2, demand: 0.6 } },

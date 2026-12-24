@@ -95,8 +95,20 @@ describe("оценка звонка", () => {
     expect(result.nextMoves[0]).toMatchObject({ step: "demand", demand: "demand_code" });
   });
 
-  it("одно требование без давления — ещё не «Стоп»", () => {
-    expect(assessCall(model, [vectorOf("contact"), vectorOf("demand_code")], "ru").level).toBe("warning");
+  it.each(["demand_money", "demand_access"] as const)("одно требование «%s» без давления — ещё не «Стоп»", (demand) => {
+    expect(assessCall(model, [vectorOf("contact"), vectorOf(demand)], "ru").level).toBe("warning");
+  });
+
+  it.each(["ru", "kk", "en"] as const)("%s: уверенная просьба назвать код — «Стоп» и без давления, неуверенная — нет", (language) => {
+    const at = (probability: number) => 0.5 + Math.log(probability / (1 - probability)) / 10;
+    const asksForCode = (probability: number) => vectorOf().map((_, i) => (STAGE_LABELS[i] === "demand_code" ? at(probability) : 0));
+    expect(assessCall(model, [vectorOf("contact"), asksForCode(0.71)], language).level).toBe("stop");
+    expect(assessCall(model, [vectorOf("contact"), asksForCode(0.69)], language).level).toBe("warning");
+  });
+
+  it("после просьбы назвать код «Стоп» не снимается", () => {
+    const stopped = [vectorOf("demand_code"), ...Array.from({ length: 30 }, () => vectorOf())];
+    expect(assessCall(model, stopped, "ru").level).toBe("stop");
   });
 
   it.each(["intimidation", "isolation"] as const)("требование вместе с «%s» — «Стоп» в любом порядке", (pressure) => {
@@ -107,25 +119,25 @@ describe("оценка звонка", () => {
   it("на казахском для «Стоп» нужно больше уверенности, чем на русском и английском", () => {
     // Требование около 0,93 и давление около 0,22: в сумме 1,15, между двумя порогами
     const at = (probability: number) => 0.5 + Math.log(probability / (1 - probability)) / 10;
-    const borderline = vectorOf().map((_, i) => ({ demand_code: at(0.93), intimidation: at(0.22) })[STAGE_LABELS[i] as string] ?? 0);
+    const borderline = vectorOf().map((_, i) => ({ demand_money: at(0.93), intimidation: at(0.22) })[STAGE_LABELS[i] as string] ?? 0);
     expect(assessCall(model, [borderline], "ru").level).toBe("stop");
     expect(assessCall(model, [borderline], "en").level).toBe("stop");
     expect(assessCall(model, [borderline], "kk").level).toBe("warning");
   });
 
   it("«Стоп» не снимается последующей спокойной речью", () => {
-    const stopped = [vectorOf("intimidation"), vectorOf("demand_code"), vectorOf(), vectorOf()];
+    const stopped = [vectorOf("intimidation"), vectorOf("demand_money"), vectorOf(), vectorOf()];
     expect(assessCall(model, stopped, "ru").level).toBe("stop");
   });
 
   it("давление и требование складываются, только если между ними не больше восьми реплик", () => {
-    const withGap = (calmLines: number) => [vectorOf("intimidation"), ...Array.from({ length: calmLines }, () => vectorOf()), vectorOf("demand_code")];
+    const withGap = (calmLines: number) => [vectorOf("intimidation"), ...Array.from({ length: calmLines }, () => vectorOf()), vectorOf("demand_money")];
     expect(assessCall(model, withGap(6), "ru").level).toBe("stop");
     expect(assessCall(model, withGap(7), "ru").level).toBe("warning");
   });
 
   it("«Стоп» остаётся, даже когда давление и требование давно позади", () => {
-    const stopped = [vectorOf("intimidation"), vectorOf("demand_code"), ...Array.from({ length: 30 }, () => vectorOf())];
+    const stopped = [vectorOf("intimidation"), vectorOf("demand_money"), ...Array.from({ length: 30 }, () => vectorOf())];
     expect(assessCall(model, stopped, "ru").level).toBe("stop");
   });
 

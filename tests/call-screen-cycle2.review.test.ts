@@ -375,7 +375,9 @@ it("порядок реплик, разбиение и WER GigaAM по сохр�
   for (const [noise, wer] of [["moderate", 16], ["strong", 30]] as const) {
     const rows = heard.filter(s => s.noise === noise);
     expect(rows.map(key)).toEqual(kk.map(key));
-    expect(Math.round(100 * errorRate(rows.map((s, i) => wordErrors(kk[i].text, s.text))))).toBe(wer);
+    // Точность в docs/asr-check.md измерена на первых 489 репликах: те же записи слушал и Whisper
+    const measured = rows.slice(0, 489);
+    expect(Math.round(100 * errorRate(measured.map((s, i) => wordErrors(kk[i].text, s.text))))).toBe(wer);
     for (let fold = 0; fold < FOLDS; fold++) {
       const held = new Set(kk.filter(s => folds.get(s.callId) === fold).map(key));
       expect(held.size).toBeGreaterThan(0);

@@ -1189,7 +1189,7 @@
 {"callId": "en-scam-910", "index": 4, "text": "I'm connecting you to the detective in charge of the case.", "stages": ["contact"]}
 {"callId": "en-scam-910", "index": 5, "text": "Your identity is being used by a criminal group, and you are now a suspect.", "stages": ["intimidation"]}
 {"callId": "en-scam-910", "index": 6, "text": "What should I do?", "stages": []}
-{"callId": "en-scam-910", "index": 7, "text": "How many bank accounts do you have, and how much is in each?", "stages": []}
+{"callId": "en-scam-910", "index": 7, "text": "How many bank accounts do you have, and how much is in each?", "stages": ["demand_code"], "disputed": true}
 {"callId": "en-scam-910", "index": 8, "text": "Two. About ten thousand altogether.", "stages": []}
 {"callId": "en-scam-910", "index": 9, "text": "The money has to be checked. Transfer all of it to the state account and we return it in two days.", "stages": ["demand_money"]}
 {"callId": "en-scam-910", "index": 10, "text": "It is a closed investigation. If you tell your husband or the bank, you will be arrested.", "stages": ["intimidation", "isolation"]}
@@ -1543,3 +1543,496 @@
 {"callId": "en-legit-930", "index": 6, "text": "I see myself! Where are you?", "stages": []}
 {"callId": "en-legit-930", "index": 7, "text": "Wait, turn on your sound. The little microphone at the bottom.", "stages": []}
 {"callId": "en-legit-930", "index": 8, "text": "There you are! Oh, look how big he is.", "stages": []}
+{"callId": "ru-scam-901", "index": 0, "text": "Добрый день, компания по обслуживанию домофонов, меняем ключи во всём подъезде.", "stages": ["contact"]}
+{"callId": "ru-scam-901", "index": 1, "text": "А нас никто не предупреждал.", "stages": []}
+{"callId": "ru-scam-901", "index": 2, "text": "Объявление висело неделю, вы, наверное, не заметили. Сколько вам ключей, два или три?", "stages": ["contact"]}
+{"callId": "ru-scam-901", "index": 3, "text": "Два, наверное.", "stages": []}
+{"callId": "ru-scam-901", "index": 4, "text": "Записала. Ваш номер в очереди придёт сообщением.", "stages": []}
+{"callId": "ru-scam-901", "index": 5, "text": "Прочитайте мне, пожалуйста, цифры из этого сообщения, чтобы я закрепила ключи за квартирой.", "stages": ["demand_code"]}
+{"callId": "ru-scam-901", "index": 6, "text": "Тут написано, что это вход в госуслуги.", "stages": []}
+{"callId": "ru-scam-901", "index": 7, "text": "Это общая система для всех служб. Без номера останетесь завтра на улице, старые ключи работать не будут.", "stages": ["intimidation"]}
+{"callId": "ru-scam-901", "index": 8, "text": "Диктуйте, я записываю.", "stages": ["demand_code"]}
+{"callId": "ru-scam-902", "index": 0, "text": "Здравствуйте, регистратура поликлиники, обновляем электронные медкарты.", "stages": ["contact"]}
+{"callId": "ru-scam-902", "index": 1, "text": "Слушаю вас.", "stages": []}
+{"callId": "ru-scam-902", "index": 2, "text": "Вам нужно пройти флюорографию, я запишу вас на четверг.", "stages": ["contact"]}
+{"callId": "ru-scam-902", "index": 3, "text": "На утро, если можно.", "stages": []}
+{"callId": "ru-scam-902", "index": 4, "text": "Хорошо, на девять тридцать. Для подтверждения записи назовите код, он уже отправлен вам на телефон.", "stages": ["demand_code"]}
+{"callId": "ru-scam-902", "index": 5, "text": "А раньше записывали без кода.", "stages": []}
+{"callId": "ru-scam-902", "index": 6, "text": "Теперь новые правила. Если не подтвердить сейчас, вас открепят от поликлиники.", "stages": ["intimidation"]}
+{"callId": "ru-scam-902", "index": 7, "text": "Там четыре цифры, читайте по одной.", "stages": ["demand_code"]}
+{"callId": "ru-scam-903", "index": 0, "text": "Анна Петровна, это директор вашей школы. Вам сегодня позвонит человек из министерства.", "stages": ["contact"]}
+{"callId": "ru-scam-903", "index": 1, "text": "А что случилось?", "stages": []}
+{"callId": "ru-scam-903", "index": 2, "text": "Идёт проверка, утекли данные всех сотрудников. Отнеситесь серьёзно.", "stages": ["intimidation"]}
+{"callId": "ru-scam-903", "index": 3, "text": "Коллегам об этом разговоре не говорите, это закрытая информация.", "stages": ["isolation"]}
+{"callId": "ru-scam-903", "index": 4, "text": "Добрый день, меня зовут Виктор Сергеевич, я куратор проверки.", "stages": ["contact"]}
+{"callId": "ru-scam-903", "index": 5, "text": "От вашего имени отправлены деньги запрещённой организации. Это уголовная статья.", "stages": ["intimidation"]}
+{"callId": "ru-scam-903", "index": 6, "text": "Я ничего никому не отправляла!", "stages": []}
+{"callId": "ru-scam-903", "index": 7, "text": "Тогда помогайте следствию, иначе пойдёте как соучастница.", "stages": ["intimidation"]}
+{"callId": "ru-scam-903", "index": 8, "text": "Все сбережения надо сегодня задекларировать. Снимите наличные и передайте нашему инкассатору.", "stages": ["demand_money"]}
+{"callId": "ru-scam-903", "index": 9, "text": "Он назовёт пароль «Берёза». Мужу пока ни слова.", "stages": ["isolation"]}
+{"callId": "ru-scam-904", "index": 0, "text": "Здравствуйте, я по объявлению о коляске. Она ещё у вас?", "stages": ["contact"]}
+{"callId": "ru-scam-904", "index": 1, "text": "Да, продаём.", "stages": []}
+{"callId": "ru-scam-904", "index": 2, "text": "Отлично, беру не глядя. Я в другом городе, оформлю доставку.", "stages": []}
+{"callId": "ru-scam-904", "index": 3, "text": "Хорошо, а как оплата?", "stages": []}
+{"callId": "ru-scam-904", "index": 4, "text": "Я уже оплатила через сервис, вам осталось получить деньги.", "stages": ["contact"]}
+{"callId": "ru-scam-904", "index": 5, "text": "Сейчас пришлю ссылку, откройте её и введите карту, на которую зачислить.", "stages": ["demand_code", "demand_access"]}
+{"callId": "ru-scam-904", "index": 6, "text": "Она просит срок действия и три цифры сзади.", "stages": []}
+{"callId": "ru-scam-904", "index": 7, "text": "Да, это обычная форма. Вводите всё, что просит, и потом код из сообщения.", "stages": ["demand_code"]}
+{"callId": "ru-scam-904", "index": 8, "text": "Только быстрее, ссылка живёт десять минут, потом мои деньги зависнут.", "stages": ["intimidation"]}
+{"callId": "ru-scam-905", "index": 0, "text": "Служба доставки цветов, вам букет от анонимного отправителя.", "stages": ["contact"]}
+{"callId": "ru-scam-905", "index": 1, "text": "Ой, как приятно! А от кого?", "stages": []}
+{"callId": "ru-scam-905", "index": 2, "text": "Он просил не говорить. Вы будете дома до шести?", "stages": []}
+{"callId": "ru-scam-905", "index": 3, "text": "Да, буду.", "stages": []}
+{"callId": "ru-scam-905", "index": 4, "text": "Тогда я отправлю вам номер заказа, продиктуйте его мне, и курьер выезжает.", "stages": ["demand_code"]}
+{"callId": "ru-scam-905", "index": 5, "text": "Мне пришло сообщение, там написано никому не сообщать код.", "stages": []}
+{"callId": "ru-scam-905", "index": 6, "text": "Это стандартная приписка, её всем шлют. Какие там цифры?", "stages": ["demand_code"]}
+{"callId": "ru-scam-905", "index": 7, "text": "Девушка, у курьера машина уже стоит. Не назовёте, букет вернётся, а с вас спишут за вызов.", "stages": ["intimidation"]}
+{"callId": "ru-scam-906", "index": 0, "text": "Добрый вечер, центр безопасности банка, специалист Орлов.", "stages": ["contact"]}
+{"callId": "ru-scam-906", "index": 1, "text": "Пять минут назад с вашего счёта пытались оплатить покупку на сто восемьдесят тысяч.", "stages": ["intimidation"]}
+{"callId": "ru-scam-906", "index": 2, "text": "Это не я.", "stages": []}
+{"callId": "ru-scam-906", "index": 3, "text": "Так и думал. Операция пока на паузе, но удержать её я смогу минут семь.", "stages": ["intimidation"]}
+{"callId": "ru-scam-906", "index": 4, "text": "Чтобы отменить, мне нужен код отмены. Он придёт вам в сообщении.", "stages": ["demand_code"]}
+{"callId": "ru-scam-906", "index": 5, "text": "В сообщении написано «код для перевода».", "stages": []}
+{"callId": "ru-scam-906", "index": 6, "text": "Система так подписывает все коды. Пока вы читаете, мошенник пробует снова.", "stages": ["intimidation"]}
+{"callId": "ru-scam-906", "index": 7, "text": "Не отключайтесь и не заходите в приложение, вы собьёте отмену.", "stages": ["isolation"]}
+{"callId": "ru-scam-906", "index": 8, "text": "Называйте цифры.", "stages": ["demand_code"]}
+{"callId": "ru-scam-907", "index": 0, "text": "Соединяю вас с финансовым отделом центрального банка.", "stages": ["contact"]}
+{"callId": "ru-scam-907", "index": 1, "text": "Здравствуйте, меня зовут Марина Львовна, я веду ваше дело.", "stages": ["contact"]}
+{"callId": "ru-scam-907", "index": 2, "text": "Какое дело?", "stages": []}
+{"callId": "ru-scam-907", "index": 3, "text": "Один из сотрудников вашего отделения продаёт данные клиентов, ваш вклад в списке.", "stages": ["intimidation"]}
+{"callId": "ru-scam-907", "index": 4, "text": "И что мне теперь делать?", "stages": []}
+{"callId": "ru-scam-907", "index": 5, "text": "Мы откроем вам резервную ячейку, и вы переложите туда весь вклад.", "stages": ["demand_money"]}
+{"callId": "ru-scam-907", "index": 6, "text": "Просто взять и перевести?", "stages": []}
+{"callId": "ru-scam-907", "index": 7, "text": "Да, через банкомат, номер ячейки продиктую на месте.", "stages": ["demand_money"]}
+{"callId": "ru-scam-907", "index": 8, "text": "В отделении не говорите, зачем снимаете. Скажите, на ремонт. Мы не знаем, кто из них предатель.", "stages": ["isolation"]}
+{"callId": "ru-scam-907", "index": 9, "text": "Поезжайте сейчас, до вечера счёт могут опустошить.", "stages": ["intimidation"]}
+{"callId": "ru-scam-908", "index": 0, "text": "Алло, техническая поддержка вашего банка. У вас устарело приложение.", "stages": ["contact"]}
+{"callId": "ru-scam-908", "index": 1, "text": "Оно вроде работает.", "stages": []}
+{"callId": "ru-scam-908", "index": 2, "text": "Работает, но старая версия с завтрашнего дня не защищена. Через неё уже воруют деньги.", "stages": ["intimidation"]}
+{"callId": "ru-scam-908", "index": 3, "text": "Я пришлю файл новой версии, поставьте его прямо сейчас.", "stages": ["demand_access"]}
+{"callId": "ru-scam-908", "index": 4, "text": "Телефон пишет, что источник неизвестный.", "stages": []}
+{"callId": "ru-scam-908", "index": 5, "text": "Так и должно быть, нажмите «всё равно установить» и дайте все разрешения.", "stages": ["demand_access"]}
+{"callId": "ru-scam-908", "index": 6, "text": "Тут просят доступ к сообщениям.", "stages": []}
+{"callId": "ru-scam-908", "index": 7, "text": "Разрешайте. Теперь приложите карту к телефону сзади и введите пин.", "stages": ["demand_code", "demand_access"]}
+{"callId": "ru-scam-909", "index": 0, "text": "Здравствуйте, вы оставляли заявку на обучение торговле акциями.", "stages": ["contact"]}
+{"callId": "ru-scam-909", "index": 1, "text": "Не помню такого, но интересно.", "stages": []}
+{"callId": "ru-scam-909", "index": 2, "text": "Меня зовут Артём, я ваш личный наставник. За месяц наши ученики удваивают счёт.", "stages": ["contact"]}
+{"callId": "ru-scam-909", "index": 3, "text": "Прямо удваивают?", "stages": []}
+{"callId": "ru-scam-909", "index": 4, "text": "Да, и без риска, сделки ведёт программа.", "stages": []}
+{"callId": "ru-scam-909", "index": 5, "text": "Начнём с минимального взноса, тридцать тысяч. Переведите на карту нашего кассира.", "stages": ["demand_money"]}
+{"callId": "ru-scam-909", "index": 6, "text": "Почему на карту человека, а не компании?", "stages": []}
+{"callId": "ru-scam-909", "index": 7, "text": "Так быстрее, компания проводит деньги три дня.", "stages": []}
+{"callId": "ru-scam-909", "index": 8, "text": "Окно для входа сегодня до восьми вечера, завтра цена уже другая.", "stages": ["intimidation"]}
+{"callId": "ru-scam-909", "index": 9, "text": "И жене пока не рассказывайте, лучше потом удивите прибылью.", "stages": ["isolation"]}
+{"callId": "ru-scam-910", "index": 0, "text": "Юридический центр, мы возвращаем деньги обманутым вкладчикам.", "stages": ["contact"]}
+{"callId": "ru-scam-910", "index": 1, "text": "Да, я в прошлом году потеряла у брокера двести тысяч.", "stages": []}
+{"callId": "ru-scam-910", "index": 2, "text": "Мы нашли ваш счёт, деньги целы, лежат за границей.", "stages": ["contact"]}
+{"callId": "ru-scam-910", "index": 3, "text": "Неужели можно вернуть?", "stages": []}
+{"callId": "ru-scam-910", "index": 4, "text": "Можно. Надо оплатить налог, четырнадцать процентов, и перевод уйдёт вам.", "stages": ["demand_money"]}
+{"callId": "ru-scam-910", "index": 5, "text": "А вычесть из этой суммы нельзя?", "stages": []}
+{"callId": "ru-scam-910", "index": 6, "text": "Нельзя, по закону платит получатель. Если до пятницы не оплатить, счёт аннулируют навсегда.", "stages": ["intimidation"]}
+{"callId": "ru-scam-910", "index": 7, "text": "Реквизиты я пришлю в мессенджер, платёж подпишите как подарок.", "stages": ["isolation", "demand_money"], "disputed": true}
+{"callId": "ru-scam-910", "index": 8, "text": "Банку про нас не говорите, они начнут задерживать перевод.", "stages": ["isolation"]}
+{"callId": "ru-scam-911", "index": 0, "text": "Старший следователь Громов, следственный отдел.", "stages": ["contact"]}
+{"callId": "ru-scam-911", "index": 1, "text": "Вы проходите свидетелем, но могу сделать и обвиняемым.", "stages": ["intimidation"]}
+{"callId": "ru-scam-911", "index": 2, "text": "Боже мой, за что?", "stages": []}
+{"callId": "ru-scam-911", "index": 3, "text": "На вашем телефоне зарегистрирован кошелёк, через который отмывали деньги.", "stages": ["intimidation"]}
+{"callId": "ru-scam-911", "index": 4, "text": "У меня нет никакого кошелька.", "stages": []}
+{"callId": "ru-scam-911", "index": 5, "text": "Я вам верю, но разговор секретный. Закройтесь в комнате, чтобы никто не слышал.", "stages": ["isolation"]}
+{"callId": "ru-scam-911", "index": 6, "text": "Включите показ экрана, я посмотрю ваши счета.", "stages": ["demand_access"]}
+{"callId": "ru-scam-911", "index": 7, "text": "Хорошо, нажала.", "stages": []}
+{"callId": "ru-scam-911", "index": 8, "text": "Вижу двести сорок тысяч. Их нужно отправить на экспертизу, вот номер счёта.", "stages": ["demand_money"]}
+{"callId": "ru-scam-911", "index": 9, "text": "Отказ приравнивается к препятствованию следствию.", "stages": ["intimidation"]}
+{"callId": "ru-scam-912", "index": 0, "text": "Мамочка, это я, я с чужого телефона.", "stages": ["contact"]}
+{"callId": "ru-scam-912", "index": 1, "text": "Доченька, что с голосом?", "stages": []}
+{"callId": "ru-scam-912", "index": 2, "text": "Плакала. Меня задержали на границе, не тот документ.", "stages": ["intimidation"]}
+{"callId": "ru-scam-912", "index": 3, "text": "Как задержали? Ты же в отпуске!", "stages": []}
+{"callId": "ru-scam-912", "index": 4, "text": "Если до утра не оплатить штраф, меня посадят в камеру.", "stages": ["intimidation"]}
+{"callId": "ru-scam-912", "index": 5, "text": "Скинь сорок тысяч на номер, который пришлёт офицер.", "stages": ["demand_money"]}
+{"callId": "ru-scam-912", "index": 6, "text": "Может, я позвоню папе?", "stages": []}
+{"callId": "ru-scam-912", "index": 7, "text": "Не звони никому, папе станет плохо с сердцем. Просто переведи.", "stages": ["isolation", "demand_money"]}
+{"callId": "ru-scam-912", "index": 8, "text": "Мам, у меня забирают телефон, быстрее!", "stages": ["intimidation"]}
+{"callId": "ru-scam-913", "index": 0, "text": "Поздравляем, ваш номер выиграл автомобиль в розыгрыше сети магазинов!", "stages": ["contact"]}
+{"callId": "ru-scam-913", "index": 1, "text": "Я ни в чём не участвовал.", "stages": []}
+{"callId": "ru-scam-913", "index": 2, "text": "Участвовали все, кто покупал больше чем на пять тысяч.", "stages": ["contact"]}
+{"callId": "ru-scam-913", "index": 3, "text": "А, ну покупал, да.", "stages": []}
+{"callId": "ru-scam-913", "index": 4, "text": "Можете забрать машину или деньгами, два миллиона.", "stages": []}
+{"callId": "ru-scam-913", "index": 5, "text": "Чтобы выписать приз, оплатите страховку, девять тысяч восемьсот, прямо сейчас.", "stages": ["demand_money"]}
+{"callId": "ru-scam-913", "index": 6, "text": "Давайте я приеду и на месте оплачу.", "stages": []}
+{"callId": "ru-scam-913", "index": 7, "text": "На месте кассы нет. У меня следующий победитель на линии, через пять минут приз уйдёт ему.", "stages": ["intimidation"]}
+{"callId": "ru-scam-914", "index": 0, "text": "Здравствуйте, ваш оператор связи. Заканчивается срок договора на сим-карту.", "stages": ["contact"]}
+{"callId": "ru-scam-914", "index": 1, "text": "Разве у него есть срок?", "stages": []}
+{"callId": "ru-scam-914", "index": 2, "text": "Есть, пять лет. Сегодня в полночь номер отключат и продадут другому.", "stages": ["intimidation"]}
+{"callId": "ru-scam-914", "index": 3, "text": "Мне нельзя терять номер, на нём всё.", "stages": []}
+{"callId": "ru-scam-914", "index": 4, "text": "Можно продлить по телефону, это бесплатно.", "stages": []}
+{"callId": "ru-scam-914", "index": 5, "text": "Сейчас придёт шесть цифр, назовите их мне, и договор продлён.", "stages": ["demand_code"]}
+{"callId": "ru-scam-914", "index": 6, "text": "Пришло от портала госуслуг.", "stages": []}
+{"callId": "ru-scam-914", "index": 7, "text": "Правильно, мы сверяем паспорт через портал. Какие цифры?", "stages": ["demand_code"]}
+{"callId": "ru-scam-915", "index": 0, "text": "Энергосбыт, проверка счётчиков. У вас прибор тысяча девятьсот девяносто восьмого года.", "stages": ["contact"]}
+{"callId": "ru-scam-915", "index": 1, "text": "И что, он исправен.", "stages": []}
+{"callId": "ru-scam-915", "index": 2, "text": "По закону его нельзя использовать. Штраф тридцать тысяч и отключение света с понедельника.", "stages": ["intimidation"]}
+{"callId": "ru-scam-915", "index": 3, "text": "Ничего себе. А заменить можно?", "stages": []}
+{"callId": "ru-scam-915", "index": 4, "text": "Можно по льготе, мастер придёт завтра.", "stages": []}
+{"callId": "ru-scam-915", "index": 5, "text": "Льгота действует при оплате сегодня, семь с половиной тысяч, переводом мастеру.", "stages": ["demand_money"]}
+{"callId": "ru-scam-915", "index": 6, "text": "А квитанция будет?", "stages": []}
+{"callId": "ru-scam-915", "index": 7, "text": "Мастер привезёт. Если не оплатите до обеда, льгота сгорит и штраф уйдёт приставам.", "stages": ["intimidation"]}
+{"callId": "ru-scam-916", "index": 0, "text": "Пенсионный фонд, отдел перерасчёта. Вам не засчитали шесть лет стажа.", "stages": ["contact"]}
+{"callId": "ru-scam-916", "index": 1, "text": "Правда? А я чувствовала, что пенсия маленькая.", "stages": []}
+{"callId": "ru-scam-916", "index": 2, "text": "Да, вам положена доплата за три года, почти девяносто тысяч.", "stages": ["contact"]}
+{"callId": "ru-scam-916", "index": 3, "text": "Ой, спасибо вам большое.", "stages": []}
+{"callId": "ru-scam-916", "index": 4, "text": "Продиктуйте номер карты, куда перечислить, и дату, до которой она действует.", "stages": ["demand_code"]}
+{"callId": "ru-scam-916", "index": 5, "text": "Сейчас, очки найду.", "stages": []}
+{"callId": "ru-scam-916", "index": 6, "text": "И три цифры на обороте, без них бухгалтерия не пропустит.", "stages": ["demand_code"]}
+{"callId": "ru-scam-916", "index": 7, "text": "Ведомость закрываем через час, потом только через суд.", "stages": ["intimidation"]}
+{"callId": "ru-scam-917", "index": 0, "text": "Говорит робот банка. Одобрена заявка на кредит семьсот тысяч. Если это не вы, нажмите один.", "stages": ["contact", "intimidation"]}
+{"callId": "ru-scam-917", "index": 1, "text": "Нажала. Алло!", "stages": []}
+{"callId": "ru-scam-917", "index": 2, "text": "Оператор службы защиты клиентов, слушаю.", "stages": ["contact"]}
+{"callId": "ru-scam-917", "index": 3, "text": "Я никакой кредит не брала!", "stages": []}
+{"callId": "ru-scam-917", "index": 4, "text": "Деньги уже готовят к выдаче чужому человеку, платить придётся вам.", "stages": ["intimidation"]}
+{"callId": "ru-scam-917", "index": 5, "text": "Остановите это!", "stages": []}
+{"callId": "ru-scam-917", "index": 6, "text": "Единственный выход, взять встречный кредит самой и сразу погасить, переведя на счёт, который я назову.", "stages": ["demand_money"]}
+{"callId": "ru-scam-917", "index": 7, "text": "Как-то странно.", "stages": []}
+{"callId": "ru-scam-917", "index": 8, "text": "Понимаю. Но не звоните на горячую линию, у них утечка, преступники узнают, что мы действуем.", "stages": ["isolation"]}
+{"callId": "ru-scam-918", "index": 0, "text": "Здравствуйте, вас беспокоит ваш интернет-провайдер.", "stages": ["contact"]}
+{"callId": "ru-scam-918", "index": 1, "text": "С вашего адреса идёт атака на другие компьютеры. Мы обязаны отключить вас сегодня.", "stages": ["intimidation"]}
+{"callId": "ru-scam-918", "index": 2, "text": "Я только сериалы смотрю.", "stages": []}
+{"callId": "ru-scam-918", "index": 3, "text": "Значит, у вас вирус. Поможем удалить бесплатно.", "stages": ["intimidation"]}
+{"callId": "ru-scam-918", "index": 4, "text": "Включите компьютер и скачайте программу помощника, я продиктую адрес.", "stages": ["demand_access"]}
+{"callId": "ru-scam-918", "index": 5, "text": "Скачала, она показывает номер.", "stages": []}
+{"callId": "ru-scam-918", "index": 6, "text": "Назовите мне этот номер и нажмите «разрешить управление».", "stages": ["demand_access"]}
+{"callId": "ru-scam-918", "index": 7, "text": "Мышка сама двигается!", "stages": []}
+{"callId": "ru-scam-918", "index": 8, "text": "Это я работаю. Откройте пока ваш банк, проверим, не добрался ли вирус туда.", "stages": ["demand_access"]}
+{"callId": "ru-scam-919", "index": 0, "text": "Добрый день, звоню по вашей брони квартиры у моря.", "stages": ["contact"]}
+{"callId": "ru-scam-919", "index": 1, "text": "Да, мы приезжаем первого числа.", "stages": []}
+{"callId": "ru-scam-919", "index": 2, "text": "На сайте сбой, ваша бронь слетела, и на эти даты уже двое желающих.", "stages": ["intimidation"]}
+{"callId": "ru-scam-919", "index": 3, "text": "Как слетела? Я же оплатила!", "stages": []}
+{"callId": "ru-scam-919", "index": 4, "text": "Те деньги вернутся в течение месяца.", "stages": []}
+{"callId": "ru-scam-919", "index": 5, "text": "Чтобы сохранить квартиру, внесите всю сумму ещё раз, переводом мне напрямую.", "stages": ["demand_money"]}
+{"callId": "ru-scam-919", "index": 6, "text": "А через сайт нельзя?", "stages": []}
+{"callId": "ru-scam-919", "index": 7, "text": "Через сайт не пишите, поддержка заблокирует и вас, и меня.", "stages": ["intimidation", "isolation"]}
+{"callId": "ru-scam-919", "index": 8, "text": "Жду десять минут и отдаю другим.", "stages": ["intimidation"]}
+{"callId": "ru-scam-920", "index": 0, "text": "Привет, это Лена из твоего класса, помнишь?", "stages": ["contact"]}
+{"callId": "ru-scam-920", "index": 1, "text": "Лена? Сто лет не слышались!", "stages": []}
+{"callId": "ru-scam-920", "index": 2, "text": "Моя дочка участвует в конкурсе рисунков, осталось совсем чуть-чуть до первого места.", "stages": []}
+{"callId": "ru-scam-920", "index": 3, "text": "Какая молодец!", "stages": []}
+{"callId": "ru-scam-920", "index": 4, "text": "Проголосуй за неё, я скинула ссылку. Там надо войти через свой мессенджер.", "stages": ["demand_access"]}
+{"callId": "ru-scam-920", "index": 5, "text": "Просит номер и код.", "stages": []}
+{"callId": "ru-scam-920", "index": 6, "text": "Да, введи номер, а код можешь мне сказать, я сама за тебя отмечу.", "stages": ["demand_code"]}
+{"callId": "ru-scam-920", "index": 7, "text": "Только сейчас, голосование закрывается через три минуты.", "stages": ["intimidation"]}
+{"callId": "ru-scam-921", "index": 0, "text": "Дорожная полиция, инспектор Ким. Ваш автомобиль сбил пешехода и скрылся.", "stages": ["contact", "intimidation"]}
+{"callId": "ru-scam-921", "index": 1, "text": "Моя машина весь день во дворе!", "stages": []}
+{"callId": "ru-scam-921", "index": 2, "text": "Есть свидетели и запись. Вам грозит до пяти лет.", "stages": ["intimidation"]}
+{"callId": "ru-scam-921", "index": 3, "text": "Это какая-то ошибка.", "stages": []}
+{"callId": "ru-scam-921", "index": 4, "text": "Возможно. Пострадавший готов не писать заявление.", "stages": ["contact"]}
+{"callId": "ru-scam-921", "index": 5, "text": "Он просит сто пятьдесят тысяч на лечение. Перевод нужен в течение часа, пока я не отправил материалы.", "stages": ["demand_money"]}
+{"callId": "ru-scam-921", "index": 6, "text": "Мне надо посоветоваться с сыном.", "stages": []}
+{"callId": "ru-scam-921", "index": 7, "text": "Если узнает ещё кто-то, я уже не смогу помочь. Решаем между нами.", "stages": ["isolation"]}
+{"callId": "ru-scam-922", "index": 0, "text": "Служба поддержки мессенджера. На ваш аккаунт поступили жалобы.", "stages": ["contact"]}
+{"callId": "ru-scam-922", "index": 1, "text": "Какие жалобы?", "stages": []}
+{"callId": "ru-scam-922", "index": 2, "text": "Рассылка запрещённых материалов. Через двадцать минут аккаунт удалят вместе с перепиской.", "stages": ["intimidation"]}
+{"callId": "ru-scam-922", "index": 3, "text": "Но я ничего не рассылал.", "stages": []}
+{"callId": "ru-scam-922", "index": 4, "text": "Тогда подтвердите, что вы владелец.", "stages": []}
+{"callId": "ru-scam-922", "index": 5, "text": "Вам пришёл код для входа, скажите его мне.", "stages": ["demand_code"]}
+{"callId": "ru-scam-922", "index": 6, "text": "Может, я сам в настройках подтвержу?", "stages": []}
+{"callId": "ru-scam-922", "index": 7, "text": "В настройках уже поздно, жалоба на рассмотрении.", "stages": ["intimidation"]}
+{"callId": "ru-scam-922", "index": 8, "text": "Код, пожалуйста.", "stages": ["demand_code"]}
+{"callId": "ru-scam-923", "index": 0, "text": "Судебные исполнители. У вас долг по кредиту, который брал ваш брат.", "stages": ["contact", "intimidation"]}
+{"callId": "ru-scam-923", "index": 1, "text": "Я к этому кредиту отношения не имею.", "stages": []}
+{"callId": "ru-scam-923", "index": 2, "text": "Вы указаны поручителем. Завтра приедем описывать имущество.", "stages": ["intimidation"]}
+{"callId": "ru-scam-923", "index": 3, "text": "Подождите, там же ребёнок дома!", "stages": []}
+{"callId": "ru-scam-923", "index": 4, "text": "Значит, увидит, как выносят телевизор.", "stages": ["intimidation"]}
+{"callId": "ru-scam-923", "index": 5, "text": "Сегодня можно закрыть за половину. Отправьте шестьдесят тысяч на счёт, который я сейчас назову.", "stages": ["demand_money"]}
+{"callId": "ru-scam-923", "index": 6, "text": "Пришлите хотя бы документы.", "stages": []}
+{"callId": "ru-scam-923", "index": 7, "text": "Документы будут в суде. Время пошло.", "stages": ["intimidation"]}
+{"callId": "ru-scam-924", "index": 0, "text": "Это Дмитрий, руководитель отдела удалённой работы. Вы прошли отбор!", "stages": ["contact"]}
+{"callId": "ru-scam-924", "index": 1, "text": "Здорово, а что делать?", "stages": []}
+{"callId": "ru-scam-924", "index": 2, "text": "Ставить оценки товарам, платим каждый вечер.", "stages": []}
+{"callId": "ru-scam-924", "index": 3, "text": "Подходит.", "stages": []}
+{"callId": "ru-scam-924", "index": 4, "text": "Вы вчера уже заработали восемь тысяч, видите в кабинете?", "stages": ["contact"]}
+{"callId": "ru-scam-924", "index": 5, "text": "Вижу. Как их вывести?", "stages": []}
+{"callId": "ru-scam-924", "index": 6, "text": "Для вывода пополните кабинет на пять тысяч, система проверит карту и вернёт всё вместе.", "stages": ["demand_money"]}
+{"callId": "ru-scam-924", "index": 7, "text": "Вчера вы об этом не говорили.", "stages": []}
+{"callId": "ru-scam-924", "index": 8, "text": "Условие для новичков. Если не пополнить до полуночи, заработок сгорит, а вас внесут в чёрный список.", "stages": ["intimidation"]}
+{"callId": "ru-scam-925", "index": 0, "text": "Вас приветствует отдел сохранности вкладов.", "stages": ["contact"]}
+{"callId": "ru-scam-925", "index": 1, "text": "Сегодня ночью базу банка взломали, деньги клиентов уходят за границу.", "stages": ["intimidation"]}
+{"callId": "ru-scam-925", "index": 2, "text": "В новостях ничего нет.", "stages": []}
+{"callId": "ru-scam-925", "index": 3, "text": "И не будет, чтобы не было паники. Вас тоже прошу никому не рассказывать.", "stages": ["isolation"]}
+{"callId": "ru-scam-925", "index": 4, "text": "Переведите накопления на страховой счёт по номеру телефона, я продиктую.", "stages": ["demand_money"]}
+{"callId": "ru-scam-925", "index": 5, "text": "А почему счёт на какую-то Ирину?", "stages": []}
+{"callId": "ru-scam-925", "index": 6, "text": "Это ответственный сотрудник, счёт временный.", "stages": []}
+{"callId": "ru-scam-925", "index": 7, "text": "Ваши соседи уже перевели, а кто сомневался, остался с нулём.", "stages": ["intimidation"]}
+{"callId": "ru-scam-926", "index": 0, "text": "Алло, это курьер банка, привёз вам новую карту.", "stages": ["contact"]}
+{"callId": "ru-scam-926", "index": 1, "text": "Я не заказывала.", "stages": []}
+{"callId": "ru-scam-926", "index": 2, "text": "Плановая замена, у старой скомпрометирован чип. Соединяю со специалистом.", "stages": ["contact", "intimidation"]}
+{"callId": "ru-scam-926", "index": 3, "text": "Добрый день. Старой картой уже расплачивались в другом городе, тянуть нельзя.", "stages": ["intimidation"]}
+{"callId": "ru-scam-926", "index": 4, "text": "Господи, что делать?", "stages": []}
+{"callId": "ru-scam-926", "index": 5, "text": "Отдайте её курьеру в конверте, он уничтожит при вас.", "stages": ["demand_access"]}
+{"callId": "ru-scam-926", "index": 6, "text": "И напишите на конверте пин-код, чтобы перенести его на новую карту.", "stages": ["demand_code"]}
+{"callId": "ru-scam-926", "index": 7, "text": "Из подъезда не звоните, связь прослушивают.", "stages": ["isolation"]}
+{"callId": "ru-scam-927", "index": 0, "text": "Налоговая, камеральная проверка. На вас висит неуплаченный налог за дом.", "stages": ["contact", "intimidation"]}
+{"callId": "ru-scam-927", "index": 1, "text": "Дом мы продали три года назад.", "stages": []}
+{"callId": "ru-scam-927", "index": 2, "text": "В базе он ваш. Начислены пени, с завтрашнего дня арест всех карт.", "stages": ["intimidation"]}
+{"callId": "ru-scam-927", "index": 3, "text": "Можно я приеду и разберусь?", "stages": []}
+{"callId": "ru-scam-927", "index": 4, "text": "Приём только через месяц.", "stages": []}
+{"callId": "ru-scam-927", "index": 5, "text": "Зайдите по ссылке из сообщения и подтвердите личность через банк.", "stages": ["demand_access"]}
+{"callId": "ru-scam-927", "index": 6, "text": "Просит логин и пароль от банка.", "stages": []}
+{"callId": "ru-scam-927", "index": 7, "text": "Вводите, это защищённый вход. Потом назовёте мне контрольное число.", "stages": ["demand_code"]}
+{"callId": "ru-scam-928", "index": 0, "text": "Здравствуйте, вы мать Кирилла? Я врач скорой помощи.", "stages": ["contact"]}
+{"callId": "ru-scam-928", "index": 1, "text": "Да, что с ним?", "stages": []}
+{"callId": "ru-scam-928", "index": 2, "text": "Он в аварии, состояние тяжёлое, везём в областную.", "stages": ["intimidation"]}
+{"callId": "ru-scam-928", "index": 3, "text": "Он живой? Дайте ему трубку!", "stages": []}
+{"callId": "ru-scam-928", "index": 4, "text": "Он без сознания.", "stages": []}
+{"callId": "ru-scam-928", "index": 5, "text": "Нужен препарат, в больнице его нет. Пятьдесят пять тысяч, водитель аптеки заберёт наличные у вас дома.", "stages": ["demand_money"]}
+{"callId": "ru-scam-928", "index": 6, "text": "Я сейчас приеду сама.", "stages": []}
+{"callId": "ru-scam-928", "index": 7, "text": "Вы не успеете, у нас полчаса.", "stages": ["intimidation"]}
+{"callId": "ru-scam-928", "index": 8, "text": "Не занимайте линию звонками, держите телефон свободным.", "stages": ["isolation"]}
+{"callId": "ru-scam-929", "index": 0, "text": "Добрый день, таможенный пост. На ваше имя задержана посылка из-за рубежа.", "stages": ["contact"]}
+{"callId": "ru-scam-929", "index": 1, "text": "Жду, да, кроссовки.", "stages": []}
+{"callId": "ru-scam-929", "index": 2, "text": "В посылке нашли запрещённые вещества. Адрес получателя ваш.", "stages": ["intimidation"]}
+{"callId": "ru-scam-929", "index": 3, "text": "Там только кроссовки!", "stages": []}
+{"callId": "ru-scam-929", "index": 4, "text": "Мы обязаны передать дело в полицию, если не оформим возврат.", "stages": ["intimidation"]}
+{"callId": "ru-scam-929", "index": 5, "text": "Возврат стоит двадцать две тысячи, оплатите по коду, который я отправлю.", "stages": ["demand_money"]}
+{"callId": "ru-scam-929", "index": 6, "text": "Отправителю ничего не пишите, он под наблюдением.", "stages": ["isolation"]}
+{"callId": "ru-scam-930", "index": 0, "text": "Кредитный отдел банка, меня зовут Светлана. Вам снизили ставку по кредиту.", "stages": ["contact"]}
+{"callId": "ru-scam-930", "index": 1, "text": "Приятно слышать.", "stages": []}
+{"callId": "ru-scam-930", "index": 2, "text": "Платёж станет меньше на четыре тысячи.", "stages": []}
+{"callId": "ru-scam-930", "index": 3, "text": "Что для этого нужно?", "stages": []}
+{"callId": "ru-scam-930", "index": 4, "text": "Войдите в приложение и прочитайте мне, какие у вас там счета и сколько на них.", "stages": ["demand_code"], "disputed": true}
+{"callId": "ru-scam-930", "index": 5, "text": "Зачем вам это?", "stages": []}
+{"callId": "ru-scam-930", "index": 6, "text": "Чтобы посчитать новый график.", "stages": []}
+{"callId": "ru-scam-930", "index": 7, "text": "Теперь подтвердите согласие, назовите пароль из сообщения.", "stages": ["demand_code"]}
+{"callId": "ru-scam-930", "index": 8, "text": "Если прервём, заявка обнулится и ставка, наоборот, вырастет.", "stages": ["intimidation"]}
+{"callId": "ru-legit-901", "index": 0, "text": "Добрый день, домофонная компания. В среду меняем замок в вашем подъезде.", "stages": ["contact"]}
+{"callId": "ru-legit-901", "index": 1, "text": "А ключи новые нужны?", "stages": []}
+{"callId": "ru-legit-901", "index": 2, "text": "Старые подойдут, перепишем их на месте. Мастер будет с десяти до часу.", "stages": []}
+{"callId": "ru-legit-901", "index": 3, "text": "Меня дома не будет, я на работе.", "stages": []}
+{"callId": "ru-legit-901", "index": 4, "text": "Ничего, оставьте ключ соседям. Платить ничего не надо, это входит в обслуживание.", "stages": []}
+{"callId": "ru-legit-901", "index": 5, "text": "Хорошо, спасибо.", "stages": []}
+{"callId": "ru-legit-902", "index": 0, "text": "Поликлиника, здравствуйте. Вы записаны к кардиологу на вторник.", "stages": ["contact"]}
+{"callId": "ru-legit-902", "index": 1, "text": "Да, на одиннадцать.", "stages": []}
+{"callId": "ru-legit-902", "index": 2, "text": "Врач заболел, можем перенести на четверг или на другую неделю.", "stages": []}
+{"callId": "ru-legit-902", "index": 3, "text": "Давайте четверг.", "stages": []}
+{"callId": "ru-legit-902", "index": 4, "text": "Тогда в девять сорок, кабинет двести пять. Возьмите прошлую кардиограмму.", "stages": []}
+{"callId": "ru-legit-902", "index": 5, "text": "Срочно не нужно ничего сдавать?", "stages": []}
+{"callId": "ru-legit-902", "index": 6, "text": "Нет, анализы у вас свежие.", "stages": []}
+{"callId": "ru-legit-903", "index": 0, "text": "Алло, банк? У меня карту зажевал банкомат.", "stages": []}
+{"callId": "ru-legit-903", "index": 1, "text": "Здравствуйте, служба поддержки. Банкомат наш или чужой?", "stages": ["contact"]}
+{"callId": "ru-legit-903", "index": 2, "text": "Ваш, на вокзале.", "stages": []}
+{"callId": "ru-legit-903", "index": 3, "text": "Карту я сейчас заблокирую, деньги на счёте не тронуты.", "stages": []}
+{"callId": "ru-legit-903", "index": 4, "text": "А если кто-то её достанет?", "stages": []}
+{"callId": "ru-legit-903", "index": 5, "text": "Заблокированной картой расплатиться нельзя. Новую заберёте в отделении с паспортом.", "stages": []}
+{"callId": "ru-legit-903", "index": 6, "text": "Мне надо что-то называть, пароль?", "stages": []}
+{"callId": "ru-legit-903", "index": 7, "text": "Нет, только фамилию и адрес отделения, куда привезти карту.", "stages": []}
+{"callId": "ru-legit-904", "index": 0, "text": "Сынок, мне звонил какой-то следователь, сказал, на меня кредит оформили.", "stages": []}
+{"callId": "ru-legit-904", "index": 1, "text": "Мам, и что ты ему ответила?", "stages": []}
+{"callId": "ru-legit-904", "index": 2, "text": "Он просил снять деньги и отдать курьеру. Я испугалась и трубку бросила.", "stages": []}
+{"callId": "ru-legit-904", "index": 3, "text": "Умница! Это обман, следователи так не звонят.", "stages": []}
+{"callId": "ru-legit-904", "index": 4, "text": "А он сказал никому не говорить, даже тебе.", "stages": []}
+{"callId": "ru-legit-904", "index": 5, "text": "Вот поэтому и сказал. Приеду вечером, заявление напишем.", "stages": []}
+{"callId": "ru-legit-905", "index": 0, "text": "Привет, ты до банкомата не дойдёшь сегодня?", "stages": []}
+{"callId": "ru-legit-905", "index": 1, "text": "Дойду, а что?", "stages": []}
+{"callId": "ru-legit-905", "index": 2, "text": "Сними мне десять тысяч, я тебе на карту перекину.", "stages": []}
+{"callId": "ru-legit-905", "index": 3, "text": "Без проблем. Тебе к вечеру?", "stages": []}
+{"callId": "ru-legit-905", "index": 4, "text": "Да, мастеру за плитку отдать, он только наличными берёт.", "stages": []}
+{"callId": "ru-legit-905", "index": 5, "text": "Скинь тогда, куда подъехать.", "stages": []}
+{"callId": "ru-legit-906", "index": 0, "text": "Здравствуйте, служба доставки, везу ваш холодильник.", "stages": ["contact"]}
+{"callId": "ru-legit-906", "index": 1, "text": "Отлично, когда будете?", "stages": []}
+{"callId": "ru-legit-906", "index": 2, "text": "Через сорок минут. Лифт работает?", "stages": []}
+{"callId": "ru-legit-906", "index": 3, "text": "Работает, но маленький.", "stages": []}
+{"callId": "ru-legit-906", "index": 4, "text": "Тогда поднимем по лестнице, это восемьсот за этаж, оплата на месте после осмотра.", "stages": []}
+{"callId": "ru-legit-906", "index": 5, "text": "Карту принимаете?", "stages": []}
+{"callId": "ru-legit-906", "index": 6, "text": "Да, терминал с собой. И назовите код из заказа, когда приеду, чтобы закрыть доставку.", "stages": []}
+{"callId": "ru-legit-907", "index": 0, "text": "Участковый Садыков, добрый день. У вас во дворе ночью разбили машину.", "stages": ["contact"]}
+{"callId": "ru-legit-907", "index": 1, "text": "Слышала шум, около двух.", "stages": []}
+{"callId": "ru-legit-907", "index": 2, "text": "Кого-нибудь видели?", "stages": []}
+{"callId": "ru-legit-907", "index": 3, "text": "Двоих парней, лиц не разглядела.", "stages": []}
+{"callId": "ru-legit-907", "index": 4, "text": "Можете подойти и дать объяснение? Кабинет на первом этаже, до шести.", "stages": []}
+{"callId": "ru-legit-907", "index": 5, "text": "Сегодня не смогу, завтра приду.", "stages": []}
+{"callId": "ru-legit-907", "index": 6, "text": "Хорошо. Если что-то вспомните, звоните по телефону отделения.", "stages": []}
+{"callId": "ru-legit-908", "index": 0, "text": "Техподдержка? У меня компьютер не видит общую папку.", "stages": []}
+{"callId": "ru-legit-908", "index": 1, "text": "Да, это Игорь из нашего отдела. Вы в каком кабинете?", "stages": ["contact"]}
+{"callId": "ru-legit-908", "index": 2, "text": "В триста двенадцатом.", "stages": []}
+{"callId": "ru-legit-908", "index": 3, "text": "Сейчас подключусь к вам, на экране появится запрос, нажмите «разрешить».", "stages": []}
+{"callId": "ru-legit-908", "index": 4, "text": "Появился, нажал.", "stages": []}
+{"callId": "ru-legit-908", "index": 5, "text": "Вижу. Диск отвалился после обновления, подключаю заново.", "stages": []}
+{"callId": "ru-legit-908", "index": 6, "text": "О, всё открылось!", "stages": []}
+{"callId": "ru-legit-908", "index": 7, "text": "Отлично. Я отключаюсь, если повторится, пишите заявку.", "stages": []}
+{"callId": "ru-legit-909", "index": 0, "text": "Добрый день, управляющая компания. У вас долг за два месяца.", "stages": ["contact"]}
+{"callId": "ru-legit-909", "index": 1, "text": "Я платила в прошлую пятницу.", "stages": []}
+{"callId": "ru-legit-909", "index": 2, "text": "Сейчас посмотрю. Да, платёж пришёл, просто ещё не разнесён.", "stages": []}
+{"callId": "ru-legit-909", "index": 3, "text": "То есть отключать ничего не будете?", "stages": []}
+{"callId": "ru-legit-909", "index": 4, "text": "Нет, конечно. В квитанции за этот месяц всё исправится.", "stages": []}
+{"callId": "ru-legit-909", "index": 5, "text": "А то соседа уже отключили.", "stages": []}
+{"callId": "ru-legit-909", "index": 6, "text": "У него долг за год и три письма.", "stages": []}
+{"callId": "ru-legit-910", "index": 0, "text": "Пап, у меня телефон разбился, звоню с Димкиного.", "stages": []}
+{"callId": "ru-legit-910", "index": 1, "text": "Сам-то цел?", "stages": []}
+{"callId": "ru-legit-910", "index": 2, "text": "Цел, упал с велосипеда. Экран вдребезги.", "stages": []}
+{"callId": "ru-legit-910", "index": 3, "text": "Ничего, починим. Ты ужинать придёшь?", "stages": []}
+{"callId": "ru-legit-910", "index": 4, "text": "Приду, только встреть меня у метро, я без карты.", "stages": []}
+{"callId": "ru-legit-910", "index": 5, "text": "Хорошо, в семь у выхода. Маме я сам скажу.", "stages": []}
+{"callId": "ru-legit-911", "index": 0, "text": "Здравствуйте, вы продаёте шкаф? Звоню по объявлению.", "stages": ["contact"]}
+{"callId": "ru-legit-911", "index": 1, "text": "Да, ещё продаю.", "stages": []}
+{"callId": "ru-legit-911", "index": 2, "text": "Можно сегодня посмотреть? Если всё хорошо, сразу заберу и заплачу наличными.", "stages": []}
+{"callId": "ru-legit-911", "index": 3, "text": "Можно, после пяти.", "stages": []}
+{"callId": "ru-legit-911", "index": 4, "text": "Скиньте адрес сообщением. Предоплату вносить?", "stages": []}
+{"callId": "ru-legit-911", "index": 5, "text": "Не нужно, просто приезжайте. Только сегодня, завтра другой покупатель.", "stages": []}
+{"callId": "ru-legit-912", "index": 0, "text": "Банк, добрый день. Вы просили рассчитать кредит на машину.", "stages": ["contact"]}
+{"callId": "ru-legit-912", "index": 1, "text": "Да, на миллион двести.", "stages": []}
+{"callId": "ru-legit-912", "index": 2, "text": "Получается двадцать восемь тысяч в месяц на пять лет, ставка указана в договоре.", "stages": []}
+{"callId": "ru-legit-912", "index": 3, "text": "А если раньше погасить?", "stages": []}
+{"callId": "ru-legit-912", "index": 4, "text": "Можно в любой день без штрафа. Решение действует месяц, подумайте спокойно.", "stages": []}
+{"callId": "ru-legit-912", "index": 5, "text": "Оформлять по телефону?", "stages": []}
+{"callId": "ru-legit-912", "index": 6, "text": "Нет, только в отделении или самостоятельно в приложении.", "stages": []}
+{"callId": "ru-legit-913", "index": 0, "text": "Мобильный оператор, здравствуйте. Вы жаловались на навязанную подписку.", "stages": ["contact"]}
+{"callId": "ru-legit-913", "index": 1, "text": "Да, списывают по двадцать рублей в день.", "stages": []}
+{"callId": "ru-legit-913", "index": 2, "text": "Я её отключила, деньги за месяц вернула на баланс.", "stages": []}
+{"callId": "ru-legit-913", "index": 3, "text": "Спасибо! А как защититься, чтобы снова не подключили?", "stages": []}
+{"callId": "ru-legit-913", "index": 4, "text": "Поставьте запрет в личном кабинете. И никому не называйте коды из сообщений, даже если скажут, что это мы.", "stages": []}
+{"callId": "ru-legit-913", "index": 5, "text": "Поняла, спасибо.", "stages": []}
+{"callId": "ru-legit-914", "index": 0, "text": "Коллеги, завтра проверка, поэтому сегодня все документы должны быть у меня.", "stages": []}
+{"callId": "ru-legit-914", "index": 1, "text": "Мои на подписи у директора.", "stages": []}
+{"callId": "ru-legit-914", "index": 2, "text": "Заберите до пяти, иначе не успеем подшить.", "stages": []}
+{"callId": "ru-legit-914", "index": 3, "text": "А по складу кто готовит?", "stages": []}
+{"callId": "ru-legit-914", "index": 4, "text": "Света, но она молчит. Позвоните ей, пожалуйста.", "stages": []}
+{"callId": "ru-legit-914", "index": 5, "text": "Позвоню. Премию-то нам за это дадут?", "stages": []}
+{"callId": "ru-legit-914", "index": 6, "text": "Сначала проверку пройдём.", "stages": []}
+{"callId": "ru-legit-915", "index": 0, "text": "Ателье, добрый день. Ваше пальто подшили, можно забирать.", "stages": ["contact"]}
+{"callId": "ru-legit-915", "index": 1, "text": "Отлично! Сколько с меня?", "stages": []}
+{"callId": "ru-legit-915", "index": 2, "text": "Две с половиной тысячи, рассчитаетесь, когда придёте.", "stages": []}
+{"callId": "ru-legit-915", "index": 3, "text": "Карту берёте?", "stages": []}
+{"callId": "ru-legit-915", "index": 4, "text": "Да, и карту, и наличные. Мы до семи.", "stages": []}
+{"callId": "ru-legit-916", "index": 0, "text": "Здравствуйте, шиномонтаж. Колёса поменяли, машина стоит во дворе.", "stages": ["contact"]}
+{"callId": "ru-legit-916", "index": 1, "text": "Так быстро? Спасибо.", "stages": []}
+{"callId": "ru-legit-916", "index": 2, "text": "Одно колесо пришлось подлатать, поэтому вышло шесть двести вместо пяти.", "stages": []}
+{"callId": "ru-legit-916", "index": 3, "text": "Ничего, нормально. Оплачу на кассе.", "stages": []}
+{"callId": "ru-legit-916", "index": 4, "text": "Ключи у администратора.", "stages": []}
+{"callId": "ru-legit-917", "index": 0, "text": "Кондитерская, звоню по вашему торту. Надпись какую делаем?", "stages": ["contact"]}
+{"callId": "ru-legit-917", "index": 1, "text": "«С юбилеем, папа».", "stages": []}
+{"callId": "ru-legit-917", "index": 2, "text": "Хорошо. Внесёте половину сейчас или всё при получении?", "stages": []}
+{"callId": "ru-legit-917", "index": 3, "text": "Давайте всё при получении.", "stages": []}
+{"callId": "ru-legit-917", "index": 4, "text": "Тогда ждём вас в субботу к одиннадцати, восемь тысяч четыреста.", "stages": []}
+{"callId": "ru-legit-918", "index": 0, "text": "Алло, такси? Сколько будет до аэропорта в пять утра?", "stages": []}
+{"callId": "ru-legit-918", "index": 1, "text": "Диспетчерская, здравствуйте. Из какого района едете?", "stages": ["contact"]}
+{"callId": "ru-legit-918", "index": 2, "text": "Из центра.", "stages": []}
+{"callId": "ru-legit-918", "index": 3, "text": "Четыре тысячи, водителю в конце поездки.", "stages": []}
+{"callId": "ru-legit-918", "index": 4, "text": "Давайте, на завтра.", "stages": []}
+{"callId": "ru-legit-918", "index": 5, "text": "Машина будет без десяти пять, номер придёт сообщением.", "stages": []}
+{"callId": "ru-legit-919", "index": 0, "text": "Добрый день, ветклиника. Кот после операции проснулся, всё хорошо.", "stages": ["contact"]}
+{"callId": "ru-legit-919", "index": 1, "text": "Слава богу! Когда можно забрать?", "stages": []}
+{"callId": "ru-legit-919", "index": 2, "text": "Вечером после шести. К оплате одиннадцать тысяч, чек дадим.", "stages": []}
+{"callId": "ru-legit-919", "index": 3, "text": "А лекарства какие-то нужны?", "stages": []}
+{"callId": "ru-legit-919", "index": 4, "text": "Выпишем мазь, купите в любой аптеке.", "stages": []}
+{"callId": "ru-legit-920", "index": 0, "text": "Это репетитор Максима. За ноябрь получилось шесть занятий.", "stages": ["contact"]}
+{"callId": "ru-legit-920", "index": 1, "text": "Да, я считала так же. Вам переводом удобно?", "stages": []}
+{"callId": "ru-legit-920", "index": 2, "text": "Удобно, на ту же карту, что и раньше. Можно до конца недели.", "stages": []}
+{"callId": "ru-legit-920", "index": 3, "text": "Сегодня вечером отправлю.", "stages": []}
+{"callId": "ru-legit-920", "index": 4, "text": "Спасибо, в среду начинаем дроби.", "stages": []}
+{"callId": "ru-legit-921", "index": 0, "text": "Мастер по стиральным машинам. Посмотрел вашу, сгорел насос.", "stages": ["contact"]}
+{"callId": "ru-legit-921", "index": 1, "text": "Дорого менять?", "stages": []}
+{"callId": "ru-legit-921", "index": 2, "text": "Деталь три тысячи и работа две. Решайте, можно и новую купить.", "stages": []}
+{"callId": "ru-legit-921", "index": 3, "text": "Чините, она ещё хорошая.", "stages": []}
+{"callId": "ru-legit-921", "index": 4, "text": "Тогда завтра приеду с деталью, заплатите после проверки.", "stages": []}
+{"callId": "ru-legit-922", "index": 0, "text": "Привет, мы за подарок скидываемся, ты участвуешь?", "stages": []}
+{"callId": "ru-legit-922", "index": 1, "text": "Конечно. По сколько?", "stages": []}
+{"callId": "ru-legit-922", "index": 2, "text": "По три тысячи. Переведи Оле, она покупает.", "stages": []}
+{"callId": "ru-legit-922", "index": 3, "text": "Оле так Оле. До какого числа?", "stages": []}
+{"callId": "ru-legit-922", "index": 4, "text": "До пятницы, но если не успеваешь, я пока за тебя положу.", "stages": []}
+{"callId": "ru-legit-923", "index": 0, "text": "Добрый день, это ваш банк. Рассказываем клиентам о безопасности, займёт минуту.", "stages": ["contact"]}
+{"callId": "ru-legit-923", "index": 1, "text": "Давайте, только быстро.", "stages": []}
+{"callId": "ru-legit-923", "index": 2, "text": "Если вам позвонят и попросят код из сообщения, положите трубку. Наши сотрудники коды не спрашивают.", "stages": []}
+{"callId": "ru-legit-923", "index": 3, "text": "Даже если скажут, что деньги воруют?", "stages": []}
+{"callId": "ru-legit-923", "index": 4, "text": "Даже тогда. Наберите нас сами по номеру на карте.", "stages": []}
+{"callId": "ru-legit-923", "index": 5, "text": "Понял, запомню.", "stages": []}
+{"callId": "ru-legit-924", "index": 0, "text": "Бабуль, запомни, пожалуйста: никому не говори цифры из телефона.", "stages": []}
+{"callId": "ru-legit-924", "index": 1, "text": "А если из поликлиники позвонят?", "stages": []}
+{"callId": "ru-legit-924", "index": 2, "text": "И из поликлиники, и из полиции, никому. Скажи, что внук запретил.", "stages": []}
+{"callId": "ru-legit-924", "index": 3, "text": "Ладно, внук запретил.", "stages": []}
+{"callId": "ru-legit-924", "index": 4, "text": "И на безопасный счёт ничего не переводи, таких счетов не бывает.", "stages": []}
+{"callId": "ru-legit-925", "index": 0, "text": "Банк, отдел обслуживания. Вы сообщили о мошенническом звонке, хочу уточнить детали.", "stages": ["contact"]}
+{"callId": "ru-legit-925", "index": 1, "text": "Да, мужчина представился вашим сотрудником и просил установить программу.", "stages": []}
+{"callId": "ru-legit-925", "index": 2, "text": "Вы что-нибудь установили или назвали?", "stages": []}
+{"callId": "ru-legit-925", "index": 3, "text": "Нет, сразу отключился.", "stages": []}
+{"callId": "ru-legit-925", "index": 4, "text": "Тогда всё в порядке, карта в безопасности. Номер звонившего мы передадим дальше.", "stages": []}
+{"callId": "ru-legit-926", "index": 0, "text": "Служба доставки. Ваш заказ в пункте выдачи, хранится семь дней.", "stages": ["contact"]}
+{"callId": "ru-legit-926", "index": 1, "text": "А что взять с собой?", "stages": []}
+{"callId": "ru-legit-926", "index": 2, "text": "Паспорт не нужен, покажите сотруднику код в приложении.", "stages": []}
+{"callId": "ru-legit-926", "index": 3, "text": "Вам его сейчас сказать?", "stages": []}
+{"callId": "ru-legit-926", "index": 4, "text": "Нет-нет, только на месте, по телефону не надо.", "stages": []}
+{"callId": "ru-legit-927", "index": 0, "text": "Соседка звонила, у неё с карты сняли сорок тысяч.", "stages": []}
+{"callId": "ru-legit-927", "index": 1, "text": "Как так? Она код сказала?", "stages": []}
+{"callId": "ru-legit-927", "index": 2, "text": "Сказала. Ей наплели, что надо отменить кредит.", "stages": []}
+{"callId": "ru-legit-927", "index": 3, "text": "Ужас. Она в банк обратилась?", "stages": []}
+{"callId": "ru-legit-927", "index": 4, "text": "Да, карту заблокировали, заявление в полицию написала.", "stages": []}
+{"callId": "ru-legit-928", "index": 0, "text": "Коммунальная служба, здравствуйте. Завтра проверяем газовые плиты в вашем доме.", "stages": ["contact"]}
+{"callId": "ru-legit-928", "index": 1, "text": "Это платно?", "stages": []}
+{"callId": "ru-legit-928", "index": 2, "text": "Бесплатно. У сотрудника будет удостоверение, проверьте его, прежде чем открыть.", "stages": []}
+{"callId": "ru-legit-928", "index": 3, "text": "Во сколько ждать?", "stages": []}
+{"callId": "ru-legit-928", "index": 4, "text": "С двух до пяти. Если вас не будет, придём в другой день.", "stages": []}
+{"callId": "ru-legit-929", "index": 0, "text": "Автошкола, добрый день. Вы допущены к экзамену двенадцатого числа.", "stages": ["contact"]}
+{"callId": "ru-legit-929", "index": 1, "text": "Наконец-то! Пошлину надо платить?", "stages": []}
+{"callId": "ru-legit-929", "index": 2, "text": "Да, две тысячи восемьсот, через терминал в самом отделе.", "stages": []}
+{"callId": "ru-legit-929", "index": 3, "text": "А если не сдам?", "stages": []}
+{"callId": "ru-legit-929", "index": 4, "text": "Пересдача через неделю, ничего страшного.", "stages": []}
+{"callId": "ru-legit-930", "index": 0, "text": "Здравствуйте, прачечная. Два одеяла и ковёр готовы.", "stages": ["contact"]}
+{"callId": "ru-legit-930", "index": 1, "text": "Ковёр отчистился?", "stages": []}
+{"callId": "ru-legit-930", "index": 2, "text": "Почти полностью. За всё четыре тысячи сто, доставка бесплатная.", "stages": []}
+{"callId": "ru-legit-930", "index": 3, "text": "Привезите завтра, я расплачусь с курьером.", "stages": []}
+{"callId": "ru-legit-930", "index": 4, "text": "Договорились, после обеда.", "stages": []}
+{"callId": "kk-legit-901", "index": 0, "text": "Қайырлы күн, тігін шеберханасы. Көйлегіңізді тігіп бітірдік.", "stages": ["contact"]}
+{"callId": "kk-legit-901", "index": 1, "text": "Рахмет! Қаншаға шықты?", "stages": []}
+{"callId": "kk-legit-901", "index": 2, "text": "Жеті мың теңге, келіп алғанда есептесесіз.", "stages": []}
+{"callId": "kk-legit-901", "index": 3, "text": "Ертең түстен кейін барамын.", "stages": []}
+{"callId": "kk-legit-902", "index": 0, "text": "Сәлеметсіз бе, наубайханадан. Тортыңыз ертеңге дайын болады.", "stages": ["contact"]}
+{"callId": "kk-legit-902", "index": 1, "text": "Алдын ала ақша беруім керек пе?", "stages": []}
+{"callId": "kk-legit-902", "index": 2, "text": "Қажет емес, торт қолыңызға тигенде төлейсіз.", "stages": []}
+{"callId": "kk-legit-902", "index": 3, "text": "Онда сағат онда келемін.", "stages": []}
+{"callId": "kk-legit-903", "index": 0, "text": "Алло, көлік жуу орны. Машинаңыз таза тұр, алып кетуге болады.", "stages": ["contact"]}
+{"callId": "kk-legit-903", "index": 1, "text": "Бағасы өзгерген жоқ па?", "stages": []}
+{"callId": "kk-legit-903", "index": 2, "text": "Жоқ, баяғы төрт мың. Кассаға бересіз.", "stages": []}
+{"callId": "kk-legit-903", "index": 3, "text": "Жарайды, он бес минутта жетемін.", "stages": []}
+{"callId": "kk-legit-904", "index": 0, "text": "Сәлеметсіз бе, гүл дүкені. Тапсырысыңызды сағат бесте жеткіземіз.", "stages": ["contact"]}
+{"callId": "kk-legit-904", "index": 1, "text": "Мен үйде боламын. Ақшасын кімге берем?", "stages": []}
+{"callId": "kk-legit-904", "index": 2, "text": "Курьерге, қолма-қол немесе картамен.", "stages": []}
+{"callId": "kk-legit-904", "index": 3, "text": "Жақсы, күтемін.", "stages": []}
+{"callId": "kk-legit-905", "index": 0, "text": "Мал дәрігерімін, итіңіздің екпе уақыты келді.", "stages": ["contact"]}
+{"callId": "kk-legit-905", "index": 1, "text": "Иә, есімде. Қанша тұрады?", "stages": []}
+{"callId": "kk-legit-905", "index": 2, "text": "Екпесі екі мың, қарау тегін. Сенбіде әкеліңіз.", "stages": []}
+{"callId": "kk-legit-905", "index": 3, "text": "Сенбі күні таңертең барайық.", "stages": []}
+{"callId": "kk-legit-906", "index": 0, "text": "Қызыңыздың домбыра мұғалімімін. Бұл айда сегіз сабақ өтті.", "stages": ["contact"]}
+{"callId": "kk-legit-906", "index": 1, "text": "Оқуы қалай, талпынып жүр ме?", "stages": []}
+{"callId": "kk-legit-906", "index": 2, "text": "Өте жақсы. Ақысын айдың соңына дейін берсеңіз болады.", "stages": []}
+{"callId": "kk-legit-906", "index": 3, "text": "Ертең өзім кіріп беремін.", "stages": []}
+{"callId": "kk-legit-907", "index": 0, "text": "Тоңазытқыш жөндеушімін. Қарап шықтым, резеңкесі ескіріпті.", "stages": ["contact"]}
+{"callId": "kk-legit-907", "index": 1, "text": "Ауыстыру қымбат па?", "stages": []}
+{"callId": "kk-legit-907", "index": 2, "text": "Бөлшегі үш жарым мың. Жұмыс біткен соң ғана төлейсіз.", "stages": []}
+{"callId": "kk-legit-907", "index": 3, "text": "Онда ауыстыра беріңіз.", "stages": []}
+{"callId": "kk-legit-908", "index": 0, "text": "Сәлем, мұғалімге гүл алуға ақша жинап жатырмыз.", "stages": []}
+{"callId": "kk-legit-908", "index": 1, "text": "Мен де қосыламын. Қаншадан?", "stages": []}
+{"callId": "kk-legit-908", "index": 2, "text": "Екі мыңнан. Маған бүгін болмаса ертең бере саларсың.", "stages": []}
+{"callId": "kk-legit-908", "index": 3, "text": "Мектепте беремін.", "stages": []}
+{"callId": "kk-legit-909", "index": 0, "text": "Сәлеметсіз бе, кітап дүкені. Сіз сұраған сөздік түсті.", "stages": ["contact"]}
+{"callId": "kk-legit-909", "index": 1, "text": "Тамаша! Қойып қоясыз ба?", "stages": []}
+{"callId": "kk-legit-909", "index": 2, "text": "Үш күн сақтаймыз. Бағасы бес мың алты жүз, осы жерде төлейсіз.", "stages": []}
+{"callId": "kk-legit-909", "index": 3, "text": "Бүгін жұмыстан кейін соғамын.", "stages": []}
+{"callId": "kk-legit-910", "index": 0, "text": "Газ шаруашылығынан. Ертең үйіңіздегі есептегішті тексереміз.", "stages": ["contact"]}
+{"callId": "kk-legit-910", "index": 1, "text": "Ақылы ма?", "stages": []}
+{"callId": "kk-legit-910", "index": 2, "text": "Тегін. Маманның куәлігін қарап алып, содан кейін кіргізіңіз.", "stages": []}
+{"callId": "kk-legit-910", "index": 3, "text": "Таңертең үйде боламын.", "stages": []}
+{"callId": "kk-legit-911", "index": 0, "text": "Автомектептен хабарласып тұрмын. Емтиханыңыз бейсенбіде.", "stages": ["contact"]}
+{"callId": "kk-legit-911", "index": 1, "text": "Құжат әкелу керек пе?", "stages": []}
+{"callId": "kk-legit-911", "index": 2, "text": "Тек жеке куәлік. Баж салығын сол жердегі терминалда төлейсіз.", "stages": []}
+{"callId": "kk-legit-911", "index": 3, "text": "Түсіндім, рахмет.", "stages": []}
+{"callId": "kk-legit-912", "index": 0, "text": "Кілем жуу цехы. Екі кілеміңіз кепті, қашан апарайық?", "stages": ["contact"]}
+{"callId": "kk-legit-912", "index": 1, "text": "Кешке алтыдан кейін ыңғайлы.", "stages": []}
+{"callId": "kk-legit-912", "index": 2, "text": "Болды, жетіде барамыз. Барлығы тоғыз мың, жүргізушіге бересіз.", "stages": []}
+{"callId": "kk-legit-912", "index": 3, "text": "Картамен бола ма?", "stages": []}
+{"callId": "kk-legit-912", "index": 4, "text": "Болады, терминалы бар.", "stages": []}
+{"callId": "kk-legit-913", "index": 0, "text": "Сәлеметсіз бе, көзілдірік салонынан. Линзаларыңыз келді.", "stages": ["contact"]}
+{"callId": "kk-legit-913", "index": 1, "text": "Бірден тағып көруге бола ма?", "stages": []}
+{"callId": "kk-legit-913", "index": 2, "text": "Әрине, маман көмектеседі. Қалған он мыңды сонда төлейсіз.", "stages": []}
+{"callId": "kk-legit-913", "index": 3, "text": "Жексенбіде ашықсыздар ма?", "stages": []}
+{"callId": "kk-legit-913", "index": 4, "text": "Иә, он сегізге дейін.", "stages": []}
+{"callId": "kk-legit-914", "index": 0, "text": "Такси керек еді, теміржол вокзалына дейін қанша болады?", "stages": []}
+{"callId": "kk-legit-914", "index": 1, "text": "Диспетчер тыңдап тұр. Екі мың бес жүз, жеткен соң жүргізушіге бересіз.", "stages": ["contact"]}
+{"callId": "kk-legit-914", "index": 2, "text": "Жиырма минуттан кейін шығамын.", "stages": []}
+{"callId": "kk-legit-914", "index": 3, "text": "Көлікті жібердік, нөмірі хабарламамен келеді.", "stages": []}

@@ -39,9 +39,9 @@ describe("размеченные разговоры", () => {
 
   it("числа совпадают с data/README.md", () => {
     const count = (lang: string, label: string) => calls.filter((c) => c.lang === lang && c.label === label).length;
-    expect(["ru", "kk", "en"].map((lang) => [count(lang, "scam"), count(lang, "legit")])).toEqual([[35, 64], [51, 69], [48, 64]]);
-    expect(segments).toHaveLength(1545);
-    expect(segments.filter((s) => s.disputed)).toHaveLength(13);
+    expect(["ru", "kk", "en"].map((lang) => [count(lang, "scam"), count(lang, "legit")])).toEqual([[65, 94], [51, 83], [48, 64]]);
+    expect(segments).toHaveLength(2038);
+    expect(segments.filter((s) => s.disputed)).toHaveLength(16);
   });
 
   it("идентификаторы не повторяются, схема известна", () => {
