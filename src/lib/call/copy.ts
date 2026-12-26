@@ -15,6 +15,8 @@ export interface Copy {
   loadModels: string;
   downloadNote: string;
   status: Record<CallStatus, string>;
+  /** Вместо «Слушаю» и оценки разговора, пока с микрофона не пошёл звук. */
+  openingMicrophone: string;
   listen: string;
   stopListening: string;
   newCall: string;
@@ -56,6 +58,7 @@ export const COPY: Record<CallLanguage, Copy> = {
     loadModels: "Prepare",
     downloadNote: "The first time, about 700 MB is downloaded. Later it opens from the browser's memory.",
     status: { idle: "Not ready yet", loading: "Preparing", ready: "Ready to listen", listening: "Listening", finished: "Call ended" },
+    openingMicrophone: "Waiting for the microphone…",
     listen: "Start listening",
     stopListening: "End call",
     newCall: "New call",
@@ -114,6 +117,7 @@ export const COPY: Record<CallLanguage, Copy> = {
     loadModels: "Подготовить",
     downloadNote: "В первый раз скачается около 700 МБ. Потом всё откроется из памяти браузера.",
     status: { idle: "Ещё не готово", loading: "Подготовка", ready: "Можно слушать", listening: "Слушаю", finished: "Звонок окончен" },
+    openingMicrophone: "Жду микрофон…",
     listen: "Начать слушать",
     stopListening: "Завершить",
     newCall: "Новый звонок",
@@ -172,6 +176,7 @@ export const COPY: Record<CallLanguage, Copy> = {
     loadModels: "Дайындау",
     downloadNote: "Алғаш рет шамамен 360 МБ жүктеледі. Кейін браузер жадынан ашылады.",
     status: { idle: "Әлі дайын емес", loading: "Дайындалып жатыр", ready: "Тыңдауға дайын", listening: "Тыңдап тұр", finished: "Қоңырау аяқталды" },
+    openingMicrophone: "Микрофон қосылуын күтіп тұр…",
     listen: "Тыңдауды бастау",
     stopListening: "Аяқтау",
     newCall: "Жаңа қоңырау",

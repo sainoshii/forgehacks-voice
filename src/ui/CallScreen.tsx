@@ -18,6 +18,7 @@ export function CallScreen({ state, engine, language, onLanguageChange }: Screen
   const copy = COPY[language];
   const inCall = state.status === "listening" || state.status === "finished";
   const loadingSample = isLoadingSample(state);
+  const status = state.isOpening ? copy.openingMicrophone : copy.status[statusFor(state, language)];
 
   return (
     <div className="screen" lang={language}>
@@ -43,7 +44,7 @@ export function CallScreen({ state, engine, language, onLanguageChange }: Screen
         </div>
       </header>
       <div className="sr-only" role="status" aria-atomic="true">
-        {loadingSample ? copy.loadingSample.title : copy.status[statusFor(state, language)]}
+        {loadingSample ? copy.loadingSample.title : status}
       </div>
       <main>
         {inCall ? (

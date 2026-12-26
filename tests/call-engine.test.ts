@@ -135,6 +135,38 @@ describe("ход звонка", () => {
     expect(sent.at(-1)).toMatchObject({ type: "audio", language: "kk", callId: 1 });
   });
 
+  it("пока с микрофона не пошёл звук, экран не говорит, что слушает", async () => {
+    let feed: (samples: Float32Array) => void = () => {};
+    const { engine, ready } = setup(async (onAudio) => {
+      feed = onAudio;
+      return () => {};
+    });
+    ready();
+    const opening = engine.startMicrophone("en");
+    expect(engine.getState()).toMatchObject({ status: "listening", isOpening: true });
+    await opening;
+    feed(new Float32Array(128)); // открытый, но ещё немой микрофон отдаёт нули
+    expect(engine.getState().isOpening).toBe(true);
+    feed(new Float32Array(128).fill(0.0001));
+    expect(engine.getState().isOpening).toBe(false);
+  });
+
+  it("остановка, отказ и пример не оставляют ожидание микрофона", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const denied = setup(async () => Promise.reject(new Error("NotAllowedError")));
+    denied.ready();
+    await denied.engine.startMicrophone("en");
+    expect(denied.engine.getState().isOpening).toBe(false);
+
+    const slow = setup();
+    slow.ready();
+    void slow.engine.startMicrophone("en");
+    slow.engine.stop();
+    expect(slow.engine.getState().isOpening).toBe(false);
+    slow.engine.startSample("en", ["Hello"]);
+    expect(slow.engine.getState()).toMatchObject({ status: "listening", isOpening: false });
+  });
+
   it("нет доступа к микрофону — понятная ошибка; остановка до открытия закрывает микрофон", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     const denied = setup(async () => Promise.reject(new Error("denied")));
@@ -265,8 +297,10 @@ describe("пример без модели речи", () => {
 });
 
 it("выдуманные распознаванием титры отбрасываются, речь — нет", () => {
-  for (const t of ["", " ... ", "Продолжение следует...", "Субтитры сделал DimaTorzok", "[Music]", "Thanks for watching!"]) {
+  for (const t of ["", " ... ", "Продолжение следует...", "Субтитры сделал DimaTorzok", "[Music]", "Thanks for watching!", "you", "foreign", "Oh, my God."]) {
     expect(isNoisePhrase(t), t).toBe(true);
   }
-  for (const t of ["Спасибо", "Thank you.", "Субтитрами не пользуюсь", "Код"]) expect(isNoisePhrase(t), t).toBe(false);
+  for (const t of ["Спасибо", "Thank you.", "Субтитрами не пользуюсь", "Код", "Are you there?", "A foreign transfer", "Oh my God, what do I do?"]) {
+    expect(isNoisePhrase(t), t).toBe(false);
+  }
 });

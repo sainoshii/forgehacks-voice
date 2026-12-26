@@ -5,6 +5,8 @@ const PHRASES = [
   /^спасибо за (?:просмотр|внимание)$/u,
   /^(?:thanks|thank you) for watching$/u,
   /^(?:music|applause|музыка|аплодисменты)$/u,
+  // Так при выбранном английском записываются стук, шорох и речь на другом языке
+  /^(?:you|foreign|oh my god)$/u,
 ];
 
 export function isNoisePhrase(text: string): boolean {

@@ -13,7 +13,7 @@ interface ConversationProps {
 }
 
 export function Conversation({ state, engine, copy }: ConversationProps) {
-  const { status, pending, view, error } = state;
+  const { status, isOpening, pending, view, error } = state;
   const { level, reached, nextMoves } = view.assessment;
   const finished = status === "finished";
   const heading = useRef<HTMLHeadingElement>(null);
@@ -25,16 +25,19 @@ export function Conversation({ state, engine, copy }: ConversationProps) {
   }, []);
 
   return (
-    <div className="conversation" data-level={level}>
+    <div className="conversation" data-level={isOpening ? "opening" : level}>
       <section className="signal">
-        <LevelSign level={level} />
+        {/* Пока микрофон молчит, оценивать нечего: зелёная галочка обманула бы */}
+        {isOpening ? <span className="sign"><Icon name="mic" /></span> : <LevelSign level={level} />}
         <div>
-          <p className="call-status">
-            <Icon name={finished ? "hangup" : "wave"} />{copy.status[status]}
-          </p>
+          {!isOpening && (
+            <p className="call-status">
+              <Icon name={finished ? "hangup" : "wave"} />{copy.status[status]}
+            </p>
+          )}
           <div aria-live="assertive" aria-atomic="true">
-            <h1 ref={heading} tabIndex={-1}>{copy.levels[level]}</h1>
-            <p>{copy.levelHints[level]}</p>
+            <h1 ref={heading} tabIndex={-1}>{isOpening ? copy.openingMicrophone : copy.levels[level]}</h1>
+            <p>{isOpening ? copy.howTo : copy.levelHints[level]}</p>
           </div>
         </div>
         <div className="actions">

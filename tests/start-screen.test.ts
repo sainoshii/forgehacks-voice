@@ -51,6 +51,26 @@ describe.each(CALL_LANGUAGES)("начальный экран — %s", (language)
     }
   });
 
+  it("пока микрофон включается, нет ни «Слушаю», ни оценки разговора", async () => {
+    let feed: (samples: Float32Array) => void = () => {};
+    const { engine, answer, page } = setup(language, async (onAudio) => {
+      feed = onAudio;
+      return () => {};
+    });
+    const announced = () => page().match(/role="status"[^>]*>([^<]*)/)?.[1];
+    engine.load(language);
+    answer({ type: "ready" });
+    await engine.startMicrophone(language);
+    expect(announced()).toBe(copy.openingMicrophone);
+    expect(page()).toContain(`>${copy.openingMicrophone}</h1>`);
+    for (const text of [copy.status.listening, copy.levels.calm, copy.levelHints.calm]) expect(page()).not.toContain(text);
+
+    feed(new Float32Array(128).fill(0.001));
+    expect(announced()).toBe(copy.status.listening);
+    expect(page()).toContain(`>${copy.levels.calm}</h1>`);
+    expect(page()).not.toContain(copy.openingMicrophone);
+  });
+
   it("пока готовится пример, сказано, что именно готовится, а язык не меняется", () => {
     const { engine, page } = setup(language);
     engine.startSample(language, ["Алло"]);

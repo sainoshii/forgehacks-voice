@@ -20,6 +20,8 @@ export type CallError = FailureReason | "microphone" | "microphone-lost";
 
 export interface CallState {
   status: CallStatus;
+  /** Микрофон выбран, но звука с него ещё нет: ждём разрешения или само устройство. Сказанное сейчас не услышим. */
+  isOpening: boolean;
   /** Языки, на которых можно слушать микрофон: казахскому нужна своя модель речи. */
   readyFor: readonly CallLanguage[];
   /** Пример начнётся сразу. Иначе `startSample` сначала загрузит то, что нужно примеру, а это впятеро меньше. */
@@ -101,7 +103,7 @@ export function createCallEngine({ model, worker, openMicrophone }: EngineParts)
   let playSample: (() => void) | null = null;
   let source = NO_SOURCE;
   let state: CallState = {
-    status: "idle", readyFor: [], isSampleReady: false, loadedFor: "en", progress: 0, pending: 0, view: viewCall(model, call), error: null,
+    status: "idle", isOpening: false, readyFor: [], isSampleReady: false, loadedFor: "en", progress: 0, pending: 0, view: viewCall(model, call), error: null,
   };
   const listeners = new Set<() => void>();
 
@@ -129,7 +131,7 @@ export function createCallEngine({ model, worker, openMicrophone }: EngineParts)
     call = newCall(language);
     isSample = false;
     callId += 1;
-    update({ status: "listening", pending: 0, view: viewCall(model, call), error: null });
+    update({ status: "listening", isOpening: false, pending: 0, view: viewCall(model, call), error: null });
     return callId;
   }
 
@@ -189,6 +191,7 @@ export function createCallEngine({ model, worker, openMicrophone }: EngineParts)
     async startMicrophone(language) {
       if (state.status !== "ready" && state.status !== "finished") return;
       const id = beginCall(language);
+      update({ isOpening: true });
       const segmenter = createSegmenter();
       const send = (segments: Float32Array[]) => {
         for (const samples of segments) submit({ type: "audio", callId: id, language, samples });
@@ -196,7 +199,10 @@ export function createCallEngine({ model, worker, openMicrophone }: EngineParts)
       const isCurrent = () => id === callId && isListening();
       const opening = new AbortController();
       const onAudio = (samples: Float32Array) => {
-        if (isCurrent()) send(segmenter.push(samples));
+        if (!isCurrent()) return;
+        // Только что открытый микрофон может отдавать одни нули
+        if (state.isOpening && samples.some((sample) => sample !== 0)) update({ isOpening: false });
+        send(segmenter.push(samples));
       };
       const onLost = () => {
         if (!isCurrent()) return;
@@ -213,7 +219,7 @@ export function createCallEngine({ model, worker, openMicrophone }: EngineParts)
         if (!isCurrent()) return; // звонок уже остановлен, ошибка открытия ничего не меняет
         console.error(error);
         source = NO_SOURCE;
-        update({ status: "ready", error: "microphone" });
+        update({ status: "ready", isOpening: false, error: "microphone" });
       }
     },
     startSample(language, lines) {
@@ -249,6 +255,6 @@ export function createCallEngine({ model, worker, openMicrophone }: EngineParts)
     source = NO_SOURCE;
     close();
     flush();
-    update({ status: "finished" });
+    update({ status: "finished", isOpening: false });
   }
 }
