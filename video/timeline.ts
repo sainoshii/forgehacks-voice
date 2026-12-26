@@ -12,6 +12,8 @@ export interface Scene {
   seconds: number;
   /** Подпись сверху, чтобы зритель понимал, что именно ему показывают. */
   caption?: string;
+  /** В ролик идёт и звук самой сцены: под голосом диктора он тише. */
+  hasSound?: boolean;
   lines: Line[];
 }
 
@@ -71,10 +73,13 @@ export const SCENES: Scene[] = [
   },
   {
     id: "live",
-    seconds: 16,
+    seconds: 19,
+    caption: "Live microphone, fictional call, computer voice",
+    hasSound: true,
+    // Фразы стоят в паузах снятого звонка: первая задевает только начало первой реплики, вторая звучит, пока распознаётся последняя
     lines: [
-      { at: 0.4, text: "And this is live: a phone on speaker, and the laptop listening." },
-      { at: 6, text: "Speech is recognized right here, without any cloud service." },
+      { at: 0.1, text: "And this is live: a phone on speaker, and the laptop listening." },
+      { at: 13.8, text: "Speech is recognized right here, without any cloud service." },
     ],
   },
   {

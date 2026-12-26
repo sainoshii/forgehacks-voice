@@ -4,7 +4,7 @@ import { SCENES } from "../video/timeline";
 // Запускаются сами скрипты, но файлы, Chrome и ffmpeg подменены: рабочие материалы не меняются.
 const argv = process.argv;
 const write = vi.fn<(file: string, content: string) => void>();
-const encode = vi.fn<(args: string[]) => Promise<string>>(async () => "{}");
+const encode = vi.fn<(args: string[], input?: Buffer) => Promise<string>>(async () => "{}");
 const chrome = {
   open: vi.fn(async () => {}),
   evaluate: async () => 100,
@@ -13,8 +13,10 @@ const chrome = {
 };
 const openChrome = vi.fn(async () => chrome);
 
-/** Десятая доля секунды тишины: моно, 16 бит, 48 кГц. */
-function wav(): Buffer {
+const VOICE_LEVEL = 2000;
+
+/** Десятая доля секунды ровного голоса: моно, 16 бит, 48 кГц. */
+function wav(level = VOICE_LEVEL): Buffer {
   const size = 9600;
   const file = Buffer.alloc(44 + size);
   file.write("RIFF");
@@ -29,6 +31,7 @@ function wav(): Buffer {
   file.writeUInt16LE(16, 34);
   file.write("data", 36);
   file.writeUInt32LE(size, 40);
+  for (let at = 44; at < file.length; at += 2) file.writeInt16LE(level, at);
   return file;
 }
 
@@ -41,6 +44,8 @@ const readVoice = (file: string) => (file.endsWith(".txt") ? spokenText(file) : 
 const plannedSeconds = (file: string) => SCENES.find(({ id }) => file.endsWith(`${id}.mp4`))!.seconds;
 const read = vi.fn<(file: string) => string | Buffer>();
 const videoSeconds = vi.fn<(file: string) => number>();
+const CALL_LEVEL = 1000;
+const sceneSound = vi.fn((file: string) => new Int16Array(plannedSeconds(file) * 48_000).fill(CALL_LEVEL));
 
 beforeEach(() => {
   vi.resetModules();
@@ -50,7 +55,7 @@ beforeEach(() => {
   vi.spyOn(console, "log").mockImplementation(() => {});
   vi.doMock("node:fs", () => ({ readFileSync: read, writeFileSync: write, mkdirSync: vi.fn() }));
   vi.doMock("../video/chrome", () => ({ openChrome }));
-  vi.doMock("../video/encode", () => ({ ffmpeg: encode, videoSeconds, COLOR_TAGS: "", VIDEO_COLOR: "", DRAFT_VIDEO: [] }));
+  vi.doMock("../video/encode", () => ({ ffmpeg: encode, videoSeconds, sceneSound, COLOR_TAGS: "", VIDEO_COLOR: "", DRAFT_VIDEO: [] }));
 });
 
 afterEach(() => {
@@ -79,6 +84,44 @@ it("без сцены live сдвигает следующие субтитры 
   expect(subtitles).toContain("00:01:36,400 -->");
   expect(subtitles).not.toContain("And this is live");
   expect(encode.mock.calls.at(-1)![0]).toContain("159");
+});
+
+/** Громкость собранного звука в эту секунду ролика, в тех же единицах, что у записей. */
+function levelAt(second: number): number {
+  const track = encode.mock.calls.find(([, input]) => input)![1]!;
+  return Math.round(track.readFloatLE(Math.round(second * 48_000) * 4) * 32_768);
+}
+
+const liveIndex = SCENES.findIndex(({ id }) => id === "live");
+const live = SCENES[liveIndex];
+const liveStart = SCENES.slice(0, liveIndex).reduce((sum, { seconds }) => sum + seconds, 0);
+const firstLine = liveStart + live.lines[0].at! + 0.05;
+
+it("в сцене live слышен звонок, а под голосом диктора он тише", async () => {
+  await build();
+
+  expect(levelAt(liveStart - 0.01)).toBe(0);
+  expect(levelAt(firstLine)).toBe(VOICE_LEVEL + CALL_LEVEL * 0.3);
+  expect(levelAt(liveStart + live.seconds / 2)).toBe(CALL_LEVEL);
+  expect(levelAt(liveStart + live.seconds + 0.01)).toBe(0);
+});
+
+it("не срезает громкие места, где голос складывается со звонком", async () => {
+  read.mockImplementation((file) => (file.endsWith("live-0.wav") ? wav(30_000) : readVoice(file)));
+  sceneSound.mockImplementationOnce(() => new Int16Array(live.seconds * 48_000).fill(20_000));
+
+  await build();
+
+  expect(levelAt(firstLine)).toBe(36_000);
+});
+
+it.each([
+  ["обрывается", new Int16Array(48_000).fill(CALL_LEVEL)],
+  ["пустой", new Int16Array(live.seconds * 48_000)],
+])("не собирает ролик, если звук сцены %s", async (_, samples) => {
+  sceneSound.mockImplementationOnce(() => samples);
+
+  await expect(build()).rejects.toThrow("live");
 });
 
 it("не принимает опечатку в имени пропускаемой сцены", async () => {

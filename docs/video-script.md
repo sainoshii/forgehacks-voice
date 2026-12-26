@@ -1,6 +1,6 @@
 # Video script
 
-Length: 2:55, limit 3:00. The voice-over fits a calm pace of about 135 words per minute. Screen recording with an English voice-over and English subtitles.
+Length: 2:58, limit 3:00. The voice-over fits a calm pace of about 135 words per minute. Screen recording with an English voice-over and English subtitles.
 All calls and names in the video are fictional. Voice-over lines are quoted.
 
 ## Scenes
@@ -44,34 +44,34 @@ Caption all the time: "Sample call, fed in as text".
 
 > An ordinary call can mention money too. The repair shop wants thirty dollars, and the screen stays calm.
 
-### 6. Live microphone, 1:36–1:52
+### 6. Live microphone, 1:36–1:55
 
-**Screen:** cut to the start screen (off camera: **New call**), press **Start listening**. A phone on speaker plays a fictional call, its sound is heard in the video,
-and the lines appear in the transcript until the full-screen "Stop". Caption: "Live microphone, fictional call, computer voice".
+**Screen:** filmed with a second phone, without cuts. The app is already listening. A phone on speaker plays a fictional call, its sound is heard in the video,
+and the lines appear in the transcript until the full-screen "Stop". The voice-over fits into the pauses of the call. Caption: "Live microphone, fictional call, computer voice".
 
 > And this is live: a phone on speaker, and the laptop listening. Speech is recognized right here, without any cloud service.
 
-### 7. Other languages, 1:52–2:03
+### 7. Other languages, 1:55–2:06
 
 **Screen:** switch the language to Русский, then to Қазақша, press the scam sample and cut to its last seconds, the "Stop" screen.
 Caption: "Sample call, fed in as text".
 
 > It works in Russian and Kazakh too. Kazakh needed a different speech model: the first one got half the words wrong in noise.
 
-### 8. How it works, 2:03–2:29
+### 8. How it works, 2:06–2:32
 
 **Screen:** a card with a short version of the README diagram. Each block lights up as it is named.
 
 > How does it decide? One model turns speech into text. Another turns each sentence into its meaning. Six small classifiers, trained for this project, look for contact, fear, isolation, and a demand for a code, money or access. Money alone means caution. Add pressure, or a clear request for a code, and it says stop.
 
-### 9. Results, 2:29–2:46
+### 9. Results, 2:32–2:49
 
 **Screen:** card with three lines that appear one by one: "Stop in 46 of 48 scam calls", "false Stop in 10 of 64 ordinary calls",
 "YouTube scam calls: 7 of 10". Small text: "First two: English, synthetic calls, cross-validation. Third: transcripts, not used in training".
 
 > On synthetic English calls, it said stop in 46 of 48 scams, and wrongly in 10 of 64 ordinary ones. Out of ten scam calls from YouTube, it caught seven. It can be wrong.
 
-### 10. End, 2:46–2:55
+### 10. End, 2:49–2:58
 
 **Screen:** the "Stop" screen, then the name and the site address.
 Small text: "Built during ForgeHacks December 2026. Part of the training calls comes from Qalqan, an earlier project".

@@ -110,7 +110,7 @@ calls and a "Stop" threshold.
 ## Limits
 
 - **Hardly tested on real calls.** Only transcripts, see above. Recognition was checked on clean recordings of people reading and on synthetic
-  voices with added noise, not on a live phone over a speaker.
+  voices with added noise. With a live phone on speaker we have only tried one short demo call, played by a computer voice.
 - **It misses scams and raises false alarms.** See the table above. The screen says that the app can be wrong.
 - **The next move is not really predicted.** Our forecast is no better than always giving the most common answer.
   An attempt to improve it looked successful until a review found that training examples shared pretexts with the test calls.

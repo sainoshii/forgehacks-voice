@@ -31,8 +31,15 @@ export function ffmpeg(args: string[], input?: Buffer, logLevel = "error"): Prom
   });
 }
 
+/** Длина картинки: звук в файле может быть длиннее или короче. */
 export function videoSeconds(file: string): number {
-  return Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" }));
+  return Number(execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration", "-of", "csv=p=0", file], { encoding: "utf8" }));
+}
+
+/** Звук сцены: моно, 16 бит. Если он начинается позже картинки, впереди будет тишина. */
+export function sceneSound(file: string, rate: number): Int16Array {
+  const pcm = execFileSync("ffmpeg", ["-loglevel", "error", "-i", file, "-vn", "-af", "aresample=async=1:first_pts=0", "-ac", "1", "-ar", String(rate), "-f", "s16le", "-"], { maxBuffer: 1 << 26 });
+  return new Int16Array(Uint8Array.from(pcm).buffer);
 }
 
 /** Собирает ровный видеоряд: на каждый момент берёт последний снятый к нему кадр. */

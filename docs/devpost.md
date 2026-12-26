@@ -72,7 +72,7 @@ All training calls are synthetic, and all the English ones were written by an AI
 
 ## What's next
 
-Test it on live speech over a real phone speaker, collect calls written by people who have not seen the model, and make the models small enough to run on a phone.
+Measure it on live human speech over a real phone speaker (so far only one short demo call with a computer voice was tried that way), collect calls written by people who have not seen the model, and make the models small enough to run on a phone.
 ```
 
 ## Built with

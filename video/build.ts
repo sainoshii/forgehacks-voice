@@ -2,14 +2,14 @@
  * Собирает видео из снятых сцен, карточек, голоса и субтитров:
  *   npx tsx video/build.ts notes/video-draft          — всё целиком
  *   npx tsx video/build.ts notes/video-short live     — без сцены live
- * До этого нужны сцены (record.ts), начало ролика (render.sh) и голос: .cache/video/voice/<сцена>-<номер фразы>.wav,
+ * До этого нужны сцены (record.ts, а live.mp4 снята на телефон), начало ролика (render.sh) и голос: .cache/video/voice/<сцена>-<номер фразы>.wav,
  * рядом .txt с произнесённым текстом. По нему видно, что фразу в сценарии поправили, а голос остался прежним.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openChrome } from "./chrome";
-import { COLOR_TAGS, DRAFT_VIDEO, ffmpeg, VIDEO_COLOR, videoSeconds } from "./encode";
+import { COLOR_TAGS, DRAFT_VIDEO, ffmpeg, sceneSound, VIDEO_COLOR, videoSeconds } from "./encode";
 import { APP_HEIGHT, FPS, HEIGHT, SCENE_DIR, VOICE_DIR, WIDTH, WORK_DIR } from "./settings";
 import { SCENES } from "./timeline";
 
@@ -18,6 +18,8 @@ const PAUSE = 0.45;
 const LINGER = 0.7;
 const FADE = 0.35;
 const VOICE_RATE = 48_000;
+/** Громкость звука сцены, пока говорит диктор. */
+const UNDER_VOICE = 0.3;
 const STRIP_COLOR = "0x0a1730";
 
 const [output, ...skipped] = process.argv.slice(2);
@@ -30,7 +32,7 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 /** Промежуточные файлы у каждого ролика свои, чтобы две сборки сразу не перепутали субтитры. */
 const BUILD_DIR = `${WORK_DIR}/build-${basename(output)}`;
 const cardFile = (card: string) => `${BUILD_DIR}/${card}.png`;
-/** Начало ролика делает render.sh, сцены с приложением снимает record.ts, остальные собираются здесь из карточек. */
+/** Начало ролика делает render.sh, сцены с приложением снимает record.ts, live снята на телефон, остальные собираются здесь из карточек. */
 const sceneFile = (id: string) => (id === "hook" ? `${here}1-hook.mp4` : `${SLIDES[id] ? BUILD_DIR : SCENE_DIR}/${id}.mp4`);
 
 interface Phrase {
@@ -92,7 +94,6 @@ function phraseTime(scene: string, index: number): number {
 /** Какая картинка с какой секунды сцены видна. */
 const SLIDES: Record<string, () => { picture: string; at: number }[]> = {
   problem: () => [{ picture: cardFile("problem"), at: 0 }],
-  live: () => [{ picture: cardFile("live"), at: 0 }],
   how: () => [0, 1, 2, 3, 4, 5, 6].map((step) => ({ picture: cardFile(`how-${step}`), at: step && phraseTime("how", step) })),
   results: () => [1, 2, 3].map((step) => ({ picture: cardFile(`results-${step}`), at: step === 1 ? 0 : phraseTime("results", step - 1) })),
   end: () => [
@@ -110,7 +111,7 @@ function checkFilmedScenes() {
 }
 
 async function renderCards() {
-  const cards = ["problem", "live", ...[0, 1, 2, 3, 4, 5, 6].map((n) => `how-${n}`), ...[1, 2, 3].map((n) => `results-${n}`), "end"];
+  const cards = ["problem", ...[0, 1, 2, 3, 4, 5, 6].map((n) => `how-${n}`), ...[1, 2, 3].map((n) => `results-${n}`), "end"];
   const page = await openChrome({ width: WIDTH, height: HEIGHT, flags: ["--allow-file-access-from-files"] });
   const open = async (card: string) => {
     // Смена одного только «#…» не перезагружает страницу
@@ -161,13 +162,36 @@ async function buildSlides(scene: string, seconds: number) {
   await ffmpeg([...inputs, "-filter_complex", [...chain, ...fades, `[${last}]${COLOR_TAGS}[out]`].join(";"), "-map", "[out]", "-t", String(seconds), ...DRAFT_VIDEO, sceneFile(scene)]);
 }
 
+function readSceneSound(id: string, seconds: number): Int16Array {
+  const samples = sceneSound(sceneFile(id), VOICE_RATE).subarray(0, seconds * VOICE_RATE);
+  if (samples.length < (seconds - 1 / FPS) * VOICE_RATE || samples.every((sample) => sample === 0)) {
+    throw new Error(`Сцена ${id}: звук пустой или короче картинки`);
+  }
+  return samples;
+}
+
+/** Голос диктора и звук сцен, у которых он нужен. Дробные числа не срезают громкие места, громкость выравнивает loudnorm. */
+function mixSound(): Float32Array {
+  const track = new Float32Array(Math.round(total * VOICE_RATE));
+  let sceneStart = 0;
+  for (const { id, seconds, hasSound } of scenes) {
+    if (hasSound) track.set(readSceneSound(id, seconds), sceneStart * VOICE_RATE);
+    sceneStart += seconds;
+  }
+  for (const { samples, start } of phrases) {
+    const from = Math.round(start * VOICE_RATE);
+    samples.forEach((sample, index) => {
+      track[from + index] = sample + track[from + index] * UNDER_VOICE;
+    });
+  }
+  return track.map((sample) => sample / 32_768);
+}
+
 /** Один звуковой файл на весь ролик, громкость ровная и привычная для YouTube. */
 async function buildVoice(file: string) {
-  const track = new Int16Array(Math.round(total * VOICE_RATE));
-  for (const { samples, start } of phrases) track.set(samples, Math.round(start * VOICE_RATE));
-  const raw = ["-f", "s16le", "-ar", String(VOICE_RATE), "-ac", "1", "-i", "-"];
+  const raw = ["-f", "f32le", "-ar", String(VOICE_RATE), "-ac", "1", "-i", "-"];
   const target = "loudnorm=I=-15:TP=-2:LRA=11";
-  const bytes = Buffer.from(track.buffer);
+  const bytes = Buffer.from(mixSound().buffer);
   const report = await ffmpeg([...raw, "-af", `${target}:print_format=json`, "-f", "null", "-"], bytes, "info");
   const measured = JSON.parse(report.slice(report.lastIndexOf("{"), report.lastIndexOf("}") + 1)) as Record<string, string>;
   const known = `measured_I=${measured.input_i}:measured_TP=${measured.input_tp}:measured_LRA=${measured.input_lra}:measured_thresh=${measured.input_thresh}:offset=${measured.target_offset}:linear=true`;
